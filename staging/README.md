@@ -1,6 +1,6 @@
 # Ready-to-enable parts of ivelro.com
 
-**The contact section is live since 29 November 2026** (recipient info@ivelro.com, no phone yet). Visitor statistics are still off (see the end of this page).
+**The contact section is live since 29 November 2026** (recipient info@ivelro.com, no phone yet). Visitor statistics (Cloudflare Web Analytics) are on since 29 November 2026.
 
 | File | What it becomes |
 |---|---|
