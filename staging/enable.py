@@ -4,7 +4,7 @@
 The policies (privacy, cookies, terms...) are already published at /legal/ and /el/nomika/ (tools/build_legal.py).
 
 Usage, from the repository root:
-  python3 staging/enable.py --email info@ivelro.com --phone "+30 69X XXX XXXX" --key WEB3FORMS_ACCESS_KEY
+  python3 staging/enable.py --email info@ivelro.com --key WEB3FORMS_ACCESS_KEY [--phone "+30 69X XXX XXXX"]
   python3 staging/enable.py --analytics-token CLOUDFLARE_BEACON_TOKEN
 
 Each part can run on its own and is safe to run twice (it skips what is already there).
@@ -34,8 +34,11 @@ def write(p, s):
 
 def fill(text, a):
     today = datetime.date.today()
-    tel = re.sub(r'[^0-9+]', '', a.phone)
-    return (text.replace('{{EMAIL}}', a.email).replace('{{PHONE}}', a.phone).replace('{{TEL}}', tel)
+    if not a.phone:
+        # No phone yet: drop the phone line from the contact details
+        text = ''.join(l for l in text.splitlines(True) if '{{PHONE}}' not in l)
+    tel = re.sub(r'[^0-9+]', '', a.phone or '')
+    return (text.replace('{{EMAIL}}', a.email).replace('{{PHONE}}', a.phone or '').replace('{{TEL}}', tel)
             .replace('{{WEB3FORMS_KEY}}', a.key)
             .replace('{{DATE_EN}}', today.strftime('%-d %B %Y'))
             .replace('{{DATE_EL}}', f'{today.day} {MONTHS_EL[today.month - 1]} {today.year}'))
@@ -107,9 +110,9 @@ def main():
     ap.add_argument('--key', help='Web3Forms access key')
     ap.add_argument('--analytics-token', help='Cloudflare Web Analytics token')
     a = ap.parse_args()
-    contact_args = [a.email, a.phone, a.key]
-    if any(contact_args) and not all(contact_args):
-        sys.exit('For the contact section, give all three: --email, --phone and --key.')
+    contact_args = [a.email, a.key]
+    if (any(contact_args) or a.phone) and not all(contact_args):
+        sys.exit('For the contact section, give --email and --key (--phone is optional).')
     if not any(contact_args) and not a.analytics_token:
         ap.print_help()
         sys.exit(1)
