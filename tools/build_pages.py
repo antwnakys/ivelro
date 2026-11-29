@@ -185,7 +185,7 @@ def page(lang, path, title, desc, alternates, body, jsonld=None, extra_head=''):
   <link rel="icon" href="{up}assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="{up}assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{up}assets/fonts/jost.css">{fonts}
-  <link rel="stylesheet" href="{up}assets/css/style.css">
+  <link rel="stylesheet" href="{up}assets/css/style.css?v=20261129">
   <link rel="stylesheet" href="{up}assets/css/pages.css">{ld}{extra_head}
 </head>
 <body>
