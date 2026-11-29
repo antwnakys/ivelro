@@ -290,7 +290,7 @@ def cases_page(lang):
         <p>{e(c["cta_p"])}</p>
         <div class="cta-row">
           <a class="btn btn-solid" href="{home}#services">{e(u["services"])} <span aria-hidden="true">→</span></a>
-          <a class="btn" href="{home}#contact" data-contact-cta hidden>{e(u["contact"])}</a>
+          <a class="btn" href="{home}#contact" data-contact-cta>{e(u["contact"])}</a>
         </div>
       </div>
     </section>'''

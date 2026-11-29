@@ -1,6 +1,6 @@
 # Ready-to-enable parts of ivelro.com
 
-These files are **not published yet**. They are switched on with one command once we have the IVELRO email (planned for 29 November).
+**The contact section is live since 29 November 2026** (recipient info@ivelro.com, no phone yet). Visitor statistics are still off (see the end of this page).
 
 | File | What it becomes |
 |---|---|
@@ -18,7 +18,7 @@ The policies (privacy, cookies, terms and more) are already live at `/legal/` an
 3. From the repository root:
 
 ```bash
-python3 staging/enable.py --email info@ivelro.com --phone "+30 69X XXX XXXX" --key YOUR_WEB3FORMS_KEY
+python3 staging/enable.py --email info@ivelro.com --key YOUR_WEB3FORMS_KEY [--phone "+30 69X XXX XXXX"]
 ```
 
 4. Check the homepage locally (`python3 -m http.server 8000`), send a test message, then commit and push to `main`.
