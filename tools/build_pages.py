@@ -10,8 +10,11 @@ import json
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LASTMOD = '2026-11-25'  # date of the last content change, for the sitemap
+LASTMOD = '2026-12-03'  # date of the last content change, for the sitemap
 SITE = 'https://ivelro.com/'
+# Cloudflare Web Analytics (Ivelro Cloudflare account, site ivelro.com). Added to every generated page.
+ANALYTICS = ("<script defer src='https://static.cloudflareinsights.com/beacon.min.js' "
+             "data-cf-beacon='{\"token\": \"c8daea39f16e404fbfbf8069af9c2234\"}'></script>")
 
 UI = {
     'en': dict(home='IVELRO home', nav='Primary', services='Services', cases='Use cases', process='Process', legal='Legal',
@@ -226,6 +229,7 @@ def page(lang, path, title, desc, alternates, body, jsonld=None, extra_head=''):
       </div>
     </div>
   </footer>
+  {ANALYTICS}
 </body>
 </html>
 '''

@@ -14,7 +14,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_pages import ROOT, SITE, e, page  # noqa: E402
 
-UPDATED = {'en': '24 November 2026', 'el': '24 Νοεμβρίου 2026', 'iso': '2026-11-24'}
+UPDATED = {'en': '3 December 2026', 'el': '3 Δεκεμβρίου 2026', 'iso': '2026-12-03'}
 HUB = {
     'en': dict(dir='legal', label='Legal', title='Legal information',
                desc='IVELRO policies: privacy, cookies, terms of use, terms of service, payments and refunds, support and accessibility.',
