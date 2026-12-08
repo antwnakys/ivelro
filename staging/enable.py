@@ -63,7 +63,7 @@ def enable_contact(a):
         s = s.replace(anchor, block + anchor, 1)
         main_js = f'<script src="{prefix}assets/js/main.js" defer></script>'
         assert main_js in s
-        s = s.replace(main_js, main_js + f'\n  <script src="{prefix}assets/js/contact.js" defer></script>', 1)
+        s = s.replace(main_js, main_js + f'\n  <script src="{prefix}assets/js/contact.js?v=20261208" defer></script>', 1)
         assert footer_old in s, f'{page}: footer links not found'
         s = s.replace(footer_old, footer_new, 1)
         write(page, s)
