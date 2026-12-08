@@ -1,5 +1,7 @@
 /* IVELRO contact form: sends to Web3Forms, shows inline errors and a status message.
-   Settings come from data attributes on the <form>, so the same file works in English and Greek. */
+   Settings come from data attributes on the <form>, so the same file works in English and Greek.
+   If the form has data-leads (a Google Apps Script web app, tools/website-form/Code.gs), a copy of
+   each sent message also goes there and becomes a new lead in Notion. */
 (function () {
   'use strict';
   var form = document.getElementById('contact-form');
@@ -28,6 +30,17 @@
     if (e.target.getAttribute('aria-invalid') === 'true' && e.target.checkValidity()) clear(e.target);
   });
 
+  // Copy of the message for Notion (Clients & Leads). Fire and forget: the visitor never waits for it.
+  function sendLead(d) {
+    var url = form.getAttribute('data-leads');
+    if (!url) return;
+    var lead = { name: d.name, email: d.email, business: d.business, message: d.message,
+                 lang: document.documentElement.lang || 'en' };
+    try {
+      fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(lead) });
+    } catch (err) { /* the email to info@ already went out */ }
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     status.textContent = '';
@@ -50,6 +63,7 @@
       body: JSON.stringify(data)
     }).then(function (r) { return r.json(); }).then(function (res) {
       if (!res.success) throw new Error(res.message || 'Failed');
+      sendLead(data);
       status.textContent = form.getAttribute('data-ok');
       status.className = 'form-status is-ok';
       form.reset();
