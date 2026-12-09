@@ -35,7 +35,7 @@ const TEMPLATE_EN = [
   ['p', 'This proposal is valid until [date]. Questions? Contact [your name] at [email] or [phone].']
 ];
 
-function makeWorld({ geminiFails = 0, siteDown = false, badJson = false, checks, leads = [], tick = 0, foundSite = 'Found it: https://www.booking.com/hotel/x.html and https://demo-found.example/en/.' } = {}) {
+function makeWorld({ geminiFails = 0, siteDown = false, badJson = false, checks, leads = [], tick = 0, searchQuota = false, dailyLimit = false, props = {}, foundSite = 'Found it: https://www.booking.com/hotel/x.html and https://demo-found.example/en/.' } = {}) {
   let clock = NOW;
   const calls = { gemini: [], notion: [], fetched: [], toasts: [], triggers: [], created: [], deletedTriggers: [], folders: [], files: [] };
 
@@ -157,6 +157,8 @@ function makeWorld({ geminiFails = 0, siteDown = false, badJson = false, checks,
         const body = JSON.parse(opts.payload);
         calls.gemini.push({ url, body, key: opts.headers['x-goog-api-key'] });
         if (geminiLeft-- > 0) return resp(429, { error: 'quota' });
+        if (searchQuota && body.tools) return resp(429, { error: { code: 429, message: 'You exceeded your current quota, please check your plan and billing details. Quota exceeded for metric: generativelanguage.googleapis.com/search_grounding_free_tier, limit: 0' } });
+        if (dailyLimit) return resp(429, { error: { code: 429, message: 'You exceeded your current quota', details: [{ quotaId: 'GenerateRequestsPerDayPerProjectPerModel-FreeTier' }] } });
         const prompt = body.contents[0].parts[0].text;
         let text;
         if (/What is the official website/.test(prompt)) {
@@ -211,10 +213,12 @@ function makeWorld({ geminiFails = 0, siteDown = false, badJson = false, checks,
       .replace('dd', pad(x.getUTCDate())).replace('HH', pad(x.getUTCHours())).replace('mm', pad(x.getUTCMinutes())).replace(/\u0001/g, '');
   };
 
+  const store = { GEMINI_API_KEY: 'g-key', NOTION_TOKEN: 'n-key', ...props };
+  calls.props = store;
   const ctx = {
     console, JSON, Math, String, Array, Object, Number, RegExp, parseInt, parseFloat, isNaN, Error, Date: FakeDate,
     UrlFetchApp, DriveApp, DocumentApp, ScriptApp,
-    PropertiesService: { getScriptProperties: () => ({ getProperty: k => ({ GEMINI_API_KEY: 'g-key', NOTION_TOKEN: 'n-key' })[k] || null }) },
+    PropertiesService: { getScriptProperties: () => ({ getProperty: k => store[k] || null, setProperty: (k, v) => { store[k] = v; }, deleteProperty: k => { delete store[k]; } }) },
     Utilities: { sleep() {}, formatDate, getUuid: () => '0123abcd-0000-0000-0000-000000000000' },
     SpreadsheetApp: {
       getActive: () => ss,
@@ -360,6 +364,54 @@ test('no website and none found: the check runs without one', () => {
   assert.equal(sheetValues[1][1], '');
   assert.equal(calls.fetched.length, 0);
   assert.equal(sheetValues[1][5], 'Done (study)');
+});
+
+test('free tier without Google Search: the check carries on with memory answers only', () => {
+  const { ctx, calls, sheetValues } = makeWorld({ searchQuota: true });
+  ctx.runSelectedRow();
+  assert.equal(sheetValues[1][5], 'Draft ready: check it in Notion');
+  assert.equal(calls.gemini.filter(c => c.body.tools).length, 1, 'search tried once, then switched off');
+  assert.equal(calls.gemini.length, 4, 'en memory, en search (refused), el memory, analysis');
+  assert.equal(calls.props.GEMINI_SEARCH, 'off', 'remembered for next time');
+  const prompt = calls.gemini.at(-1).body.contents[0].parts[0].text;
+  assert.match(prompt, /not checked: Google Search is not available/);
+  assert.match(prompt, /set every "search" to "n\/a"/);
+  const blocks = pagesCreated(calls)[0].body.children;
+  const rows = blocks.find(b => b.type === 'table').table.children;
+  assert.equal(rows[1].table_row.cells[2][0].text.content, 'not checked');
+  assert.equal(blocks.filter(b => b.type === 'toggle').length, 4, '2 emails + 2 memory answer sets');
+  assert.equal(sheetValues[1][10], 80, 'score from the 5 memory answers: 4 right, 1 wrong');
+  eq(JSON.parse(sheetValues[1][11]).rows[0], ['right', 'n/a']);
+});
+
+test('search switched off earlier: no search calls at all, no website lookup', () => {
+  const { ctx, calls, sheetValues } = makeWorld({
+    props: { GEMINI_SEARCH: 'off' },
+    checks: [HEAD, ['No Site', '', 'Athens', 'cafe', '', '', '', '', '', 'Study', '', '']]
+  });
+  ctx.runSelectedRow();
+  assert.equal(calls.gemini.filter(c => c.body.tools).length, 0);
+  assert.equal(calls.gemini.length, 3);
+  assert.equal(sheetValues[1][5], 'Done (study)');
+});
+
+test('free daily limit used up: a plain message, no long waiting', () => {
+  const { ctx, calls, sheetValues } = makeWorld({ dailyLimit: true });
+  ctx.runSelectedRow();
+  assert.equal(calls.gemini.length, 1, 'no retries');
+  assert.equal(sheetValues[1][5], 'Error: Gemini\'s free daily limit is used up. Run the rest tomorrow.');
+});
+
+test('testKeys says when Google Search is not on the free tier, and turns it back on when it is', () => {
+  const w1 = makeWorld({ searchQuota: true });
+  w1.ctx.testKeys();
+  assert.match(w1.calls.alert, /Gemini: ok/);
+  assert.match(w1.calls.alert, /Gemini with Google Search: not on the free tier/);
+  assert.equal(w1.calls.props.GEMINI_SEARCH, 'off');
+  const w2 = makeWorld({ props: { GEMINI_SEARCH: 'off' } });
+  w2.ctx.testKeys();
+  assert.match(w2.calls.alert, /Gemini with Google Search: ok/);
+  assert.equal(w2.calls.props.GEMINI_SEARCH, undefined);
 });
 
 test('no Checked by: the first email has placeholders and info@', () => {

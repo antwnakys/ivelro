@@ -85,7 +85,7 @@ var SHORT_Q = ['What they do', 'Opening hours', 'Location and contact', 'Recomme
 var WORDS = {
   en: {
     questions: SHORT_Q,
-    mark: { right: '✓ right', wrong: '✗ wrong', missing: '– missing', unclear: '? unclear' },
+    mark: { right: '✓ right', wrong: '✗ wrong', missing: '– missing', unclear: '? unclear', 'n/a': 'not checked' },
     cols: ['Question', 'Gemini', 'Gemini with Google Search', 'Note'],
     title: 'AI search report: {client}, {month}',
     score: 'Your IVELRO accuracy score this month: {score}/100',
@@ -102,7 +102,7 @@ var WORDS = {
   },
   el: {
     questions: ['Τι κάνετε', 'Ωράριο', 'Τοποθεσία και επικοινωνία', 'Σας προτείνει στην περιοχή;', 'Κριτικές'],
-    mark: { right: '✓ σωστό', wrong: '✗ λάθος', missing: '– λείπει', unclear: '? ασαφές' },
+    mark: { right: '✓ σωστό', wrong: '✗ λάθος', missing: '– λείπει', unclear: '? ασαφές', 'n/a': 'δεν ελέγχθηκε' },
     cols: ['Ερώτηση', 'Gemini', 'Gemini με Google Search', 'Σημείωση'],
     title: 'Αναφορά αναζήτησης AI: {client}, {month}',
     score: 'Ο δείκτης ακρίβειας IVELRO αυτόν τον μήνα: {score}/100',
@@ -179,6 +179,16 @@ function testKeys() {
     var r = gemini_('Reply with the single word: ok', false);
     lines.push('Gemini: ' + (r.text.trim().slice(0, 20) || '(empty answer)'));
   } catch (e) { lines.push('Gemini: ' + e.message); }
+  try {
+    gemini_('Reply with the single word: ok', true);
+    PropertiesService.getScriptProperties().deleteProperty('GEMINI_SEARCH');
+    lines.push('Gemini with Google Search: ok');
+  } catch (e) {
+    if (e.quota === 'search') {
+      PropertiesService.getScriptProperties().setProperty('GEMINI_SEARCH', 'off');
+      lines.push('Gemini with Google Search: not on the free tier. Checks run without it (that is fine).');
+    } else lines.push('Gemini with Google Search: ' + e.message);
+  }
   tryLine('Notion, Free AI Check Log', function () { notion_('get', '/databases/' + CHECK_LOG_DB); });
   tryLine('Notion, Clients & Leads', function () { notion_('get', '/databases/' + CLIENTS_DB); });
   tryLine('Notion, Projects', function () { notion_('get', '/databases/' + PROJECTS_DB); });
@@ -261,10 +271,11 @@ function runCheck(input) {
     var qs = QUESTIONS[lang].map(function (q) { return fill_(q, input); });
     answers[lang] = {
       memory: parseAnswers_(gemini_(askPrompt_(qs, lang), false).text, qs.length),
-      search: parseAnswers_(gemini_(askPrompt_(qs, lang), true).text, qs.length)
+      search: (function (t) { return t === null ? null : parseAnswers_(t, qs.length); })(askWithSearch_(askPrompt_(qs, lang)))
     };
   });
   answers.questions = { en: QUESTIONS.en.map(function (q) { return fill_(q, input); }), el: QUESTIONS.el.map(function (q) { return fill_(q, input); }) };
+  answers.noSearch = !answers.en.search || !answers.el.search;
   var analysis = analyse_(input, site, answers);
   return { site: site, answers: answers, analysis: analysis };
 }
@@ -283,9 +294,10 @@ function askPrompt_(questions, lang) {
    and social media don't count. The row shows what was found, so a person can check it. */
 var NOT_OWN_SITE = /booking\.|tripadvisor|expedia|hotels\.com|trip\.com|airbnb|doctoranytime|whatclinic|xo\.gr|vrisko|legal500|chambers\.com|facebook|instagram|linkedin|google\.|youtube|wikipedia|yelp|timeout\.com|michelin/i;
 function findWebsite_(input) {
-  var r = gemini_('What is the official website of "' + input.business + '" (' + input.type + ') in ' + input.area + ', Greece? ' +
-    'Reply with the full URL of the business\'s own website only, or the single word none. Not a directory, booking site or social media page.', true);
-  var urls = String(r.text || '').match(/https?:\/\/[^\s)\]"'<>,]+/gi) || [];
+  var text = askWithSearch_('What is the official website of "' + input.business + '" (' + input.type + ') in ' + input.area + ', Greece? ' +
+    'Reply with the full URL of the business\'s own website only, or the single word none. Not a directory, booking site or social media page.');
+  if (text === null) return '';
+  var urls = String(text).match(/https?:\/\/[^\s)\]"'<>,]+/gi) || [];
   for (var i = 0; i < urls.length; i++) {
     var u = urls[i].replace(/[.;]+$/, '');
     if (!NOT_OWN_SITE.test(u) && !/vertexaisearch/i.test(u)) return u;
@@ -307,6 +319,7 @@ function parseAnswers_(text, n) {
 
 function analyse_(input, site, answers) {
   var block = function (lang, mode) {
+    if (!answers[lang][mode]) return '(not checked: Google Search is not available)';
     return answers[lang][mode].map(function (a, i) { return 'Q' + (i + 1) + ' (' + SHORT_Q[i] + '): ' + clip_(a, 900); }).join('\n');
   };
   var language = input.lang === 'el'
@@ -338,13 +351,14 @@ function analyse_(input, site, answers) {
     ' "hook_el":"the same sentence in natural Greek, speaking to the owner (εσείς)",',
     ' "summary":"two sentences for the team"}',
     'facts = what the website itself says ("" if it does not say). problems = 2 to 5 concrete issues. fixes = exactly 3, most important first.',
-    '"mentioned" = whether the business itself appears in the recommendation answers (Q4).'
+    '"mentioned" = whether the business itself appears in the recommendation answers (Q4).',
+    answers.noSearch ? 'B and D were not checked: set every "search" to "n/a" and judge only A and C.' : ''
   ].join('\n');
   var raw = gemini_(prompt, false, true).text;
-  return normaliseAnalysis_(parseJson_(raw));
+  return normaliseAnalysis_(parseJson_(raw), answers.noSearch);
 }
 
-function normaliseAnalysis_(a) {
+function normaliseAnalysis_(a, noSearch) {
   a = a || {};
   var ok = ['right', 'wrong', 'missing', 'unclear'];
   var rows = [];
@@ -353,7 +367,7 @@ function normaliseAnalysis_(a) {
     rows.push({
       question: SHORT_Q[i],
       memory: ok.indexOf(String(r.memory).toLowerCase()) >= 0 ? String(r.memory).toLowerCase() : 'unclear',
-      search: ok.indexOf(String(r.search).toLowerCase()) >= 0 ? String(r.search).toLowerCase() : 'unclear',
+      search: noSearch ? 'n/a' : ok.indexOf(String(r.search).toLowerCase()) >= 0 ? String(r.search).toLowerCase() : 'unclear',
       note: String(r.note || '')
     });
   }
@@ -374,16 +388,17 @@ function normaliseAnalysis_(a) {
 }
 
 /* IVELRO's own accuracy score, 0–100: each of the 10 answers (5 questions × memory/search)
-   counts 1 if right, ½ if unclear, 0 if wrong or missing. Not a ranking. */
+   counts 1 if right, ½ if unclear, 0 if wrong or missing; answers not checked ("n/a") don't count.
+   Not a ranking. */
 function score_(rows) {
   var pts = { right: 1, unclear: 0.5, wrong: 0, missing: 0 }, total = 0, n = 0;
-  rows.forEach(function (r) { ['memory', 'search'].forEach(function (k) { total += pts[r[k]] || 0; n++; }); });
+  rows.forEach(function (r) { ['memory', 'search'].forEach(function (k) { if (pts.hasOwnProperty(r[k])) { total += pts[r[k]]; n++; } }); });
   return n ? Math.round(total / n * 100) : 0;
 }
 
 function counts_(rows) {
   var c = { right: 0, wrong: 0, missing: 0, unclear: 0 };
-  rows.forEach(function (r) { c[r.memory]++; c[r.search]++; });
+  rows.forEach(function (r) { ['memory', 'search'].forEach(function (k) { if (c.hasOwnProperty(r[k])) c[r[k]]++; }); });
   return c;
 }
 
@@ -470,14 +485,44 @@ function gemini_(prompt, withSearch, asJson) {
       headers: { 'x-goog-api-key': key }, payload: JSON.stringify(body)
     });
     var code = res.getResponseCode();
+    var raw = code >= 300 ? res.getContentText() : '';
+    if (code === 429 && withSearch && NO_FREE_SEARCH.test(raw)) throw quotaError_('search', true);
+    if (code === 429 && /PerDay/i.test(raw)) throw quotaError_('day', true);
     if ((code === 429 || code >= 500) && attempt < 4) { Utilities.sleep(15000 * attempt); continue; }
-    if (code >= 300) throw new Error('Gemini said ' + code + ': ' + res.getContentText().slice(0, 300));
+    if (code === 429 && withSearch) throw quotaError_('search', false);
+    if (code >= 300) throw new Error('Gemini said ' + code + ': ' + raw.slice(0, 300));
     var data = JSON.parse(res.getContentText());
     var cand = (data.candidates || [])[0] || {};
     var text = ((cand.content || {}).parts || []).map(function (p) { return p.text || ''; }).join('');
     var sources = (((cand.groundingMetadata || {}).groundingChunks) || [])
       .map(function (c) { return c.web ? (c.web.title || c.web.uri) : ''; }).filter(String);
     return { text: text, sources: sources };
+  }
+}
+
+/* Google gives no Google Search in Gemini on the free tier for newer models (429, quota 0).
+   The check then carries on without it: those answers show as "not checked". */
+var NO_FREE_SEARCH = /limit:\s*0|"quotaValue"\s*:\s*"0"|free[_ ]?tier|billing|not available/i;
+var SEARCH_OFF = false;
+function quotaError_(kind, lasting) {
+  var e = new Error(kind === 'day'
+    ? 'Gemini\'s free daily limit is used up. Run the rest tomorrow.'
+    : 'Gemini with Google Search is not available on the free tier.');
+  e.quota = kind;
+  e.lasting = lasting;
+  return e;
+}
+function searchOff_() {
+  return SEARCH_OFF || PropertiesService.getScriptProperties().getProperty('GEMINI_SEARCH') === 'off';
+}
+/* A Gemini call with Google Search, or null when search isn't available (then switched off). */
+function askWithSearch_(prompt) {
+  if (searchOff_()) return null;
+  try { return gemini_(prompt, true).text; } catch (e) {
+    if (e.quota !== 'search') throw e;
+    SEARCH_OFF = true;
+    if (e.lasting) PropertiesService.getScriptProperties().setProperty('GEMINI_SEARCH', 'off');
+    return null;
   }
 }
 
@@ -595,6 +640,7 @@ function teamBlocks_(result) {
   b.push(h_(2, 'For the team: Gemini\'s answers word for word'));
   [['en', 'memory', 'English, from memory'], ['en', 'search', 'English, with Google Search'], ['el', 'memory', 'Greek, from memory'], ['el', 'search', 'Greek, with Google Search']]
     .forEach(function (x) {
+      if (!ans[x[0]][x[1]]) return;
       b.push(toggle_(x[2], ans[x[0]][x[1]].map(function (t, i) { return para_([txt_(ans.questions[x[0]][i] + '\n', true), txt_(t)]); })));
     });
   return b;
@@ -1060,22 +1106,30 @@ function buildStudy() {
 }
 
 function summarise_(sector, list) {
-  var c = { right: 0, wrong: 0, missing: 0, unclear: 0 }, ment = { Yes: 0, Partly: 0, No: 0 }, total = 0, perQ = [0, 0, 0, 0, 0];
+  var c = { right: 0, wrong: 0, missing: 0, unclear: 0 }, ment = { Yes: 0, Partly: 0, No: 0 }, total = 0, perQ = [0, 0, 0, 0, 0], perQn = [0, 0, 0, 0, 0];
   list.forEach(function (it) {
     total += score_(it.d.rows);
     var k = counts_(it.d.rows);
     Object.keys(c).forEach(function (x) { c[x] += k[x] || 0; });
     if (ment.hasOwnProperty(it.d.mentioned)) ment[it.d.mentioned]++;
-    it.d.rows.forEach(function (r, i) { ['memory', 'search'].forEach(function (x) { if (r[x] === 'wrong' || r[x] === 'missing') perQ[i]++; }); });
+    it.d.rows.forEach(function (r, i) {
+      ['memory', 'search'].forEach(function (x) {
+        if (!c.hasOwnProperty(r[x])) return;
+        perQn[i]++;
+        if (r[x] === 'wrong' || r[x] === 'missing') perQ[i]++;
+      });
+    });
   });
-  var cells = list.length * SHORT_Q.length * 2;
+  var cells = Math.max(1, c.right + c.wrong + c.missing + c.unclear);
+  var qpct = function (i) { return perQn[i] ? Math.round(perQ[i] / perQn[i] * 100) : 0; };
   var pct = {};
   Object.keys(c).forEach(function (x) { pct[x] = Math.round(c[x] / cells * 100); });
-  var worst = perQ.indexOf(Math.max.apply(null, perQ));
+  var rates = SHORT_Q.map(function (q, i) { return qpct(i); });
+  var worst = rates.indexOf(Math.max.apply(null, rates));
   return {
     sector: sector, n: list.length, avg: Math.round(total / list.length),
-    yes: ment.Yes, partly: ment.Partly, no: ment.No, pct: pct, perQ: perQ,
-    weakest: SHORT_Q[worst] + ' (' + Math.round(perQ[worst] / (list.length * 2) * 100) + '% wrong or missing)'
+    yes: ment.Yes, partly: ment.Partly, no: ment.No, pct: pct, rates: rates,
+    weakest: SHORT_Q[worst] + ' (' + rates[worst] + '% wrong or missing)'
   };
 }
 
@@ -1141,7 +1195,7 @@ function studyBlocks_(all, table, th, days) {
   }))));
   b.push(h_(2, 'By question (all businesses)'));
   b.push(table_([['Question', 'Wrong or missing']].concat(SHORT_Q.map(function (q, i) {
-    return [q, Math.round(all.perQ[i] / (all.n * 2) * 100) + '%'];
+    return [q, all.rates[i] + '%'];
   }))));
   if (th.themes.length) {
     b.push(h_(2, 'What we saw'));
@@ -1162,7 +1216,7 @@ function studyBlocks_(all, table, th, days) {
   ['For each business we asked Gemini 5 everyday questions (what they do, opening hours, location and contact, a recommendation in the area, reviews), in Greek and in English, once from memory and once with Google Search.',
     'We compared every answer with the business\'s own website: right, wrong, missing, or unclear when the website does not say.',
     'The IVELRO accuracy score counts the 10 answers per business: 1 for right, ½ for unclear, 0 for wrong or missing, shown out of 100. It is our own measure, not a ranking.',
-    'Only Gemini was asked. ChatGPT, Perplexity and others may answer differently, and AI answers change over time.',
+    'Only Gemini was asked (with Google Search where the free tier allowed it). ChatGPT, Perplexity and others may answer differently, and AI answers change over time.',
     'The businesses were chosen by us (small and medium businesses in Athens with a website), so this is a snapshot, not a statistical sample.',
     'No business is named in anything we publish.'].forEach(function (s) { b.push(bullet_(s)); });
   return b;

@@ -104,9 +104,15 @@ tool says, so we never promise rankings or results.
   and again from what comes back. Check the numbers against tab Study before publishing.
 
 ## Free tier limits
-A check uses 5 Gemini requests (6 if it has to find the website). The free tier limits requests per
-minute and per day. When Gemini says 429, the script waits and retries; a row that still fails can
-simply be run again later. With 60 rows to check, spread them over a few days.
+- Google doesn't give Google Search inside Gemini on the free tier for the newer models. When Google
+  refuses it, the machine switches search off by itself (Script property `GEMINI_SEARCH` = `off`) and
+  checks carry on with Gemini's own answers. The "with Google Search" column then says "not checked",
+  and the score counts only the answers that were checked. **Test the keys** shows which case you're in
+  and turns search back on if Google allows it again.
+- Without search a check uses 3 Gemini requests; with search, 5 (6 if it has to find the website).
+- The free tier also limits requests per minute and per day. Per-minute limits are retried. When the
+  daily limit is used up, Status says so; run the rest the next day. With 60 rows, spread them over a
+  few days.
 
 ## When Google renames the model
 The script uses `gemini-3.5-flash-lite`. If Test the keys says Gemini answered 404 ("model is no longer
