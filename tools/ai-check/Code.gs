@@ -34,7 +34,7 @@ var CLIENTS_FOLDER = '1TvtUj87vHEeS0oSP7Pq4k1HWi7Ls1CBr';   // Drive: IVELRO →
 var PROPOSALS_FOLDER = '15iZx6Mol5geTyMnhWKVyCOz0l2jCyz4H'; // Drive: IVELRO → Proposals (Sales)
 var TRACKER_SHEET = '1H8dcdQS67kv-rY7MhNc7csP5JnND0sLbtBbEPrFqMqs'; // Client projects tracker
 var TEMPLATES = { EN: '1WsTjRf8Ary8y7K2UJcA5Mii5_V8xMWt0nbUp5hfzcC0', EL: '14nBKpDC8b5bXrZl8NCOTYlNAe-B9FQPwWPbAidXNRn8' };
-var MODEL = 'gemini-2.5-flash';                       // free tier; change here if Google renames it
+var MODEL = 'gemini-3.5-flash-lite';                  // free tier; if Google retires it, set Script property GEMINI_MODEL
 var TZ = 'Europe/Athens';
 var SHEET_NAME = 'Checks';
 var COLS = { business: 1, website: 2, area: 3, type: 4, checkedBy: 5, status: 6, notion: 7, checkedOn: 8, summary: 9, purpose: 10, score: 11, details: 12 };
@@ -462,7 +462,8 @@ function gemini_(prompt, withSearch, asJson) {
   var body = { contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature: 0.3 } };
   if (withSearch) body.tools = [{ google_search: {} }];
   if (asJson) body.generationConfig.responseMimeType = 'application/json';
-  var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + MODEL + ':generateContent';
+  var model = PropertiesService.getScriptProperties().getProperty('GEMINI_MODEL') || MODEL;
+  var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent';
   for (var attempt = 1; ; attempt++) {
     var res = UrlFetchApp.fetch(url, {
       method: 'post', contentType: 'application/json', muteHttpExceptions: true,

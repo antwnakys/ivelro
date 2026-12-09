@@ -108,5 +108,10 @@ A check uses 5 Gemini requests (6 if it has to find the website). The free tier 
 minute and per day. When Gemini says 429, the script waits and retries; a row that still fails can
 simply be run again later. With 60 rows to check, spread them over a few days.
 
+## When Google renames the model
+The script uses `gemini-3.5-flash-lite`. If Test the keys says Gemini answered 404 ("model is no longer
+available"), add a Script property `GEMINI_MODEL` with the name Google suggests in that message. No code
+change needed.
+
 ## Changing it
 Edit `Code.gs`, run the tests, commit, then paste it into Apps Script again and save.
