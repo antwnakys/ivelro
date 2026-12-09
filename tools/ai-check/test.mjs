@@ -1,47 +1,179 @@
-// Offline test for tools/ai-check/Code.gs: runs it in Node with fake Apps Script services,
-// a fake website, a fake Gemini and a fake Notion. No keys, no network.
+// Offline test for tools/ai-check/Code.gs: runs it in Node with fake Apps Script services
+// (sheets, Drive, Docs, triggers), a fake website, a fake Gemini and a fake Notion.
+// No keys, no network.
 //   node tools/ai-check/test.mjs
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
 
 const code = readFileSync(new URL('./Code.gs', import.meta.url), 'utf8');
+const NOW = Date.parse('2026-12-09T10:00:00Z');
 
-function makeWorld({ geminiFails = 0, siteDown = false, badJson = false } = {}) {
-  const calls = { gemini: [], notion: [], fetched: [] };
-  const sheetValues = [
-    ['Business', 'Website', 'City / area', 'Type of business', 'Checked by', 'Status', 'Notion draft', 'Checked on', 'Summary'],
-    ['Demo Physio Athens', 'demo-physio.example', 'Athens', 'physiotherapist', 'George', '', '', '', ''],
-    ['', '', '', '', '', '', '', '', ''],
-    ['Done Already', 'x.example', 'Athens', 'cafe', 'Haris', 'Draft ready', '', '', '']
-  ];
-  const range = (r, c, nr = 1, nc = 1) => ({
-    getValues: () => sheetValues.slice(r - 1, r - 1 + nr).map(row => row.slice(c - 1, c - 1 + nc)),
-    setValue: v => { sheetValues[r - 1][c - 1] = v; },
-    setValues: v => { v.forEach((row, i) => row.forEach((x, j) => { (sheetValues[r - 1 + i] ||= [])[c - 1 + j] = x; })); return range(r, c, nr, nc); },
-    setFontWeight: () => range(r, c, nr, nc),
-    setDataValidation: () => {},
-    getRow: () => r
-  });
-  const sheet = { getRange: range, getLastRow: () => sheetValues.length, getActiveRange: () => range(2, 1), setFrozenRows() {}, setColumnWidth() {} };
+const HEAD = ['Business', 'Website', 'City / area', 'Type of business', 'Checked by', 'Status', 'Notion draft', 'Checked on', 'Summary', 'Purpose', 'Score', 'Details'];
+const TRACKER_HEAD = ['ID', 'Business', 'Industry', 'Contact person', 'Phone', 'Email', 'Service', 'Stage', 'Next step', 'Responsible', 'Start date', 'Launch date', 'Client website', 'Systems and tools', 'Runs on', 'Renewal of', 'Next renewal', 'Project price (€)', 'Support package', 'Monthly fee (€)', 'Last monthly check', 'Notes', 'Last updated'];
+
+// A fake proposal template: one item per paragraph or table row, as in the real doc.
+const TEMPLATE_EN = [
+  ['p', 'IVELRO Proposal Template'],
+  ['p', 'Copy this doc for each new client and replace everything in [square brackets]. Prices come from the IVELRO price list.'],
+  ['p', 'Proposal for [Client name]'],
+  ['row', 'Client | [Business name, contact person]'],
+  ['row', 'Date | [DD/MM/YYYY]'],
+  ['row', 'Prepared by | [Your name], IVELRO'],
+  ['row', 'Valid until | [Date, 30 days from today]'],
+  ['p', 'We start once you accept and the first payment arrives. Total time: about [X] weeks.'],
+  ['row', '1. Discovery | We map your workflows | [Date]'],
+  ['row', '2. Plan | We show you how | [Date]'],
+  ['row', '3. Build | We build it | [Date]'],
+  ['row', '4. Go live | It goes live | [Date]'],
+  ['p', 'To keep to these dates, we\'ll need from you: [e.g. access] by [date].'],
+  ['row', '[Service from the price list, e.g. Automation package (up to 3 connected workflows)] | €[400]'],
+  ['row', '[Extra, e.g. AI integration] | €[350]'],
+  ['row', 'First-client discount ([20]%) | −€[150]'],
+  ['row', 'Total | €[600]'],
+  ['row', 'Optional: [Automation support] | €[25] / month'],
+  ['p', 'This proposal is valid until [date]. Questions? Contact [your name] at [email] or [phone].']
+];
+
+function makeWorld({ geminiFails = 0, siteDown = false, badJson = false, checks, leads = [], tick = 0, foundSite = 'Found it: https://www.booking.com/hotel/x.html and https://demo-found.example/en/.' } = {}) {
+  let clock = NOW;
+  const calls = { gemini: [], notion: [], fetched: [], toasts: [], triggers: [], created: [], deletedTriggers: [], folders: [], files: [] };
+
+  // ---- sheets ----
+  function makeSheet(name, values) {
+    const sh = {
+      values, name,
+      getName: () => name,
+      setName: n => { sh.name = n; return sh; },
+      getRange: (r, c, nr = 1, nc = 1) => range(sh, r, c, nr, nc),
+      getLastRow: () => { let n = values.length; while (n > 0 && values[n - 1].every(x => x === '' || x === undefined)) n--; return n; },
+      getLastColumn: () => Math.max(0, ...values.map(r => r.length)),
+      appendRow: row => { values.splice(sh.getLastRow(), 0, row.slice()); },
+      getActiveRange: () => range(sh, sh.activeRow || 2, 1),
+      setFrozenRows() {}, setColumnWidth() {},
+      clear: () => { values.length = 0; }
+    };
+    return sh;
+  }
+  function range(sh, r, c, nr, nc) {
+    const v = sh.values;
+    return {
+      getValues: () => Array.from({ length: nr }, (_, i) => Array.from({ length: nc }, (_, j) => ((v[r - 1 + i] || [])[c - 1 + j] ?? ''))),
+      setValue: x => { (v[r - 1] ||= [])[c - 1] = x; },
+      setValues: x => { x.forEach((row, i) => row.forEach((y, j) => { (v[r - 1 + i] ||= [])[c - 1 + j] = y; })); return range(sh, r, c, nr, nc); },
+      setFontWeight: () => range(sh, r, c, nr, nc),
+      setDataValidation: () => {},
+      getRow: () => r
+    };
+  }
+  const sheets = {
+    Checks: makeSheet('Checks', checks || [
+      HEAD,
+      ['Demo Physio Athens', 'demo-physio.example', 'Athens', 'physiotherapist', 'George', '', '', '', '', 'Lead', '', ''],
+      ['', '', '', '', '', '', '', '', '', '', '', ''],
+      ['Done Already', 'x.example', 'Athens', 'cafe', 'Haris', 'Draft ready', '', '', '', '', '', '']
+    ])
+  };
+  let active = sheets.Checks;
+  const ss = {
+    getSheetByName: n => sheets[n] || null,
+    getSheets: () => Object.values(sheets),
+    insertSheet: n => (sheets[n] = makeSheet(n, [])),
+    getActiveSheet: () => active,
+    toast: m => calls.toasts.push(m)
+  };
+  const tracker = makeSheet('Clients', [TRACKER_HEAD.slice(), ['abc12345', 'Existing Client Ltd']]);
+
+  // ---- Drive and Docs ----
+  let nextId = 1;
+  function makeFolder(name) {
+    const kids = [];
+    const f = {
+      name, kids, getName: () => name, getId: () => 'folder-' + name, getUrl: () => 'https://drive.google.com/drive/folders/' + encodeURIComponent(name),
+      getFoldersByName: n => { const m = kids.filter(k => k.name === n); return { hasNext: () => m.length > 0, next: () => m.shift() }; },
+      createFolder: n => { const k = makeFolder(n); kids.push(k); calls.folders.push(name + '/' + n); return k; },
+      createFile: blob => { calls.files.push({ folder: name, blob }); return { setName: n => { blob.name = n; return { getUrl: () => 'https://drive.google.com/file/d/pdf-1/view' }; } }; }
+    };
+    return f;
+  }
+  const folders = { '1TvtUj87vHEeS0oSP7Pq4k1HWi7Ls1CBr': makeFolder('Clients (Sales)'), '15iZx6Mol5geTyMnhWKVyCOz0l2jCyz4H': makeFolder('Proposals (Sales)') };
+  const docs = {};
+  const DriveApp = {
+    getFolderById: id => { if (!folders[id]) throw new Error('no folder ' + id); return folders[id]; },
+    getFileById: id => ({
+      getName: () => (docs[id] ? docs[id].name : 'template'),
+      makeCopy: (name, folder) => {
+        const nid = 'doc' + nextId++;
+        docs[nid] = { name, folder: folder.name, items: TEMPLATE_EN.map(([kind, text]) => ({ kind, text })), saved: false };
+        calls.created.push(nid);
+        return { getId: () => nid, getUrl: () => 'https://docs.google.com/document/d/' + nid + '/edit' };
+      },
+      getAs: mime => ({ mime, from: id })
+    })
+  };
+  const ET = { TABLE_ROW: 'TABLE_ROW', PARAGRAPH: 'PARAGRAPH', TABLE_CELL: 'TABLE_CELL', TEXT: 'TEXT', BODY_SECTION: 'BODY_SECTION' };
+  const DocumentApp = {
+    ElementType: ET,
+    openById: id => {
+      const d = docs[id];
+      const element = item => {
+        const remove = () => { d.items.splice(d.items.indexOf(item), 1); };
+        const row = { getType: () => ET.TABLE_ROW, getParent: () => null, removeFromParent: remove };
+        const cell = { getType: () => ET.TABLE_CELL, getParent: () => row };
+        const para = { getType: () => ET.PARAGRAPH, getParent: () => (item.kind === 'row' ? cell : { getType: () => ET.BODY_SECTION, getParent: () => null }), removeFromParent: remove };
+        return { getType: () => ET.TEXT, getParent: () => para, asText: () => ({ replaceText: (p, v) => { item.text = item.text.replace(new RegExp(p, 'g'), () => v); } }) };
+      };
+      const body = {
+        findText: p => { const item = d.items.find(i => new RegExp(p).test(i.text)); return item ? { getElement: () => element(item) } : null; },
+        replaceText: (p, v) => { d.items.forEach(i => { i.text = i.text.replace(new RegExp(p, 'g'), () => v); }); }
+      };
+      return { getBody: () => body, saveAndClose: () => { d.saved = true; } };
+    }
+  };
+
+  // ---- triggers ----
+  const ScriptApp = {
+    getProjectTriggers: () => calls.triggers.slice(),
+    deleteTrigger: t => { calls.triggers.splice(calls.triggers.indexOf(t), 1); calls.deletedTriggers.push(t.fn); },
+    newTrigger: fn => {
+      const t = { fn, spec: {}, getHandlerFunction: () => fn };
+      const b = {
+        timeBased: () => b, onMonthDay: d => { t.spec.monthDay = d; return b; }, atHour: h => { t.spec.hour = h; return b; },
+        inTimezone: z => { t.spec.tz = z; return b; }, everyHours: h => { t.spec.everyHours = h; return b; }, after: ms => { t.spec.after = ms; return b; },
+        create: () => { calls.triggers.push(t); return t; }
+      };
+      return b;
+    }
+  };
+
+  // ---- Gemini, Notion and the website ----
   let geminiLeft = geminiFails;
+  let pageNo = 0;
   const resp = (code, body) => ({ getResponseCode: () => code, getContentText: () => (typeof body === 'string' ? body : JSON.stringify(body)) });
-
   const UrlFetchApp = {
     fetch(url, opts = {}) {
       if (url.includes('generativelanguage.googleapis.com')) {
+        clock += tick;
         const body = JSON.parse(opts.payload);
         calls.gemini.push({ url, body, key: opts.headers['x-goog-api-key'] });
         if (geminiLeft-- > 0) return resp(429, { error: 'quota' });
         const prompt = body.contents[0].parts[0].text;
         let text;
-        if (body.generationConfig.responseMimeType === 'application/json') {
+        if (/What is the official website/.test(prompt)) {
+          text = foundSite;
+        } else if (/write up a small study/.test(prompt)) {
+          text = JSON.stringify({
+            headline_en: 'Most Athens businesses are described wrongly by Demo Physio Athens', headline_el: 'Τίτλος',
+            findings_en: ['Finding one'], themes: [{ title: 'Hours', detail: 'Hours are often wrong at demo-physio.example' }],
+            advice_en: ['Keep hours the same everywhere'], instagram_el: ['Διαφάνεια 1', 'Διαφάνεια 2'], instagram_en: ['Slide one'], press_en: 'Press paragraph.'
+          });
+        } else if (body.generationConfig.responseMimeType === 'application/json') {
           text = badJson ? 'Sorry, here you go:\n```json\n{"mentioned":"Partly","rows":[{"memory":"WRONG","search":"right","note":"old hours"}],"problems":["Two different opening hours"],"fixes":["Pick one set of hours", {"fix":"Say Athens, Greece","why":"US clinics share the name"}],"hook":"Your site shows two opening hours.","summary":"Hours conflict."}\n```'
             : JSON.stringify({
               facts: { what: 'Physiotherapy', hours: 'Mon–Fri 15:00–21:00', address: 'Example St 1', phone: '210 000 0000', email: '' },
               rows: [1, 2, 3, 4, 5].map(i => ({ memory: i === 2 ? 'wrong' : 'right', search: i === 4 ? 'missing' : 'right', note: 'note ' + i })),
               mentioned: 'No', problems: ['p1', 'p2', 'p3'], fixes: [{ fix: 'f1', why: 'w1' }, { fix: 'f2', why: 'w2' }, { fix: 'f3', why: 'w3' }, { fix: 'f4', why: 'extra' }],
-              hook: 'Gemini gives the wrong hours.', summary: 'Two sentences.'
+              hook: 'Gemini gives the wrong hours.', hook_el: 'Το Gemini δίνει λάθος ωράριο.', summary: 'Two sentences.'
             });
         } else if (/Reply with the single word/.test(prompt)) {
           text = 'ok';
@@ -53,9 +185,12 @@ function makeWorld({ geminiFails = 0, siteDown = false, badJson = false } = {}) 
         return resp(200, { candidates: [{ content: { parts: [{ text }] }, groundingMetadata: body.tools ? { groundingChunks: [{ web: { title: 'example.gr', uri: 'https://example.gr' } }] } : undefined }] });
       }
       if (url.startsWith('https://api.notion.com')) {
-        calls.notion.push({ url, method: opts.method, body: opts.payload ? JSON.parse(opts.payload) : null });
-        if (opts.method === 'get') return resp(200, { id: 'db' });
-        return resp(200, { id: 'page-123', url: 'https://www.notion.so/page-123' });
+        const c = { url, method: opts.method, body: opts.payload ? JSON.parse(opts.payload) : null };
+        calls.notion.push(c);
+        if (opts.method === 'get') return resp(200, { id: 'x' });
+        if (url.endsWith('/query')) return resp(200, { results: leads, has_more: false });
+        if (url.endsWith('/pages') && opts.method === 'post') { pageNo++; return resp(200, { id: 'page-' + pageNo, url: 'https://www.notion.so/page-' + pageNo }); }
+        return resp(200, {});
       }
       calls.fetched.push(url);
       if (siteDown) return resp(503, 'down');
@@ -63,13 +198,27 @@ function makeWorld({ geminiFails = 0, siteDown = false, badJson = false } = {}) 
       return resp(200, '<html><head><style>.a{}</style><script>var x=1</script></head><body><h1>Demo Physio</h1><p>Mon&nbsp;–&nbsp;Fri 15:00–21:00</p><a href="/contact">Contact</a></body></html>');
     }
   };
+
+  class FakeDate extends Date {
+    constructor(...a) { if (a.length) super(...a); else super(clock); }
+    static now() { return clock; }
+  }
+  const pad = n => String(n).padStart(2, '0');
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const formatDate = (d, tz, f) => {
+    const x = new Date(d.getTime() + 2 * 3600 * 1000); // Athens in winter
+    return f.replace(/'([^']*)'/g, '\u0001$1\u0001').replace('MMMM', MONTHS[x.getUTCMonth()]).replace('yyyy', x.getUTCFullYear()).replace('MM', pad(x.getUTCMonth() + 1))
+      .replace('dd', pad(x.getUTCDate())).replace('HH', pad(x.getUTCHours())).replace('mm', pad(x.getUTCMinutes())).replace(/\u0001/g, '');
+  };
+
   const ctx = {
-    console, JSON, Date, Math, String, Array, Object, parseInt, Error,
-    UrlFetchApp,
+    console, JSON, Math, String, Array, Object, Number, RegExp, parseInt, parseFloat, isNaN, Error, Date: FakeDate,
+    UrlFetchApp, DriveApp, DocumentApp, ScriptApp,
     PropertiesService: { getScriptProperties: () => ({ getProperty: k => ({ GEMINI_API_KEY: 'g-key', NOTION_TOKEN: 'n-key' })[k] || null }) },
-    Utilities: { sleep() {}, formatDate: () => '2026-12-09' },
+    Utilities: { sleep() {}, formatDate, getUuid: () => '0123abcd-0000-0000-0000-000000000000' },
     SpreadsheetApp: {
-      getActive: () => ({ getSheetByName: () => sheet, getSheets: () => [sheet], toast() {} }),
+      getActive: () => ss,
+      openById: id => { assert.equal(id, '1H8dcdQS67kv-rY7MhNc7csP5JnND0sLbtBbEPrFqMqs'); return { getSheetByName: n => (n === 'Clients' ? tracker : null) }; },
       getUi: () => ({ alert: m => { calls.alert = m; }, createMenu: () => ({ addItem() { return this; }, addSeparator() { return this; }, addToUi() {} }) }),
       flush() {},
       newDataValidation: () => ({ requireValueInList() { return this; }, setAllowInvalid() { return this; }, build: () => ({}) })
@@ -77,17 +226,29 @@ function makeWorld({ geminiFails = 0, siteDown = false, badJson = false } = {}) 
   };
   vm.createContext(ctx);
   vm.runInContext(code, ctx);
-  return { ctx, calls, sheetValues };
+  const setActive = (name, row) => { active = sheets[name] || ctx.tab_(name); active.activeRow = row; };
+  return { ctx, calls, sheets, sheetValues: sheets.Checks.values, tracker, docs, folders, setActive, advance: ms => { clock += ms; } };
 }
+
+const textsOf = blocks => {
+  const all = JSON.stringify(blocks);
+  return (all.match(/"content":"((?:[^"\\]|\\.)*)"/g) || []).map(s => JSON.parse(s.slice(10)));
+};
+const pagesCreated = calls => calls.notion.filter(c => c.url.endsWith('/pages') && c.method === 'post');
+
+const plain = x => JSON.parse(JSON.stringify(x));
+const eq = (a, b, m) => assert.deepEqual(plain(a), plain(b), m);
 
 let passed = 0;
 const test = (name, fn) => { fn(); passed++; console.log('ok -', name); };
 
+/* ---------- the free check ---------- */
+
 test('parseAnswers_ splits numbered answers and fills gaps', () => {
   const { ctx } = makeWorld();
   const out = ctx.parseAnswers_('intro\n### 1\nA one\n## 2) A two\n#### 4: A four', 5);
-  assert.deepEqual(Array.from(out), ['A one', 'A two', '(no answer)', 'A four', '(no answer)']);
-  assert.deepEqual(Array.from(ctx.parseAnswers_('', 2)), ['(no answer)', '(no answer)']);
+  eq(Array.from(out), ['A one', 'A two', '(no answer)', 'A four', '(no answer)']);
+  eq(Array.from(ctx.parseAnswers_('', 2)), ['(no answer)', '(no answer)']);
 });
 
 test('htmlToText_ drops scripts and styles and decodes entities', () => {
@@ -104,28 +265,36 @@ test('absolute_ and contact page detection', () => {
   assert.equal(ctx.findContactLink_('<a href="/el/epikoinonia">Επικοινωνία</a>', 'https://a.gr/'), 'https://a.gr/el/epikoinonia');
 });
 
-test('a full check on a row: 5 Gemini calls, Notion page, sheet updated', () => {
+test('score_: right 1, unclear ½, wrong or missing 0, out of 100', () => {
+  const { ctx } = makeWorld();
+  const row = (m, s) => ({ memory: m, search: s });
+  assert.equal(ctx.score_([row('right', 'right'), row('right', 'right'), row('right', 'right'), row('right', 'right'), row('right', 'right')]), 100);
+  assert.equal(ctx.score_([row('wrong', 'right'), row('right', 'right'), row('right', 'right'), row('missing', 'right'), row('unclear', 'right')]), 75);
+});
+
+test('a full check on a row: 5 Gemini calls, Notion page with first emails, sheet updated', () => {
   const { ctx, calls, sheetValues } = makeWorld();
   ctx.runSelectedRow();
   assert.equal(calls.gemini.length, 5, '2 languages × (memory + search) + analysis');
   assert.equal(calls.gemini.filter(c => c.body.tools).length, 2, 'two calls use Google Search');
   assert.ok(calls.gemini.every(c => c.key === 'g-key' && !c.url.includes('key=')), 'key goes in a header, not the URL');
-  assert.deepEqual(calls.fetched, ['https://demo-physio.example', 'https://demo-physio.example/contact']);
+  eq(calls.fetched, ['https://demo-physio.example', 'https://demo-physio.example/contact']);
   const analysisPrompt = calls.gemini[4].body.contents[0].parts[0].text;
   assert.match(analysisPrompt, /Mon – Fri 15:00–21:00/);
   assert.match(analysisPrompt, /\(no answer\)/, 'missing 5th answer reaches the analysis');
+  assert.match(analysisPrompt, /hook_el/);
   assert.match(calls.gemini[2].body.contents[0].parts[0].text, /Τι κάνει η επιχείρηση Demo Physio Athens στην περιοχή Athens;/, 'Greek questions filled in');
   assert.match(calls.gemini[0].body.contents[0].parts[0].text, /4\. Which physiotherapist would you recommend in Athens\?/);
 
-  const create = calls.notion.find(c => c.url.endsWith('/pages'));
+  const create = pagesCreated(calls)[0];
   const p = create.body.properties;
   assert.equal(create.body.parent.database_id, '4300ece1787581e8b7a1c960a75511ab');
   assert.equal(p.Business.title[0].text.content, 'Demo Physio Athens');
   assert.equal(p['Checked by'].select.name, 'George');
   assert.equal(p['Mentioned by AI?'].select.name, 'No');
   assert.equal(p.Website.url, 'https://demo-physio.example');
-  assert.deepEqual(p['Tools checked'].multi_select, [{ name: 'Gemini' }]);
-  assert.match(p.Notes.rich_text[0].text.content, /HOOK: Gemini gives the wrong hours/);
+  eq(p['Tools checked'].multi_select, [{ name: 'Gemini' }]);
+  assert.match(p.Notes.rich_text[0].text.content, /Score 80\/100\. HOOK: Gemini gives the wrong hours/);
 
   const blocks = create.body.children;
   assert.ok(blocks.length <= 90);
@@ -134,17 +303,71 @@ test('a full check on a row: 5 Gemini calls, Notion page, sheet updated', () => 
   assert.equal(table.table.children[2].table_row.cells[1][0].text.content, '✗ wrong');
   assert.equal(table.table.children[4].table_row.cells[2][0].text.content, '– missing');
   assert.equal(blocks.filter(b => b.type === 'numbered_list_item').length, 3, 'exactly 3 fixes');
-  const all = JSON.stringify(blocks);
-  assert.ok(!/guarantee(?!.*No one can guarantee)/.test(all.replace(/No one can guarantee what an AI tool will say/g, '')), 'no promises');
-  // every text object under Notion's limit
-  const texts = all.match(/"content":"((?:[^"\\]|\\.)*)"/g).map(s => JSON.parse(s.slice(10)));
-  assert.ok(texts.every(t => t.length <= 2000));
-  assert.equal(blocks.filter(b => b.type === 'toggle').length, 4);
+  const texts = textsOf(blocks);
+  assert.ok(texts.every(t => t.length <= 2000), 'every text object under Notion\'s limit');
+  assert.ok(!texts.some(t => /guarantee/i.test(t) && !/(No one|Κανείς δεν μπορεί)/.test(t)), 'no promises');
+  const toggles = blocks.filter(b => b.type === 'toggle');
+  assert.equal(toggles.length, 6, '2 first emails + 4 answer sets');
+  const el = textsOf(toggles[0].toggle.children).join('\n');
+  assert.match(el, /Τι λένε τα εργαλεία AI για την επιχείρησή σας/);
+  assert.match(el, /Ονομάζομαι Γιώργος/);
+  assert.match(el, /Το Gemini δίνει λάθος ωράριο\./);
+  assert.match(el, /George Glykeas\nIVELRO · automation@ivelro\.com · ivelro\.com/);
+  const en = textsOf(toggles[1].toggle.children).join('\n');
+  assert.match(en, /What AI tools say about Demo Physio Athens/);
+  assert.match(en, /I'm George from IVELRO/);
+  assert.match(en, /No one can guarantee/);
 
   assert.equal(sheetValues[1][5], 'Draft ready: check it in Notion');
-  assert.equal(sheetValues[1][6], 'https://www.notion.so/page-123');
+  assert.equal(sheetValues[1][6], 'https://www.notion.so/page-1');
   assert.equal(sheetValues[1][7], '2026-12-09');
   assert.equal(sheetValues[1][8], 'Two sentences.');
+  assert.equal(sheetValues[1][10], 80);
+  const d = JSON.parse(sheetValues[1][11]);
+  eq(d.rows[1], ['wrong', 'right']);
+  assert.equal(d.mentioned, 'No');
+  assert.ok(!/Answer 1/.test(sheetValues[1][11]), 'details keep no answers');
+});
+
+test('a Study row keeps only the numbers: no Notion page', () => {
+  const { ctx, calls, sheetValues } = makeWorld({
+    checks: [HEAD, ['Study Hotel', 'hotel.example', 'Plaka, Athens', 'boutique hotel', '', '', '', '', '', 'Study', '', '']]
+  });
+  ctx.runSelectedRow();
+  assert.equal(calls.notion.length, 0);
+  assert.equal(sheetValues[1][5], 'Done (study)');
+  assert.equal(sheetValues[1][10], 80);
+});
+
+test('no website in the row: Gemini finds it, skips booking sites, the row shows it', () => {
+  const { ctx, calls, sheetValues } = makeWorld({
+    checks: [HEAD, ['Found Hotel', '', 'Plaka, Athens', 'boutique hotel', 'Haris', '', '', '', '', 'Lead', '', '']]
+  });
+  ctx.runSelectedRow();
+  assert.equal(calls.gemini.length, 6);
+  assert.ok(calls.gemini[0].body.tools, 'the lookup uses Google Search');
+  assert.equal(sheetValues[1][1], 'https://demo-found.example/en/');
+  assert.equal(calls.fetched[0], 'https://demo-found.example/en/');
+  assert.match(JSON.stringify(pagesCreated(calls)[0].body.children), /Gemini searched for it and found https:\/\/demo-found\.example\/en\/\. Check that it is theirs/);
+});
+
+test('no website and none found: the check runs without one', () => {
+  const { ctx, calls, sheetValues } = makeWorld({
+    foundSite: 'none',
+    checks: [HEAD, ['Ghost Ltd', '', 'Athens', 'accountant', '', '', '', '', '', 'Study', '', '']]
+  });
+  ctx.runSelectedRow();
+  assert.equal(sheetValues[1][1], '');
+  assert.equal(calls.fetched.length, 0);
+  assert.equal(sheetValues[1][5], 'Done (study)');
+});
+
+test('no Checked by: the first email has placeholders and info@', () => {
+  const { ctx } = makeWorld();
+  const m = ctx.firstEmail_({ business: 'X', checkedBy: '' }, { hook: '', hookEl: '' }, 'el');
+  assert.match(m.body, /\{το όνομά σας\}/);
+  assert.match(m.body, /info@ivelro\.com/);
+  assert.match(m.body, /Βρήκαμε σημεία/);
 });
 
 test('rate limits are retried', () => {
@@ -164,14 +387,13 @@ test('Gemini that keeps failing shows an error in the sheet, nothing in Notion',
 test('website down: the check still runs and says so', () => {
   const { ctx, calls } = makeWorld({ siteDown: true });
   ctx.runSelectedRow();
-  const blocks = calls.notion.find(c => c.url.endsWith('/pages')).body.children;
-  assert.match(JSON.stringify(blocks), /Could not read the website \(website answered 503\)/);
+  assert.match(JSON.stringify(pagesCreated(calls)[0].body.children), /Could not read the website \(website answered 503\)/);
 });
 
 test('messy JSON from Gemini is tolerated and normalised', () => {
   const { ctx, calls } = makeWorld({ badJson: true });
   ctx.runSelectedRow();
-  const create = calls.notion.find(c => c.url.endsWith('/pages'));
+  const create = pagesCreated(calls)[0];
   assert.equal(create.body.properties['Mentioned by AI?'].select.name, 'Partly');
   const rows = create.body.children.find(b => b.type === 'table').table.children;
   assert.equal(rows[1].table_row.cells[1][0].text.content, '✗ wrong');
@@ -184,14 +406,321 @@ test('messy JSON from Gemini is tolerated and normalised', () => {
 test('run all pending rows skips empty and finished rows', () => {
   const { ctx, calls } = makeWorld();
   ctx.runPendingRows();
-  assert.equal(calls.notion.filter(c => c.url.endsWith('/pages')).length, 1);
+  assert.equal(pagesCreated(calls).length, 1);
 });
 
-test('testKeys reports both services', () => {
+test('testKeys reports every service', () => {
   const { ctx, calls } = makeWorld();
   ctx.testKeys();
   assert.match(calls.alert, /Gemini: ok/);
-  assert.match(calls.alert, /Notion: ok/);
+  for (const s of ['Free AI Check Log', 'Clients & Leads', 'Projects', 'AI Monitoring Reports', 'IVELRO HQ', 'Clients folder', 'Proposals folder', 'proposal templates', 'Client projects tracker']) {
+    assert.match(calls.alert, new RegExp(s + ': ok'));
+  }
+});
+
+test('setUpSheet makes every tab with its headers', () => {
+  const { ctx, sheets } = makeWorld();
+  ctx.setUpSheet();
+  eq(sheets.Checks.values[0], HEAD);
+  for (const t of ['Monitor', 'History', 'Proposals', 'Study', 'Log']) eq(sheets[t].values[0], Array.from(ctx.TABS[t]));
+});
+
+test('switchOnAutomaticJobs sets two triggers and can run twice', () => {
+  const { ctx, calls } = makeWorld();
+  ctx.switchOnAutomaticJobs();
+  ctx.switchOnAutomaticJobs();
+  assert.equal(calls.triggers.length, 2);
+  const monthly = calls.triggers.find(t => t.fn === 'runMonthlyMonitoring');
+  eq(monthly.spec, { monthDay: 1, hour: 9, tz: 'Europe/Athens' });
+  assert.equal(calls.triggers.find(t => t.fn === 'checkNewClients').spec.everyHours, 1);
+});
+
+/* ---------- monthly reports ---------- */
+
+function monitorWorld(opts = {}) {
+  const w = makeWorld(opts);
+  const mon = w.ctx.tab_('Monitor');
+  mon.appendRow(['Demo Physio Athens', 'demo-physio.example', 'Athens', 'physiotherapist', 'George', 'EL', 'Yes', '', '', '', '', '']);
+  mon.appendRow(['Paused Client', 'p.example', 'Athens', 'cafe', 'Haris', 'EN', 'No', '', '', '', '', '']);
+  mon.appendRow(['Done This Month', 'd.example', 'Athens', 'cafe', 'Haris', 'EN', 'Yes', new Date(NOW - 3 * 864e5), 90, '', '', '']);
+  return { ...w, mon };
+}
+
+test('monthly report: first month, Greek, skips paused and done-this-month clients', () => {
+  const { ctx, calls, mon, sheets } = monitorWorld();
+  ctx.runMonthlyMonitoring();
+  const pages = pagesCreated(calls);
+  assert.equal(pages.length, 1);
+  const pg = pages[0].body;
+  assert.equal(pg.parent.database_id, '4310ece1787581ecb6c9da2f02ba6988');
+  assert.equal(pg.properties.Report.title[0].text.content, 'Demo Physio Athens – December 2026');
+  assert.equal(pg.properties.Month.date.start, '2026-12-01');
+  assert.equal(pg.properties.Score.number, 80);
+  assert.equal(pg.properties.Change, undefined, 'no change on a first report');
+  assert.equal(pg.properties.Owner.select.name, 'George');
+  assert.equal(pg.properties.Status.select.name, 'Draft');
+  const texts = textsOf(pg.children).join('\n');
+  assert.match(texts, /Αναφορά αναζήτησης AI: Demo Physio Athens, Δεκέμβριος 2026/);
+  assert.match(texts, /Ο δείκτης ακρίβειας IVELRO αυτόν τον μήνα: 80\/100/);
+  assert.match(texts, /Δεν είναι κατάταξη/);
+  assert.match(texts, /πρώτη μηνιαία αναφορά/);
+  assert.match(texts, /✗ λάθος/);
+  assert.match(calls.gemini[4].body.contents[0].parts[0].text, /natural Greek/, 'problems and fixes asked in Greek');
+  eq(mon.values[1].slice(7, 12), ['2026-12-09', 80, 'first report', 'https://www.notion.so/page-1', 'Draft ready: check it in Notion']);
+  const h = sheets.History.values[1];
+  eq(h.slice(0, 9), ['2026-12-09', 'Demo Physio Athens', 80, 'No', 8, 1, 1, 0, 'https://www.notion.so/page-1']);
+});
+
+test('monthly report: compares with last month and shows the change', () => {
+  const { ctx, calls, mon } = monitorWorld();
+  const prevRows = [['right', 'right'], ['right', 'right'], ['right', 'right'], ['right', 'wrong'], ['unclear', 'unclear']];
+  ctx.tab_('History').appendRow(['2026-11-01', 'demo physio athens', 70, 'No', 7, 1, 0, 2, 'https://www.notion.so/old', JSON.stringify({ rows: prevRows, mentioned: 'No', problems: [] })]);
+  ctx.runMonthlyMonitoring();
+  const pg = pagesCreated(calls)[0].body;
+  assert.equal(pg.properties.Change.number, 10);
+  const texts = textsOf(pg.children).join('\n');
+  assert.match(texts, /80\/100 \(\+10 από τον προηγούμενο μήνα\)/);
+  assert.match(texts, /Ωράριο \(Gemini\): ✓ σωστό → ✗ λάθος/);
+  assert.match(texts, /Σας προτείνει στην περιοχή; \(Gemini με Google Search\): ✗ λάθος → – λείπει/);
+  assert.equal(mon.values[1][9], '+10');
+});
+
+test('monthly report: when time runs out it carries on in a minute', () => {
+  const { ctx, calls, mon } = monitorWorld({ tick: 50 * 1000 });
+  mon.appendRow(['Second Client', 'demo-physio.example', 'Athens', 'cafe', 'Haris', 'EN', 'Yes', '', '', '', '', '']);
+  mon.appendRow(['Third Client', 'demo-physio.example', 'Athens', 'cafe', 'Haris', 'EN', 'Yes', '', '', '', '', '']);
+  ctx.runMonthlyMonitoring();
+  assert.equal(pagesCreated(calls).length, 1, 'one check is 5 × 50 s; then the budget is spent');
+  assert.equal(calls.triggers.filter(t => t.fn === 'continueMonitoring').length, 1);
+  assert.equal(calls.triggers[0].spec.after, 60000);
+  ctx.continueMonitoring();
+  assert.ok(calls.deletedTriggers.includes('continueMonitoring'));
+  assert.equal(pagesCreated(calls).length, 2);
+  assert.match(textsOf(pagesCreated(calls)[1].body.children).join('\n'), /AI search report: Second Client, December 2026/, 'English for EN clients');
+});
+
+/* ---------- new clients ---------- */
+
+const lead = (over = {}) => ({
+  id: 'lead-1', url: 'https://www.notion.so/lead-1',
+  properties: {
+    Company: { type: 'title', title: [{ plain_text: 'Demo Physio Athens' }] },
+    'Contact person': { type: 'rich_text', rich_text: [{ plain_text: 'Maria Papadopoulou' }] },
+    Email: { type: 'email', email: 'maria@example.com' },
+    Phone: { type: 'phone_number', phone_number: '210 000 0000' },
+    Website: { type: 'url', url: 'https://demo-physio.example' },
+    Owner: { type: 'select', select: { name: 'Iasonas' } },
+    Industry: { type: 'select', select: { name: 'Clinic / health' } },
+    'Interested in': { type: 'multi_select', multi_select: [{ name: 'AI Search Presence' }] },
+    'Est. value €/month': { type: 'number', number: 150 },
+    Projects: { type: 'relation', relation: [] },
+    ...over
+  }
+});
+
+test('a new client gets folder, project, tracker row, Monitor row and welcome pack', () => {
+  const { ctx, calls, tracker, folders, sheets } = makeWorld({ leads: [lead()] });
+  ctx.checkNewClients();
+  const q = calls.notion.find(c => c.url.endsWith('/query'));
+  assert.equal(q.url, 'https://api.notion.com/v1/databases/4300ece1787581d69e7be4f04a4f0e7b/query');
+  eq(q.body.filter.and, [{ property: 'Stage', status: { equals: 'Client' } }, { property: 'Onboarded', checkbox: { equals: false } }]);
+
+  const clients = folders['1TvtUj87vHEeS0oSP7Pq4k1HWi7Ls1CBr'];
+  eq(clients.kids.map(k => k.name), ['Demo Physio Athens']);
+  eq(clients.kids[0].kids.map(k => k.name), ['Proposal & agreement', 'From the client', 'Delivered', 'Invoices']);
+
+  const project = pagesCreated(calls)[0].body;
+  assert.equal(project.parent.database_id, '4300ece178758130b0f5e5a8465e6f8b');
+  assert.equal(project.properties.Project.title[0].text.content, 'Demo Physio Athens – AI Search Presence');
+  eq(project.properties.Client.relation, [{ id: 'lead-1' }]);
+  assert.equal(project.properties.Service.select.name, 'AI Search Presence');
+  assert.equal(project.properties.Lead.select.name, 'Iasonas');
+  assert.equal(project.properties.Stage.status.name, 'Signed');
+  assert.equal(project.properties.Start.date.start, '2026-12-09');
+  assert.match(project.properties['Drive folder'].url, /Demo%20Physio%20Athens/);
+  assert.ok(project.children.filter(b => b.type === 'to_do').length >= 7);
+
+  const row = tracker.values[2];
+  const val = h => row[TRACKER_HEAD.indexOf(h)];
+  assert.equal(val('ID'), '0123abcd');
+  assert.equal(val('Business'), 'Demo Physio Athens');
+  assert.equal(val('Service'), 'AI Search Presence');
+  assert.equal(val('Stage'), 'Signed');
+  assert.equal(val('Responsible'), 'Iasonas');
+  assert.equal(val('Monthly fee (€)'), 150);
+  assert.equal(val('Last updated'), '2026-12-09T12:00');
+  assert.equal(row.length, TRACKER_HEAD.length);
+
+  eq(sheets.Monitor.values[1].slice(0, 7), ['Demo Physio Athens', 'https://demo-physio.example', 'Athens', 'clinic', 'Iasonas', 'EL', 'Yes']);
+
+  const append = calls.notion.find(c => c.url === 'https://api.notion.com/v1/blocks/lead-1/children');
+  const t = textsOf(append.body.children).join('\n');
+  assert.match(t, /Welcome pack \(made 2026-12-09\)/);
+  assert.match(t, /support@/);
+  assert.match(t, /Πελάτης: Τι χρειαζόμαστε από εσάς/);
+  assert.match(t, /Καλησπέρα σας Maria,/);
+  assert.match(t, /Μην στέλνετε ποτέ κωδικούς πρόσβασης με email/);
+  assert.match(t, /never send passwords by email/);
+  assert.match(t, /Iasonas Parthenis\nIVELRO · sales@ivelro\.com/);
+  assert.ok(JSON.stringify(append.body.children).includes('"link":{"url":"https://www.notion.so/page-1"}'), 'links to the new project');
+
+  const upd = calls.notion.find(c => c.url === 'https://api.notion.com/v1/pages/lead-1');
+  assert.equal(upd.method, 'patch');
+  assert.equal(upd.body.properties.Onboarded.checkbox, true);
+  assert.match(sheets.Log.values[1][2], /Drive folder, Notion project, tracker row, Monitor row/);
+});
+
+test('onboarding again does not duplicate: existing folder, project and tracker row are reused', () => {
+  const l = lead({
+    Company: { type: 'title', title: [{ plain_text: 'Existing Client Ltd' }] },
+    Projects: { type: 'relation', relation: [{ id: 'p-1' }] },
+    'Interested in': { type: 'multi_select', multi_select: [{ name: 'Local AI' }, { name: 'Automation & AI Integration' }] }
+  });
+  const { ctx, calls, tracker, folders, sheets } = makeWorld({ leads: [l] });
+  folders['1TvtUj87vHEeS0oSP7Pq4k1HWi7Ls1CBr'].createFolder('Existing Client Ltd');
+  ctx.checkNewClients();
+  assert.equal(folders['1TvtUj87vHEeS0oSP7Pq4k1HWi7Ls1CBr'].kids.length, 1);
+  assert.equal(pagesCreated(calls).length, 0, 'project already linked');
+  assert.equal(tracker.values.length, 2, 'already in the tracker');
+  assert.equal(sheets.Monitor, undefined, 'no AI Search Presence, no Monitor row');
+  assert.equal(calls.notion.find(c => c.url.endsWith('/pages/lead-1')).body.properties.Onboarded.checkbox, true);
+});
+
+test('a failing onboarding is logged and the lead is not ticked', () => {
+  const { ctx, calls, folders, sheets } = makeWorld({ leads: [lead()] });
+  delete folders['1TvtUj87vHEeS0oSP7Pq4k1HWi7Ls1CBr'];
+  ctx.checkNewClients();
+  assert.ok(!calls.notion.some(c => c.url.endsWith('/pages/lead-1')));
+  assert.match(sheets.Log.values[1][2], /Onboarding failed: no folder/);
+});
+
+/* ---------- proposals ---------- */
+
+test('proposal: copies the template and fills in prices, discount, dates and the sender', () => {
+  const { ctx, docs, sheets, setActive } = makeWorld();
+  const pro = ctx.tab_('Proposals');
+  pro.appendRow(['Demo Physio Athens', 'Maria Papadopoulou', 'EN', 'George', 'Automation package (up to 3 connected workflows)', 400, 'AI integration', 350, 20, 'Automation support', 25, 5, '', '', '']);
+  setActive('Proposals', 2);
+  ctx.makeProposalForRow();
+  const id = Object.keys(docs)[0];
+  const d = docs[id];
+  assert.equal(d.name, 'Proposal – Demo Physio Athens – 2026-12-09');
+  assert.equal(d.folder, 'Proposals (Sales)');
+  assert.ok(d.saved);
+  const text = d.items.map(i => i.text).join('\n');
+  assert.ok(!/Copy this doc/.test(text), 'instructions removed');
+  assert.match(text, /^IVELRO Proposal$/m);
+  assert.match(text, /Proposal for Demo Physio Athens/);
+  assert.match(text, /Client \| Demo Physio Athens, Maria Papadopoulou/);
+  assert.match(text, /Date \| 09\/12\/2026/);
+  assert.match(text, /Prepared by \| George Glykeas, IVELRO/);
+  assert.match(text, /Valid until \| 08\/01\/2027/);
+  assert.match(text, /about 5 weeks/);
+  assert.match(text, /Discovery \| We map your workflows \| Week 1/);
+  assert.match(text, /Plan \| We show you how \| Week 2/);
+  assert.match(text, /Build \| We build it \| Week 4/);
+  assert.match(text, /Go live \| It goes live \| Week 5/);
+  assert.match(text, /Automation package \(up to 3 connected workflows\) \| €400/);
+  assert.match(text, /AI integration \| €350/);
+  assert.match(text, /First-client discount \(20%\) \| −€150/);
+  assert.match(text, /Total \| €600/);
+  assert.match(text, /Optional: Automation support \| €25 \/ month/);
+  assert.match(text, /valid until 08\/01\/2027\. Questions\? Contact George Glykeas at automation@ivelro\.com\./);
+  assert.match(text, /by \[date\]/, 'the client-needs date is left for a person');
+  assert.equal(sheets.Proposals.values[1][13], 'https://docs.google.com/document/d/' + id + '/edit');
+  assert.match(sheets.Proposals.values[1][12], /^Doc ready/);
+});
+
+test('proposal: empty item 2, discount and monthly option remove their rows', () => {
+  const { ctx, docs, setActive } = makeWorld();
+  ctx.tab_('Proposals').appendRow(['Solo Ltd', '', 'EN', '', 'AI Search Presence set-up', '590', '', '', '', '', '', '', '', '', '']);
+  setActive('Proposals', 2);
+  ctx.makeProposalForRow();
+  const text = Object.values(docs)[0].items.map(i => i.text).join('\n');
+  assert.ok(!/Extra, e\.g\./.test(text));
+  assert.ok(!/discount/.test(text));
+  assert.ok(!/Optional:/.test(text));
+  assert.match(text, /Total \| €590/);
+  assert.match(text, /about 4 weeks/, 'default 4 weeks');
+  assert.match(text, /Client \| Solo Ltd$/m);
+  assert.match(text, /\[Your name\]/, 'no sender chosen: left for a person');
+});
+
+test('proposal: a missing price stops with a clear message; PDF needs the doc first', () => {
+  const { ctx, sheets, setActive, calls } = makeWorld();
+  ctx.tab_('Proposals').appendRow(['No Price', '', 'EN', 'George', 'Something', '', '', '', '', '', '', '', '', '', '']);
+  setActive('Proposals', 2);
+  ctx.makeProposalForRow();
+  assert.equal(sheets.Proposals.values[1][12], 'Error: fill in Item 1 and Price 1');
+  ctx.makePdfForRow();
+  assert.match(calls.toasts.at(-1), /Make the proposal doc first/);
+});
+
+test('proposal PDF goes to the Proposals folder', () => {
+  const { ctx, sheets, setActive, calls } = makeWorld();
+  ctx.tab_('Proposals').appendRow(['Demo', '', 'EN', 'George', 'X', 100, '', '', '', '', '', '', '', '', '']);
+  setActive('Proposals', 2);
+  ctx.makeProposalForRow();
+  ctx.makePdfForRow();
+  assert.equal(calls.files.length, 1);
+  assert.equal(calls.files[0].folder, 'Proposals (Sales)');
+  assert.equal(calls.files[0].blob.mime, 'application/pdf');
+  assert.match(calls.files[0].blob.name, /\.pdf$/);
+  assert.equal(sheets.Proposals.values[1][14], 'https://drive.google.com/file/d/pdf-1/view');
+});
+
+test('proposal menu outside the Proposals tab does nothing', () => {
+  const { ctx, calls, docs } = makeWorld();
+  ctx.makeProposalForRow();
+  assert.equal(Object.keys(docs).length, 0);
+  assert.match(calls.toasts.at(-1), /Open the Proposals tab/);
+});
+
+/* ---------- the study ---------- */
+
+function studyWorld(n) {
+  const types = ['boutique hotel', 'dental clinic', 'physiotherapist', 'pilates studio', 'law firm', 'accountant'];
+  const rows = [HEAD];
+  for (let i = 0; i < n; i++) {
+    const r = [['right', 'right'], [i % 2 ? 'wrong' : 'right', 'right'], ['right', 'right'], ['missing', i % 3 ? 'missing' : 'right'], ['unclear', 'right']];
+    rows.push([i === 0 ? 'Demo Physio Athens' : 'Business ' + i, i === 0 ? 'https://demo-physio.example/en/' : 'b' + i + '.example', 'Athens', types[i % types.length], '', 'Done (study)', '', '2026-12-0' + (1 + (i % 8)), '', 'Study', 0,
+      JSON.stringify({ rows: r, mentioned: ['Yes', 'Partly', 'No'][i % 3], problems: ['Demo Physio Athens has old hours on demo-physio.example', 'No address'] })]);
+  }
+  rows.push(['Not run yet', 'x.example', 'Athens', 'hotel', '', '', '', '', '', 'Study', '', '']);
+  return makeWorld({ checks: rows });
+}
+
+test('the study needs enough finished checks', () => {
+  const { ctx, calls } = studyWorld(5);
+  ctx.buildStudy();
+  assert.equal(calls.notion.length, 0);
+  assert.match(calls.toasts.at(-1), /at least 10 finished checks; there are 5/);
+});
+
+test('the study: sectors, numbers, no names anywhere, Notion draft under IVELRO HQ', () => {
+  const { ctx, calls, sheets } = studyWorld(12);
+  ctx.buildStudy();
+  const st = sheets.Study.values;
+  eq(st[0], Array.from(ctx.TABS.Study));
+  const all = st.find(r => r[0] === 'All businesses');
+  assert.equal(all[1], 12);
+  assert.equal(all[3] + all[4] + all[5], 12, 'Yes + Partly + No');
+  assert.equal(all[6] + all[7] + all[8] + all[9], 100, 'percentages add up (rounded)');
+  assert.match(all[10], /^Recommended in the area\? \(\d+% wrong or missing\)$/);
+  eq(st.slice(1, -1).map(r => r[0]), ['Accountants', 'Dental clinics', 'Hotels and stays', 'Law firms', 'Physiotherapy', 'Pilates and fitness']);
+
+  const prompt = calls.gemini[0].body.contents[0].parts[0].text;
+  assert.ok(!/Demo Physio|demo-physio/i.test(prompt), 'names and web addresses never reach Gemini');
+  const page = pagesCreated(calls)[0].body;
+  assert.equal(page.parent.page_id, '4300ece1787581759c1ee363fa46e49d');
+  assert.equal(page.properties.title.title[0].text.content, 'Study draft: How AI tools describe Athens businesses (December 2026)');
+  const texts = textsOf(page.children).join('\n');
+  assert.ok(!/Demo Physio|demo-physio/i.test(texts), 'names removed even when Gemini repeats them');
+  assert.match(texts, /12 Athens businesses checked between 2026-12-01 and 2026-12-08/);
+  assert.match(texts, /not a ranking/);
+  assert.match(texts, /Slide 1: \nΔιαφάνεια 1/);
+  assert.match(texts, /Only Gemini was asked/);
+  assert.ok(textsOf(page.children).every(t => t.length <= 2000));
 });
 
 console.log(`\n${passed} tests passed`);
