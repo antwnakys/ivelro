@@ -328,7 +328,8 @@ function analyse_(input, site, answers) {
   var prompt = [
     'You help IVELRO, an Athens company that makes businesses clear and correct in AI search answers.',
     'Compare what AI answers say about a business with what its own website says. Be factual and careful:',
-    'only call something wrong when the website clearly says otherwise; if the website does not say, call it "unclear".',
+    'only call something wrong when the AI states something different from what the website clearly says; if the AI says it does not know',
+    'or gives nothing, that is "missing" (not wrong); if the website does not say either, call it "unclear".',
     'Never suggest guaranteed rankings. ' + language,
     '',
     'Business: ' + input.business + ' (' + input.type + ', ' + input.area + ')',
@@ -347,7 +348,7 @@ function analyse_(input, site, answers) {
     ' "mentioned":"Yes|Partly|No",',
     ' "problems":["…"],',
     ' "fixes":[{"fix":"…","why":"…"}],',
-    ' "hook":"one sentence in English a caller can say on the phone about the most useful finding",',
+    ' "hook":"one factual sentence in English a caller can say on the phone about the most useful finding; name the tool (Gemini), no question, no exaggeration",',
     ' "hook_el":"the same sentence in natural Greek, speaking to the owner (εσείς)",',
     ' "summary":"two sentences for the team"}',
     'facts = what the website itself says ("" if it does not say). problems = 2 to 5 concrete issues. fixes = exactly 3, most important first.',
