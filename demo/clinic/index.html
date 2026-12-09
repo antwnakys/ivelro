@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <title>Clinic reminders demo | IVELRO</title>
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/fonts/jost.css">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/pages.css">
+  <link rel="stylesheet" href="../demo.css">
+  <script src="clinic.js" defer></script>
+</head>
+<body>
+  <header class="site-header is-scrolled">
+    <div class="container header-inner">
+      <a class="brand" href="../../" aria-label="IVELRO home">
+        <img class="brand-mark" src="../../assets/img/mark.png" alt="" width="22" height="22">
+        <img class="brand-word" src="../../assets/img/wordmark.png" alt="IVELRO" width="118" height="13">
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../">Demos</a>
+        <span class="lang-switch">
+          <button class="chip" type="button" data-set-lang="el" aria-pressed="true">ΕΛ</button>
+          <button class="chip" type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero container">
+      <p class="label" data-t="label"></p>
+      <h1 data-t="title"></h1>
+      <p class="lead" data-t="lead"></p>
+      <p class="demo-note" data-t="note"></p>
+    </section>
+
+    <section class="container demo-wrap">
+      <div class="panel">
+        <div class="panel-head"><span data-t="clinicSide"></span></div>
+        <div class="panel-body">
+          <form class="form-grid" id="book" autocomplete="off">
+            <label><span data-t="name"></span><input class="field" id="name" type="text" maxlength="40"></label>
+            <label><span data-t="service"></span><select class="field" id="service"></select></label>
+            <label><span data-t="slot"></span><select class="field" id="slot"></select></label>
+          </form>
+          <div class="demo-steps">
+            <button class="step-btn" type="button" id="b-book" data-t="bBook"></button>
+            <button class="step-btn" type="button" id="b-day" data-t="bDay" disabled></button>
+            <button class="step-btn" type="button" id="b-silent" data-t="bSilent" disabled></button>
+            <button class="step-btn" type="button" id="b-after" data-t="bAfter" disabled></button>
+            <button class="step-btn" type="button" id="b-reset" data-t="bReset"></button>
+          </div>
+        </div>
+        <div class="panel-head"><span data-t="calendar"></span><span id="caldate"></span></div>
+        <ul class="cal" id="cal"></ul>
+        <div class="panel-head"><span data-t="activity"></span></div>
+        <ul class="feed" id="feed"></ul>
+      </div>
+
+      <div>
+        <div class="phone" aria-label="Patient phone">
+          <div class="screen">
+            <div class="bar"><i aria-hidden="true">K</i><span data-t="sender"></span></div>
+            <div class="log" id="log" role="log" aria-live="polite"></div>
+            <div class="replies" id="replies"></div>
+          </div>
+        </div>
+        <p class="small phone-note" data-t="phoneNote"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span data-t="footer"></span>
+        <a href="../../" class="to-top">ivelro.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
