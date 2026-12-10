@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 const code = readFileSync(new URL('./Code.gs', import.meta.url), 'utf8');
 const NOW = Date.parse('2026-12-09T10:00:00Z');
 
-const HEAD = ['Business', 'Website', 'City / area', 'Type of business', 'Checked by', 'Status', 'Notion draft', 'Checked on', 'Summary', 'Purpose', 'Score', 'Details'];
+const HEAD = ['Business', 'Website', 'City / area', 'Type of business', 'Checked by', 'Status', 'Notion draft', 'Checked on', 'Summary', 'Purpose', 'Score', 'Details', 'Client report'];
 const TRACKER_HEAD = ['ID', 'Business', 'Industry', 'Contact person', 'Phone', 'Email', 'Service', 'Stage', 'Next step', 'Responsible', 'Start date', 'Launch date', 'Client website', 'Systems and tools', 'Runs on', 'Renewal of', 'Next renewal', 'Project price (€)', 'Support package', 'Monthly fee (€)', 'Last monthly check', 'Notes', 'Last updated'];
 
 // A fake proposal template: one item per paragraph or table row, as in the real doc.
@@ -35,7 +35,7 @@ const TEMPLATE_EN = [
   ['p', 'This proposal is valid until [date]. Questions? Contact [your name] at [email] or [phone].']
 ];
 
-function makeWorld({ geminiFails = 0, siteDown = false, badJson = false, checks, leads = [], tick = 0, searchQuota = false, dailyLimit = false, props = {}, foundSite = 'Found it: https://www.booking.com/hotel/x.html and https://demo-found.example/en/.' } = {}) {
+function makeWorld({ geminiFails = 0, siteDown = false, badJson = false, checks, leads = [], tick = 0, searchQuota = false, dailyLimit = false, props = {}, notionBlocks = {}, foundSite = 'Found it: https://www.booking.com/hotel/x.html and https://demo-found.example/en/.' } = {}) {
   let clock = NOW;
   const calls = { gemini: [], notion: [], fetched: [], toasts: [], triggers: [], created: [], deletedTriggers: [], folders: [], files: [] };
 
@@ -96,7 +96,7 @@ function makeWorld({ geminiFails = 0, siteDown = false, badJson = false, checks,
     };
     return f;
   }
-  const folders = { '1TvtUj87vHEeS0oSP7Pq4k1HWi7Ls1CBr': makeFolder('Clients (Sales)'), '15iZx6Mol5geTyMnhWKVyCOz0l2jCyz4H': makeFolder('Proposals (Sales)') };
+  const folders = { '1IbG6A2_23hdFhydWyvATmWDFy5mWwzrJ': makeFolder('Free AI check reports (Sales)'), '1TvtUj87vHEeS0oSP7Pq4k1HWi7Ls1CBr': makeFolder('Clients (Sales)'), '15iZx6Mol5geTyMnhWKVyCOz0l2jCyz4H': makeFolder('Proposals (Sales)') };
   const docs = {};
   const DriveApp = {
     getFolderById: id => { if (!folders[id]) throw new Error('no folder ' + id); return folders[id]; },
@@ -108,12 +108,47 @@ function makeWorld({ geminiFails = 0, siteDown = false, badJson = false, checks,
         calls.created.push(nid);
         return { getId: () => nid, getUrl: () => 'https://docs.google.com/document/d/' + nid + '/edit' };
       },
-      getAs: mime => ({ mime, from: id })
+      getAs: mime => ({ mime, from: id }),
+      getUrl: () => 'https://docs.google.com/document/d/' + id + '/edit',
+      moveTo: folder => { (docs[id] || {}).folder = folder.name; }
     })
   };
   const ET = { TABLE_ROW: 'TABLE_ROW', PARAGRAPH: 'PARAGRAPH', TABLE_CELL: 'TABLE_CELL', TEXT: 'TEXT', BODY_SECTION: 'BODY_SECTION' };
+  // A new Google Doc: each appended paragraph, list item or table is one item with its text and styles.
+  function newDoc(name) {
+    const id = 'new' + nextId++;
+    const items = [];
+    docs[id] = { name, items, created: true, saved: false };
+    const textObj = target => { const o = { setBold: v => { target.bold = v; return o; }, setItalic: v => { target.italic = v; return o; }, setFontSize: () => o, setForegroundColor: () => o, setFontFamily: v => { target.font = v; return o; } }; return o; };
+    const para = (kind, text) => {
+      const it = { kind, text, runs: [] };
+      items.push(it);
+      const o = {
+        setHeading: h => { it.heading = h; return o; }, setGlyphType: g => { it.glyph = g; return o; },
+        appendText: t => { const run = { text: t }; it.runs.push(run); it.text += t; return textObj(run); },
+        editAsText: () => textObj(it), getText: () => it.text, getType: () => ET.PARAGRAPH, asParagraph: () => o,
+        removeFromParent: () => { items.splice(items.indexOf(it), 1); }
+      };
+      return o;
+    };
+    para('p', ''); // a new doc starts with one empty paragraph
+    const body = {
+      setMarginTop: () => body, setMarginBottom: () => body, setMarginLeft: () => body, setMarginRight: () => body,
+      appendParagraph: t => para('p', t), appendListItem: t => para('li', t),
+      appendTable: cells => {
+        const it = { kind: 'table', cells, headerBold: false }; items.push(it);
+        return { setBorderColor: () => {}, getRow: r => ({ getCell: () => ({ editAsText: () => ({ setBold: v => { if (r === 0) it.headerBold = v; } }) }) }) };
+      },
+      getChild: i => { const it = items[i]; return { getType: () => (it.kind === 'table' ? 'TABLE' : ET.PARAGRAPH), asParagraph: () => ({ getText: () => it.text, removeFromParent: () => items.splice(items.indexOf(it), 1) }) }; },
+      editAsText: () => textObj(docs[id])
+    };
+    return { getId: () => id, getBody: () => body, saveAndClose: () => { docs[id].saved = true; } };
+  }
   const DocumentApp = {
     ElementType: ET,
+    ParagraphHeading: { HEADING1: 'H1', HEADING2: 'H2', HEADING3: 'H3' },
+    GlyphType: { BULLET: 'bullet', NUMBER: 'number' },
+    create: name => newDoc(name),
     openById: id => {
       const d = docs[id];
       const element = item => {
@@ -189,6 +224,8 @@ function makeWorld({ geminiFails = 0, siteDown = false, badJson = false, checks,
       if (url.startsWith('https://api.notion.com')) {
         const c = { url, method: opts.method, body: opts.payload ? JSON.parse(opts.payload) : null };
         calls.notion.push(c);
+        const kids = url.match(/\/blocks\/([^/]+)\/children(?:\?.*start_cursor=([^&]+))?/);
+        if (opts.method === 'get' && kids) return resp(200, notionBlocks[kids[1] + (kids[2] ? '@' + kids[2] : '')] || { results: [] });
         if (opts.method === 'get') return resp(200, { id: 'x' });
         if (url.endsWith('/query')) return resp(200, { results: leads, has_more: false });
         if (url.endsWith('/pages') && opts.method === 'post') { pageNo++; return resp(200, { id: 'page-' + pageNo, url: 'https://www.notion.so/page-' + pageNo }); }
@@ -775,6 +812,94 @@ test('the study: sectors, numbers, no names anywhere, Notion draft under IVELRO 
   assert.match(texts, /Slide 1: \nΔιαφάνεια 1/);
   assert.match(texts, /Only Gemini was asked/);
   assert.ok(textsOf(page.children).every(t => t.length <= 2000));
+});
+
+/* ---------- client reports ---------- */
+
+const rt = (text, ann = {}) => ({ plain_text: text, annotations: { bold: false, italic: false, ...ann } });
+const blk = (type, text, ann) => ({ type, [type]: { rich_text: text === undefined ? [] : [rt(text, ann)] } });
+const PAGE = '4310ece1787581b88cb0f6895398b501';
+const DRAFT = {
+  [PAGE]: { results: [
+    blk('callout', 'Draft made by the AI check machine.'),
+    { type: 'paragraph', paragraph: { rich_text: [rt('Hook for the call: ', { bold: true }), rt('Gemini knows you teach Pilates.')] } },
+    blk('heading_1', 'Free AI search check: Athens Pilates Studio'),
+    blk('paragraph', 'Prepared by IVELRO for {contact name} · 2026-12-09'),
+    blk('heading_2', '1. What AI tools say about you today'),
+    { type: 'table', id: 'tbl', has_children: true, table: {} }
+  ], has_more: true, next_cursor: 'c2' },
+  [PAGE + '@c2']: { results: [
+    blk('paragraph', '(Add ChatGPT and Perplexity columns, and 2–3 screenshots of the most telling answers.)', { italic: true }),
+    blk('heading_2', "2. What's wrong or missing"),
+    blk('bulleted_list_item', 'Gemini does not know your address.'),
+    blk('heading_2', '3. The 3 fixes that matter most'),
+    { type: 'numbered_list_item', numbered_list_item: { rich_text: [rt('Add a contact section', { bold: true }), rt(' – so AI tools find your address.')] } },
+    blk('paragraph', 'No one can guarantee what an AI tool will say; we make sure what it finds is right.'),
+    { type: 'divider', divider: {} },
+    blk('heading_2', 'For the team: first email'),
+    blk('toggle', 'First email in Greek')
+  ], has_more: false },
+  tbl: { results: [
+    { type: 'table_row', table_row: { cells: [[rt('Question')], [rt('Gemini')], [rt('Note')]] } },
+    { type: 'table_row', table_row: { cells: [[rt('Location and contact')], [rt('– missing')], [rt('On the website.')]] } }
+  ] }
+};
+
+test('client report: the checked Notion draft becomes an IVELRO Doc and PDF, without team notes', () => {
+  const row = ['Athens Pilates Studio', 'athenspilates.gr', 'Athens', 'pilates studio', 'George', 'Draft ready: check it in Notion',
+    'https://app.notion.com/p/Athens-Pilates-Studio-' + PAGE, '2026-12-09', '', 'Lead', 20, '{}', ''];
+  const { ctx, calls, docs, sheetValues } = makeWorld({ checks: [HEAD, row], notionBlocks: DRAFT });
+  ctx.makeReportForRow();
+  const gets = calls.notion.filter(c => c.method === 'get').map(c => c.url.replace('https://api.notion.com/v1', ''));
+  eq(gets, ['/blocks/' + PAGE + '/children?page_size=100', '/blocks/tbl/children?page_size=100', '/blocks/' + PAGE + '/children?page_size=100&start_cursor=c2']);
+  const d = Object.values(docs).find(x => x.created);
+  assert.equal(sheetValues[1][5], 'Report ready: check the PDF, then send it');
+  assert.equal(d.name, 'Free AI search check – Athens Pilates Studio – 2026-12-09');
+  assert.equal(d.folder, 'Free AI check reports (Sales)');
+  assert.ok(d.saved);
+  assert.equal(d.font, 'Jost');
+  const texts = d.items.map(i => (i.kind === 'table' ? 'TABLE ' + i.cells.map(r => r.join(' | ')).join(' / ') : i.text));
+  eq(texts, [
+    'I V E L R O',
+    'Free AI search check: Athens Pilates Studio',
+    'Prepared by IVELRO for Athens Pilates Studio · 2026-12-09',
+    '1. What AI tools say about you today',
+    'TABLE Question | Gemini | Note / Location and contact | – missing | On the website.',
+    "2. What's wrong or missing",
+    'Gemini does not know your address.',
+    '3. The 3 fixes that matter most',
+    'Add a contact section – so AI tools find your address.',
+    'No one can guarantee what an AI tool will say; we make sure what it finds is right.',
+    'IVELRO · ivelro.com · info@ivelro.com'
+  ]);
+  assert.equal(d.items[1].heading, 'H1');
+  assert.equal(d.items[3].heading, 'H2');
+  assert.equal(d.items[6].glyph, 'bullet');
+  assert.equal(d.items[8].glyph, 'number');
+  assert.equal(d.items[8].runs[0].bold, true);
+  assert.equal(d.items[4].headerBold, true);
+  const pdf = calls.files[0];
+  assert.equal(pdf.folder, 'Free AI check reports (Sales)');
+  assert.equal(pdf.blob.mime, 'application/pdf');
+  assert.equal(pdf.blob.name, 'Free AI search check – Athens Pilates Studio – 2026-12-09.pdf');
+  assert.equal(sheetValues[1][12], 'https://drive.google.com/file/d/pdf-1/view');
+  assert.equal(sheetValues[1][5], 'Report ready: check the PDF, then send it');
+});
+
+test('client report: a row without a Notion draft says so', () => {
+  const { ctx, sheetValues, calls } = makeWorld({ checks: [HEAD, ['Not Checked', '', 'Athens', 'cafe', '', '', '', '', '', 'Lead', '', '', '']] });
+  ctx.makeReportForRow();
+  assert.match(sheetValues[1][5], /^Error: this row has no Notion draft yet/);
+  assert.equal(calls.files.length, 0);
+});
+
+test('client report: a draft without the report title stops with a clear message', () => {
+  const { ctx, sheetValues } = makeWorld({
+    checks: [HEAD, ['X', '', 'Athens', 'cafe', '', 'Draft ready', 'https://www.notion.so/' + PAGE, '', '', 'Lead', '', '', '']],
+    notionBlocks: { [PAGE]: { results: [blk('paragraph', 'Someone deleted the report')], has_more: false } }
+  });
+  ctx.makeReportForRow();
+  assert.match(sheetValues[1][5], /could not find the report in the Notion draft/);
 });
 
 console.log(`\n${passed} tests passed`);

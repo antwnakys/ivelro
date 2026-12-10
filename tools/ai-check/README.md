@@ -58,6 +58,17 @@ tool says, so we never promise rankings or results.
   answer, ½ for unclear, 0 for wrong or missing, out of 10 answers. Never call it a ranking.
 - ChatGPT and Perplexity screenshots stay manual.
 
+## Client reports (Doc + PDF)
+- When a lead says "yes, send the report": open its Notion draft, read and fix it (add the ChatGPT
+  screenshots by hand later in the Doc if you have them).
+- Click the row in Checks → **IVELRO → Make client report (Doc + PDF) from this row**.
+- The machine reads the draft as you left it, takes the client part (from the "Free AI search check"
+  title down to the line before "For the team") and lays it out in IVELRO's black and white with the
+  Jost font, in Drive → IVELRO → **Free AI check reports (Sales)**, as a Google Doc and a PDF.
+  Team notes, the hook and the "(Add ChatGPT…)" reminder are left out; {contact name} becomes the
+  business name.
+- The PDF link goes in the column **Client report**. Open it once before you attach it to the email.
+
 ## 2. Monthly reports (tab Monitor)
 - One row per client with AI Search Presence. New clients are added by job 3; check their
   City / area and Type of business. Language **EL** or **EN** is the language of the report.

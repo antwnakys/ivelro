@@ -11,6 +11,8 @@
      3. New clients: when a lead's Stage becomes "Client" in Notion → Clients & Leads, it makes the
         Drive folder, the Notion project, the tracker row, a Monitor row (AI Search Presence) and a
         welcome pack with the welcome email, then ticks "Onboarded". Checked every hour.
+     Client reports: once a Notion draft has been read and fixed, IVELRO → Make client report turns
+        its client part into an IVELRO-styled Google Doc and PDF in Drive → Free AI check reports.
      4. Proposals (tab Proposals): one row → a filled-in copy of the proposal template (Greek or
         English) in Drive → Proposals (Sales), and a PDF.
      5. The study (tab Study): all finished checks combined by sector, no business named, plus a
@@ -33,12 +35,13 @@ var HQ_PAGE = '4300ece1787581759c1ee363fa46e49d';      // Notion: IVELRO HQ (stu
 var CLIENTS_FOLDER = '1TvtUj87vHEeS0oSP7Pq4k1HWi7Ls1CBr';   // Drive: IVELRO → Clients (Sales)
 var PROPOSALS_FOLDER = '15iZx6Mol5geTyMnhWKVyCOz0l2jCyz4H'; // Drive: IVELRO → Proposals (Sales)
 var TRACKER_SHEET = '1H8dcdQS67kv-rY7MhNc7csP5JnND0sLbtBbEPrFqMqs'; // Client projects tracker
+var REPORTS_FOLDER = '1IbG6A2_23hdFhydWyvATmWDFy5mWwzrJ'; // Drive: IVELRO → Free AI check reports (Sales)
 var TEMPLATES = { EN: '1WsTjRf8Ary8y7K2UJcA5Mii5_V8xMWt0nbUp5hfzcC0', EL: '14nBKpDC8b5bXrZl8NCOTYlNAe-B9FQPwWPbAidXNRn8' };
 var MODEL = 'gemini-3.5-flash-lite';                  // free tier; if Google retires it, set Script property GEMINI_MODEL
 var TZ = 'Europe/Athens';
 var SHEET_NAME = 'Checks';
-var COLS = { business: 1, website: 2, area: 3, type: 4, checkedBy: 5, status: 6, notion: 7, checkedOn: 8, summary: 9, purpose: 10, score: 11, details: 12 };
-var HEADERS = ['Business', 'Website', 'City / area', 'Type of business', 'Checked by', 'Status', 'Notion draft', 'Checked on', 'Summary', 'Purpose', 'Score', 'Details'];
+var COLS = { business: 1, website: 2, area: 3, type: 4, checkedBy: 5, status: 6, notion: 7, checkedOn: 8, summary: 9, purpose: 10, score: 11, details: 12, report: 13 };
+var HEADERS = ['Business', 'Website', 'City / area', 'Type of business', 'Checked by', 'Status', 'Notion draft', 'Checked on', 'Summary', 'Purpose', 'Score', 'Details', 'Client report'];
 var TABS = {
   Monitor: ['Client', 'Website', 'City / area', 'Type of business', 'Owner', 'Language', 'Active', 'Last run', 'Score', 'Change', 'Notion report', 'Status'],
   History: ['Date', 'Client', 'Score', 'Mentioned by AI?', 'Right', 'Wrong', 'Missing', 'Unclear', 'Notion report', 'Details'],
@@ -125,6 +128,7 @@ function onOpen() {
   SpreadsheetApp.getUi().createMenu('IVELRO')
     .addItem('Run AI check on this row', 'runSelectedRow')
     .addItem('Run all rows without a status', 'runPendingRows')
+    .addItem('Make client report (Doc + PDF) from this row', 'makeReportForRow')
     .addSeparator()
     .addItem('Make proposal from this row (tab Proposals)', 'makeProposalForRow')
     .addItem('Make PDF of this proposal', 'makePdfForRow')
@@ -146,7 +150,7 @@ function setUpSheet() {
   sh.setFrozenRows(1);
   sh.getRange(2, COLS.checkedBy, 500, 1).setDataValidation(list_(PEOPLE));
   sh.getRange(2, COLS.purpose, 500, 1).setDataValidation(list_(['Lead', 'Study']));
-  [220, 240, 140, 160, 120, 200, 220, 110, 420, 80, 70, 120].forEach(function (w, i) { sh.setColumnWidth(i + 1, w); });
+  [220, 240, 140, 160, 120, 200, 220, 110, 420, 80, 70, 120, 220].forEach(function (w, i) { sh.setColumnWidth(i + 1, w); });
   Object.keys(TABS).forEach(function (name) {
     var t = tab_(name);
     t.getRange(1, 1, 1, TABS[name].length).setValues([TABS[name]]).setFontWeight('bold');
@@ -196,6 +200,7 @@ function testKeys() {
   tryLine('Notion, IVELRO HQ', function () { notion_('get', '/pages/' + HQ_PAGE); });
   tryLine('Drive, Clients folder', function () { DriveApp.getFolderById(CLIENTS_FOLDER).getName(); });
   tryLine('Drive, Proposals folder', function () { DriveApp.getFolderById(PROPOSALS_FOLDER).getName(); });
+  tryLine('Drive, Free AI check reports folder', function () { DriveApp.getFolderById(REPORTS_FOLDER).getName(); });
   tryLine('Drive, proposal templates', function () { DriveApp.getFileById(TEMPLATES.EN).getName(); DriveApp.getFileById(TEMPLATES.EL).getName(); });
   tryLine('Client projects tracker', function () { trackerSheet_(); });
   SpreadsheetApp.getUi().alert(lines.join('\n'));
@@ -1054,6 +1059,122 @@ function removeParagraphWith_(body, text) {
   var el = r.getElement();
   while (el && el.getType() !== DocumentApp.ElementType.PARAGRAPH) el = el.getParent();
   if (el) el.removeFromParent();
+}
+
+/* ---------- client reports (Doc + PDF from the checked Notion draft) ---------- */
+
+/* Reads the row's Notion draft as the team left it (their edits count), takes the client part
+   (from the "Free AI search check" title down to the first divider) and lays it out in a Google Doc
+   in IVELRO's black and white, plus a PDF, in Drive → Free AI check reports (Sales). */
+function makeReportForRow() {
+  var sh = sheet_();
+  var row = sh.getActiveRange().getRow();
+  if (row < 2) return toast_('Click the row of a checked business first.');
+  var v = sh.getRange(row, 1, 1, HEADERS.length).getValues()[0];
+  var status = sh.getRange(row, COLS.status);
+  try {
+    var id = notionId_(v[COLS.notion - 1]);
+    if (!id) throw new Error('this row has no Notion draft yet: run the check first');
+    var r = makeReport(id, String(v[COLS.business - 1] || '').trim());
+    sh.getRange(row, COLS.report).setValue(r.pdfUrl);
+    status.setValue('Report ready: check the PDF, then send it');
+  } catch (e) {
+    console.error(e);
+    status.setValue('Error: ' + String(e.message || e).slice(0, 300));
+  }
+}
+
+function makeReport(pageId, business) {
+  var blocks = clientBlocks_(notionChildren_(pageId));
+  if (!blocks.length) throw new Error('could not find the report in the Notion draft (it starts at the "Free AI search check" title)');
+  var name = 'Free AI search check – ' + business + ' – ' + today_();
+  var doc = DocumentApp.create(name);
+  var body = doc.getBody();
+  body.setMarginTop(56).setMarginBottom(56).setMarginLeft(64).setMarginRight(64);
+  var brand = body.appendParagraph('I V E L R O');
+  brand.editAsText().setFontSize(10).setBold(true).setForegroundColor('#0a0a0a');
+  blocks.forEach(function (b) { appendBlock_(body, b, business); });
+  var foot = body.appendParagraph('IVELRO · ivelro.com · info@ivelro.com');
+  foot.editAsText().setFontSize(9).setForegroundColor('#737373');
+  var first = body.getChild(0);
+  if (first.getType() === DocumentApp.ElementType.PARAGRAPH && !first.asParagraph().getText()) first.asParagraph().removeFromParent();
+  body.editAsText().setFontFamily('Jost');
+  doc.saveAndClose();
+  var folder = DriveApp.getFolderById(REPORTS_FOLDER);
+  var file = DriveApp.getFileById(doc.getId());
+  file.moveTo(folder);
+  var pdf = folder.createFile(file.getAs('application/pdf')).setName(name + '.pdf');
+  return { docUrl: file.getUrl(), pdfUrl: pdf.getUrl() };
+}
+
+/* All child blocks of a Notion block, page by page; tables get their rows. */
+function notionChildren_(id) {
+  var out = [], cursor = '';
+  do {
+    var res = notion_('get', '/blocks/' + id + '/children?page_size=100' + (cursor ? '&start_cursor=' + cursor : ''));
+    (res.results || []).forEach(function (b) {
+      if (b.type === 'table' && b.has_children) b.rows = notionChildren_(b.id);
+      out.push(b);
+    });
+    cursor = res.has_more ? res.next_cursor : '';
+  } while (cursor);
+  return out;
+}
+
+/* The part a client sees: from the first heading 1 to the first divider, without notes for the team. */
+function clientBlocks_(blocks) {
+  var start = -1;
+  for (var i = 0; i < blocks.length; i++) if (blocks[i].type === 'heading_1') { start = i; break; }
+  if (start < 0) return [];
+  var out = [];
+  for (var j = start; j < blocks.length && blocks[j].type !== 'divider'; j++) {
+    var t = plain_((blocks[j][blocks[j].type] || {}).rich_text);
+    if (/^\((Add|Πρόσθεσε)/.test(t)) continue; // the reminder to add ChatGPT screenshots
+    out.push(blocks[j]);
+  }
+  return out;
+}
+
+function appendBlock_(body, b, business) {
+  var data = b[b.type] || {};
+  var runs = (data.rich_text || []).map(function (r) {
+    return { text: String(r.plain_text || (r.text && r.text.content) || '').replace(/\{contact name\}/g, business),
+             bold: !!(r.annotations && r.annotations.bold), italic: !!(r.annotations && r.annotations.italic) };
+  });
+  var H = DocumentApp.ParagraphHeading;
+  if (b.type === 'table') {
+    var cells = (b.rows || []).map(function (r) {
+      return ((r.table_row || {}).cells || []).map(function (c) { return plain_(c); });
+    });
+    if (!cells.length) return;
+    var table = body.appendTable(cells);
+    table.setBorderColor('#d4d4d4');
+    for (var c = 0; c < cells[0].length; c++) table.getRow(0).getCell(c).editAsText().setBold(true);
+    return;
+  }
+  var p;
+  if (b.type === 'heading_1') p = body.appendParagraph('').setHeading(H.HEADING1);
+  else if (b.type === 'heading_2') p = body.appendParagraph('').setHeading(H.HEADING2);
+  else if (b.type === 'heading_3') p = body.appendParagraph('').setHeading(H.HEADING3);
+  else if (b.type === 'bulleted_list_item') p = body.appendListItem('').setGlyphType(DocumentApp.GlyphType.BULLET);
+  else if (b.type === 'numbered_list_item') p = body.appendListItem('').setGlyphType(DocumentApp.GlyphType.NUMBER);
+  else if (b.type === 'paragraph') p = body.appendParagraph('');
+  else return; // callouts, toggles and the rest are for the team
+  runs.forEach(function (r) {
+    if (!r.text) return;
+    var t = p.appendText(r.text);
+    t.setBold(r.bold).setItalic(r.italic);
+  });
+  p.editAsText().setForegroundColor('#0a0a0a');
+}
+
+function plain_(rich) {
+  return (rich || []).map(function (r) { return r.plain_text || (r.text && r.text.content) || ''; }).join('');
+}
+
+function notionId_(url) {
+  var m = String(url || '').replace(/-/g, '').match(/([0-9a-f]{32})(?:\?|$)/i);
+  return m ? m[1] : '';
 }
 
 /* ---------- 5. the study ---------- */
