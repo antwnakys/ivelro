@@ -23,7 +23,7 @@ jobs:
       - name: Prepare site
         run: |
           mkdir -p _site
-          cp -r index.html 404.html robots.txt sitemap.xml llms.txt 6a111b09f86d74d367a0d79bd05a4690.txt assets use-cases portfolio websites legal el hq-f900bfutnxls demo .nojekyll _site/
+          cp -r index.html 404.html robots.txt sitemap.xml llms.txt 6a111b09f86d74d367a0d79bd05a4690.txt assets use-cases free-ai-check portfolio websites legal el hq-f900bfutnxls demo .nojekyll _site/
           [ -f CNAME ] && cp CNAME _site/ || true
       - uses: actions/upload-pages-artifact@v3
         with:

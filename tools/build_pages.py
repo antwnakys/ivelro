@@ -144,6 +144,150 @@ CASES = {
 }
 
 # Pages that no longer exist, and where they now point
+# ---------- Free AI search check page (the landing page for ads and first emails) ----------
+# Hidden (noindex, not in the sitemap) until the team approves it: then set CHECK_PUBLIC = True and rerun.
+CHECK_PUBLIC = False
+LEADS_URL = 'https://script.google.com/macros/s/AKfycbyHwhIV4v3Vaq9IP0R84xMAs2NkAC41ppUa5NOyl43UYwFSVTzXTFpV4o5WwdyspF_v/exec'
+CHECK = {
+    'en': dict(
+        path='free-ai-check/', privacy='legal/privacy/',
+        title='Free AI search check', desc='Find out what ChatGPT, Gemini and Google\'s AI answers say about your business today. A short free report with 3 practical fixes, no obligation.',
+        label='Free AI search check', h1='What do AI tools say about your business?',
+        lead='More and more customers ask ChatGPT, Gemini or Google\'s AI answers before they call or visit. We check what these tools say about you today and send you a short report with the 3 fixes that matter most. It is free, and there is no obligation.',
+        check_label='What we check', check_h2='The five questions your customers ask.',
+        checks=[('What you do', 'Do AI tools describe your services correctly?'),
+                ('Opening hours', 'Can they say when you are open, including Saturdays?'),
+                ('Location and contact', 'Do they give your address and phone number?'),
+                ('Recommendations', 'Are you named when someone asks for a business like yours in your area?'),
+                ('Reviews', 'What do they say your customers think of you?'),
+                ('In Greek and in English', 'We ask in both languages and compare every answer with your own website.')],
+        get_label='What you get', get_h2='A short report, in plain language.',
+        gets=[('What is right, wrong or missing', 'A one-page table of what AI tools say about you today.'),
+              ('The 3 fixes that matter most', 'Practical steps, most of which you can do yourself.'),
+              ('No sales pressure', 'If you want help, we will tell you how we can do it. If not, the report is yours.')],
+        note='No one can guarantee what an AI tool will say. We make sure what it finds about you is clear, correct and the same everywhere.',
+        form_label='Request your free check', form_h2='Tell us which business to check.',
+        form_text='We usually send the report within a few working days. We only look at public information: we never need your passwords or access to your accounts.',
+        name='Name', name_msg='Please enter your name.', email='Email', email_ph='name@company.com…', email_msg='Please enter a valid email, e.g. name@company.com.',
+        business='Business name', business_ph='e.g. a dental clinic in Kolonaki…', business_msg='Please enter the name of your business.',
+        website='Website (if you have one)', website_ph='e.g. yourbusiness.gr…',
+        message='Anything we should know? (optional)', message_ph='e.g. the area you work in, or what customers ask most…',
+        consent='By sending this form you agree that we use your details only for your check and to reply to you. See our <a href="{privacy}">privacy policy</a>.',
+        send='Request my free check', sending='Sending…', ok='Thank you. We will send your free AI search check within a few working days.',
+        error='Something went wrong. Please email us at info@ivelro.com.', subject='Free AI check request from ivelro.com',
+        faq_h='Questions',
+        faq=[('Is it really free?', 'Yes. The check and the report are free, with no obligation to buy anything.'),
+             ('What do you need from me?', 'Only the name of your business and your website, if you have one.'),
+             ('Do you need access to my accounts?', 'No. We only look at what anyone can see: your website and what AI tools say. Never send us passwords.'),
+             ('Which AI tools do you check?', 'Gemini, ChatGPT and Google\'s AI answers, in Greek and in English.')]),
+    'el': dict(
+        path='el/dorean-elegxos-ai/', privacy='el/nomika/privacy/',
+        title='Δωρεάν έλεγχος αναζήτησης AI', desc='Δείτε τι λένε σήμερα το ChatGPT, το Gemini και οι απαντήσεις AI της Google για την επιχείρησή σας. Σύντομη δωρεάν αναφορά με 3 πρακτικές διορθώσεις, χωρίς δέσμευση.',
+        label='Δωρεάν έλεγχος αναζήτησης AI', h1='Τι λένε τα εργαλεία AI για την επιχείρησή σας;',
+        lead='Όλο και περισσότεροι πελάτες ρωτούν το ChatGPT, το Gemini ή τις απαντήσεις AI της Google πριν σας τηλεφωνήσουν ή σας επισκεφθούν. Ελέγχουμε τι λένε σήμερα αυτά τα εργαλεία για εσάς και σας στέλνουμε μια σύντομη αναφορά με τις 3 διορθώσεις που μετράνε περισσότερο. Είναι δωρεάν και χωρίς καμία δέσμευση.',
+        check_label='Τι ελέγχουμε', check_h2='Οι πέντε ερωτήσεις που κάνουν οι πελάτες σας.',
+        checks=[('Τι κάνετε', 'Περιγράφουν σωστά τα εργαλεία AI τις υπηρεσίες σας;'),
+                ('Ωράριο', 'Μπορούν να πουν πότε είστε ανοιχτά, και το Σάββατο;'),
+                ('Τοποθεσία και επικοινωνία', 'Δίνουν τη διεύθυνση και το τηλέφωνό σας;'),
+                ('Προτάσεις', 'Σας αναφέρουν όταν κάποιος ζητά μια επιχείρηση σαν τη δική σας στην περιοχή;'),
+                ('Κριτικές', 'Τι λένε ότι πιστεύουν οι πελάτες σας;'),
+                ('Στα ελληνικά και στα αγγλικά', 'Ρωτάμε και στις δύο γλώσσες και συγκρίνουμε κάθε απάντηση με την ιστοσελίδα σας.')],
+        get_label='Τι παίρνετε', get_h2='Μια σύντομη αναφορά, σε απλή γλώσσα.',
+        gets=[('Τι είναι σωστό, λάθος ή λείπει', 'Ένας πίνακας μιας σελίδας με ό,τι λένε σήμερα τα εργαλεία AI για εσάς.'),
+              ('Οι 3 διορθώσεις που μετράνε', 'Πρακτικά βήματα, τα περισσότερα από τα οποία μπορείτε να κάνετε και μόνοι σας.'),
+              ('Χωρίς πίεση', 'Αν θέλετε βοήθεια, θα σας πούμε πώς μπορούμε να τη δώσουμε. Αν όχι, η αναφορά είναι δική σας.')],
+        note='Κανείς δεν μπορεί να εγγυηθεί τι θα πει ένα εργαλείο AI. Εμείς φροντίζουμε ό,τι βρίσκει για εσάς να είναι σαφές, σωστό και ίδιο παντού.',
+        form_label='Ζητήστε τον δωρεάν έλεγχο', form_h2='Πείτε μας ποια επιχείρηση να ελέγξουμε.',
+        form_text='Συνήθως στέλνουμε την αναφορά μέσα σε λίγες εργάσιμες ημέρες. Κοιτάμε μόνο δημόσιες πληροφορίες: δεν χρειαζόμαστε ποτέ κωδικούς ή πρόσβαση στους λογαριασμούς σας.',
+        name='Όνομα', name_msg='Γράψτε το όνομά σας.', email='Email', email_ph='onoma@etaireia.gr…', email_msg='Γράψτε ένα έγκυρο email, π.χ. onoma@etaireia.gr.',
+        business='Όνομα επιχείρησης', business_ph='π.χ. ένα οδοντιατρείο στο Κολωνάκι…', business_msg='Γράψτε το όνομα της επιχείρησής σας.',
+        website='Ιστοσελίδα (αν έχετε)', website_ph='π.χ. epixeirisi.gr…',
+        message='Κάτι που πρέπει να ξέρουμε; (προαιρετικό)', message_ph='π.χ. η περιοχή όπου δραστηριοποιείστε ή τι ρωτούν συχνότερα οι πελάτες…',
+        consent='Στέλνοντας τη φόρμα συμφωνείτε να χρησιμοποιήσουμε τα στοιχεία σας μόνο για τον έλεγχο και για να σας απαντήσουμε. Δείτε την <a href="{privacy}">πολιτική απορρήτου</a>.',
+        send='Θέλω τον δωρεάν έλεγχο', sending='Αποστολή…', ok='Ευχαριστούμε. Θα σας στείλουμε τον δωρεάν έλεγχο μέσα σε λίγες εργάσιμες ημέρες.',
+        error='Κάτι πήγε στραβά. Γράψτε μας στο info@ivelro.com.', subject='Αίτημα δωρεάν ελέγχου AI από το ivelro.com',
+        faq_h='Ερωτήσεις',
+        faq=[('Είναι πραγματικά δωρεάν;', 'Ναι. Ο έλεγχος και η αναφορά είναι δωρεάν, χωρίς υποχρέωση να αγοράσετε κάτι.'),
+             ('Τι χρειάζεστε από εμένα;', 'Μόνο το όνομα της επιχείρησής σας και την ιστοσελίδα σας, αν έχετε.'),
+             ('Χρειάζεστε πρόσβαση στους λογαριασμούς μου;', 'Όχι. Κοιτάμε μόνο ό,τι βλέπει οποιοσδήποτε: την ιστοσελίδα σας και τι λένε τα εργαλεία AI. Μην μας στέλνετε ποτέ κωδικούς.'),
+             ('Ποια εργαλεία AI ελέγχετε;', 'Το Gemini, το ChatGPT και τις απαντήσεις AI της Google, στα ελληνικά και στα αγγλικά.')]),
+}
+
+
+def check_page(lang):
+    c = CHECK[lang]
+    path = c['path']
+    up = '../' * path.count('/')
+    def grid(items):
+        return '\n'.join(f'          <div><h3>{e(h)}</h3><p>{e(p)}</p></div>' for h, p in items)
+    faq = '\n'.join(f'          <details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in c['faq'])
+    consent = c['consent'].replace('{privacy}', up + c['privacy'])
+    body = f'''    <div class="container page-hero">
+      <p class="label">{e(c["label"])}</p>
+      <h1>{e(c["h1"])}</h1>
+      <p class="lead">{e(c["lead"])}</p>
+      <div class="cta-row" style="margin-top:32px"><a class="btn btn-solid" href="#request">{e(c["send"])} <span aria-hidden="true">→</span></a></div>
+    </div>
+    <section class="block">
+      <div class="container">
+        <p class="label">{e(c["check_label"])}</p>
+        <h2>{e(c["check_h2"])}</h2>
+        <div class="features">
+{grid(c["checks"])}
+        </div>
+      </div>
+    </section>
+    <section class="block">
+      <div class="container">
+        <p class="label">{e(c["get_label"])}</p>
+        <h2>{e(c["get_h2"])}</h2>
+        <div class="features">
+{grid(c["gets"])}
+        </div>
+        <p class="intro">{e(c["note"])}</p>
+      </div>
+    </section>
+    <section class="block" id="request" aria-labelledby="request-title">
+      <div class="container contact-grid">
+        <div>
+          <p class="label">{e(c["form_label"])}</p>
+          <h2 id="request-title">{e(c["form_h2"])}</h2>
+          <p class="intro">{e(c["form_text"])}</p>
+        </div>
+        <form class="contact-form" id="contact-form" novalidate data-kind="free-check" data-leads="{LEADS_URL}"
+              data-sending="{e(c["sending"])}" data-ok="{e(c["ok"])}" data-error="{e(c["error"])}">
+          <input type="hidden" name="access_key" value="de615299-476d-446d-835f-2f050f038396">
+          <input type="hidden" name="subject" value="{e(c["subject"])}">
+          <input type="hidden" name="from_name" value="ivelro.com">
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="row">
+            <div class="field"><label for="c-name">{e(c["name"])}</label><input id="c-name" name="name" required autocomplete="name" data-msg="{e(c["name_msg"])}"></div>
+            <div class="field"><label for="c-email">{e(c["email"])}</label><input id="c-email" name="email" type="email" required autocomplete="email" spellcheck="false" autocapitalize="off" placeholder="{e(c["email_ph"])}" data-msg="{e(c["email_msg"])}"></div>
+          </div>
+          <div class="row">
+            <div class="field"><label for="c-business">{e(c["business"])}</label><input id="c-business" name="business" required autocomplete="organization" placeholder="{e(c["business_ph"])}" data-msg="{e(c["business_msg"])}"></div>
+            <div class="field"><label for="c-website">{e(c["website"])}</label><input id="c-website" name="website" autocomplete="url" spellcheck="false" autocapitalize="off" placeholder="{e(c["website_ph"])}"></div>
+          </div>
+          <div class="field"><label for="c-message">{e(c["message"])}</label><textarea id="c-message" name="message" placeholder="{e(c["message_ph"])}"></textarea></div>
+          <p class="consent">{consent}</p>
+          <button class="btn" type="submit">{e(c["send"])} <span aria-hidden="true">→</span></button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+    <section class="block">
+      <div class="container">
+        <h2>{e(c["faq_h"])}</h2>
+        <div class="faq">
+{faq}
+        </div>
+      </div>
+    </section>'''
+    alternates = {'en': CHECK['en']['path'], 'el': CHECK['el']['path']}
+    script = f'\n  <script src="{up}assets/js/contact.js?v=20261211" defer></script>'
+    return path, page(lang, path, c['title'], c['desc'], alternates, body, extra_head=script, hidden=not CHECK_PUBLIC)
+
+
 REDIRECTS = {
     'en': ['portfolio/', 'portfolio/dental/', 'portfolio/frontistirio/', 'portfolio/guesthouse/', 'portfolio/taverna/',
            'websites/', 'websites/tutoring-centres/', 'websites/clinics/', 'websites/restaurants/', 'websites/guesthouses/'],
@@ -156,7 +300,7 @@ def e(s):
     return html.escape(s, quote=True)
 
 
-def page(lang, path, title, desc, alternates, body, jsonld=None, extra_head=''):
+def page(lang, path, title, desc, alternates, body, jsonld=None, extra_head='', hidden=False):
     depth = path.count('/')
     up = '../' * depth
     home = up if lang == 'en' else up + 'el/'
@@ -178,7 +322,7 @@ def page(lang, path, title, desc, alternates, body, jsonld=None, extra_head=''):
   <title>{e(title)} | IVELRO</title>
   <meta name="description" content="{e(desc)}">
   <meta name="theme-color" content="#0a0a0a">
-  <link rel="canonical" href="{SITE}{path}">{alt_links}
+  {'<meta name="robots" content="noindex, follow">' if hidden else f'<link rel="canonical" href="{SITE}{path}">'}{'' if hidden else alt_links}
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="IVELRO">
   <meta property="og:title" content="{e(title)}">
@@ -327,14 +471,15 @@ def redirect_page(lang, path):
 
 def main():
     pages = [cases_page('en'), cases_page('el')]
-    for path, content in pages + [(p, redirect_page(lang, p)) for lang, ps in REDIRECTS.items() for p in ps]:
+    checks = [check_page('en'), check_page('el')]
+    for path, content in pages + checks + [(p, redirect_page(lang, p)) for lang, ps in REDIRECTS.items() for p in ps]:
         full = os.path.join(ROOT, path, 'index.html')
         os.makedirs(os.path.dirname(full), exist_ok=True)
         with open(full, 'w', encoding='utf-8') as f:
             f.write(content)
     print('\n'.join(p for p, _ in pages))
     # Sitemap: home pages and use cases; build_legal.py adds the legal pages
-    urls = ['', 'el/'] + [p for p, _ in pages]
+    urls = ['', 'el/'] + [p for p, _ in pages] + ([p for p, _ in checks] if CHECK_PUBLIC else [])
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += ''.join(f'  <url>\n    <loc>{SITE}{u}</loc>\n    <lastmod>{LASTMOD}</lastmod>\n  </url>\n' for u in urls) + '</urlset>\n'
     with open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8') as f:

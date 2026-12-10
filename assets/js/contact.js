@@ -34,8 +34,13 @@
   function sendLead(d) {
     var url = form.getAttribute('data-leads');
     if (!url) return;
-    var lead = { name: d.name, email: d.email, business: d.business, message: d.message,
-                 lang: document.documentElement.lang || 'en' };
+    // The free check page (data-kind="free-check") adds a website and may leave the message empty:
+    // both go into the message, so the Notion copy works with the existing script as it is.
+    var msg = d.message || '';
+    if (d.website) msg = 'Website: ' + d.website + (msg ? '\n' + msg : '');
+    if (form.getAttribute('data-kind') === 'free-check') msg = 'Free AI check request.' + (msg ? '\n' + msg : '');
+    var lead = { name: d.name, email: d.email, business: d.business, message: msg, website: d.website || '',
+                 kind: form.getAttribute('data-kind') || 'contact', lang: document.documentElement.lang || 'en' };
     try {
       fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(lead) });
     } catch (err) { /* the email to info@ already went out */ }
