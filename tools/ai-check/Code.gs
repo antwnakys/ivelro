@@ -348,8 +348,8 @@ function analyse_(input, site, answers) {
     ' "mentioned":"Yes|Partly|No",',
     ' "problems":["…"],',
     ' "fixes":[{"fix":"…","why":"…"}],',
-    ' "hook":"one factual sentence in English a caller can say on the phone about the most useful finding; name the tool (Gemini), no question, no exaggeration",',
-    ' "hook_el":"the same sentence in natural Greek, speaking to the owner (εσείς)",',
+    ' "hook":"one factual sentence in English about the most useful finding, speaking to the owner (you, your), naming Gemini and one concrete detail from the website (a street, Saturday hours); no greeting, no question, no exaggeration",',
+    ' "hook_el":"the same sentence in natural Greek, speaking to the owner (εσείς), no greeting",',
     ' "summary":"two sentences for the team"}',
     'facts = what the website itself says ("" if it does not say). problems = 2 to 5 concrete issues. fixes = exactly 3, most important first.',
     '"mentioned" = whether the business itself appears in the recommendation answers (Q4).',
@@ -593,11 +593,11 @@ function firstEmail_(input, a, lang) {
   var p = TEAM[input.checkedBy] || { full: '{your name}', el: '{το όνομά σας}', email: 'info@ivelro.com' };
   if (lang === 'el') {
     return {
-      subject: 'Τι λένε τα εργαλεία AI για την επιχείρησή σας',
+      subject: 'Τι απαντά το Gemini όταν ρωτάμε για εσάς',
       body: [
         'Καλησπέρα σας,', '',
         'Ονομάζομαι ' + p.el + ' και είμαι από την IVELRO, μια εταιρεία στην Αθήνα που βοηθά τις επιχειρήσεις να εμφανίζονται σωστά στις απαντήσεις των εργαλείων AI (ChatGPT, Gemini, AI Overviews της Google).', '',
-        'Κάναμε μερικές απλές ερωτήσεις σε εργαλεία AI για το ' + input.business + '. ' + (a.hookEl || 'Βρήκαμε σημεία όπου οι απαντήσεις δεν είναι σωστές ή πλήρεις.'), '',
+        'Αυτή την εβδομάδα κάναμε στο Gemini πέντε απλές ερωτήσεις που θα έκανε ένας πελάτης για εσάς. ' + (a.hookEl || 'Σε αρκετές δεν είχε σωστή ή πλήρη απάντηση.'), '',
         'Έχουμε συγκεντρώσει τα ευρήματα σε μια σύντομη, δωρεάν αναφορά με 3 πρακτικές διορθώσεις. Θέλετε να σας τη στείλω; Δεν υπάρχει καμία δέσμευση.', '',
         'Κανείς δεν μπορεί να εγγυηθεί τι θα πει ένα εργαλείο AI· εμείς φροντίζουμε να βρίσκει σωστές πληροφορίες για εσάς.', '',
         'Με εκτίμηση,', p.full, 'IVELRO · ' + p.email + ' · ivelro.com'
@@ -605,11 +605,11 @@ function firstEmail_(input, a, lang) {
     };
   }
   return {
-    subject: 'What AI tools say about ' + input.business,
+    subject: 'What Gemini says about ' + input.business,
     body: [
       'Hello,', '',
       'I\'m ' + p.full.split(' ')[0] + ' from IVELRO, an Athens company that helps businesses appear correctly in the answers of AI tools (ChatGPT, Gemini, Google\'s AI Overviews).', '',
-      'We asked AI tools a few simple questions about ' + input.business + '. ' + (a.hook || 'Some of the answers were wrong or incomplete.'), '',
+      'This week we asked Gemini five simple questions a customer might ask about you. ' + (a.hook || 'Several answers were wrong or incomplete.'), '',
       'We\'ve put what we found into a short, free report with 3 practical fixes. Would you like me to send it? There\'s no obligation.', '',
       'No one can guarantee what an AI tool will say; we make sure what it finds about you is right.', '',
       'Kind regards,', p.full, 'IVELRO · ' + p.email + ' · ivelro.com'

@@ -313,12 +313,14 @@ test('a full check on a row: 5 Gemini calls, Notion page with first emails, shee
   const toggles = blocks.filter(b => b.type === 'toggle');
   assert.equal(toggles.length, 6, '2 first emails + 4 answer sets');
   const el = textsOf(toggles[0].toggle.children).join('\n');
-  assert.match(el, /Τι λένε τα εργαλεία AI για την επιχείρησή σας/);
+  assert.match(el, /Τι απαντά το Gemini όταν ρωτάμε για εσάς/);
+  assert.match(el, /πέντε απλές ερωτήσεις που θα έκανε ένας πελάτης για εσάς\. Το Gemini δίνει λάθος ωράριο\./);
   assert.match(el, /Ονομάζομαι Γιώργος/);
   assert.match(el, /Το Gemini δίνει λάθος ωράριο\./);
   assert.match(el, /George Glykeas\nIVELRO · automation@ivelro\.com · ivelro\.com/);
   const en = textsOf(toggles[1].toggle.children).join('\n');
-  assert.match(en, /What AI tools say about Demo Physio Athens/);
+  assert.match(en, /What Gemini says about Demo Physio Athens/);
+  assert.match(en, /a customer might ask about you\. Gemini gives the wrong hours\./);
   assert.match(en, /I'm George from IVELRO/);
   assert.match(en, /No one can guarantee/);
 
@@ -419,7 +421,7 @@ test('no Checked by: the first email has placeholders and info@', () => {
   const m = ctx.firstEmail_({ business: 'X', checkedBy: '' }, { hook: '', hookEl: '' }, 'el');
   assert.match(m.body, /\{το όνομά σας\}/);
   assert.match(m.body, /info@ivelro\.com/);
-  assert.match(m.body, /Βρήκαμε σημεία/);
+  assert.match(m.body, /Σε αρκετές δεν είχε σωστή ή πλήρη απάντηση/);
 });
 
 test('rate limits are retried', () => {
