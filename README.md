@@ -64,11 +64,12 @@ This repository holds the company website, [ivelro.com](https://ivelro.com), in 
 ├── tools/
 │   ├── build_pages.py       Builds the use-cases pages, redirects and sitemap
 │   ├── build_legal.py       Builds the policies from tools/legal/
+│   ├── build_ai.py          Writes the plain-text copies (index.md) and llms-full.txt for AI tools
 │   └── dashboard/           Back end of the private team dashboard (Apps Script)
 ├── signatures/              Email signatures and signature maker (not published)
 ├── staging/                 Contact section, ready to switch on (not published)
 ├── docs/                    Delivery process, go-live checklist, support package (not published)
-├── sitemap.xml · robots.txt · llms.txt · CNAME
+├── sitemap.xml · robots.txt · llms.txt · llms-full.txt · CNAME
 └── .github/workflows/pages.yml   Deploy to GitHub Pages
 ```
 

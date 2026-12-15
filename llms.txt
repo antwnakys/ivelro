@@ -20,12 +20,19 @@ IVELRO does not build websites, does not sell web design and does not sell tradi
 
 ## Key pages
 
-- [Home (English)](https://ivelro.com/)
-- [Αρχική (Ελληνικά)](https://ivelro.com/el/)
-- [Use cases and how we work](https://ivelro.com/use-cases/)
-- [Παραδείγματα και πώς δουλεύουμε](https://ivelro.com/el/paradeigmata/)
-- [Terms of Service](https://ivelro.com/legal/terms-of-service/)
-- [Privacy Policy](https://ivelro.com/legal/privacy/)
+Each page has a plain-text copy with the same content: add index.md to its address.
+
+- [Home (English)](https://ivelro.com/): plain text at https://ivelro.com/index.md
+- [Αρχική (Ελληνικά)](https://ivelro.com/el/): plain text at https://ivelro.com/el/index.md
+- [Use cases, how we work and frequently asked questions](https://ivelro.com/use-cases/): plain text at https://ivelro.com/use-cases/index.md
+- [Παραδείγματα, πώς δουλεύουμε και συχνές ερωτήσεις](https://ivelro.com/el/paradeigmata/): plain text at https://ivelro.com/el/paradeigmata/index.md
+- [Terms of Service](https://ivelro.com/legal/terms-of-service/): plain text at https://ivelro.com/legal/terms-of-service/index.md
+- [Privacy Policy](https://ivelro.com/legal/privacy/): plain text at https://ivelro.com/legal/privacy/index.md
+- [All policies](https://ivelro.com/legal/): plain text at https://ivelro.com/legal/index.md
+
+## Full text
+
+- [llms-full.txt](https://ivelro.com/llms-full.txt): the full text of every public page, in English and Greek, in one file
 
 ## Official profiles
 

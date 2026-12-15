@@ -10,7 +10,7 @@ import json
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LASTMOD = '2026-12-03'  # date of the last content change, for the sitemap
+LASTMOD = '2026-12-15'  # date of the last content change, for the sitemap
 SITE = 'https://ivelro.com/'
 # Cloudflare Web Analytics (Ivelro Cloudflare account, site ivelro.com). Added to every generated page.
 ANALYTICS = ("<script defer src='https://static.cloudflareinsights.com/beacon.min.js' "
@@ -78,7 +78,13 @@ CASES = {
                 ('Your data stays yours', 'We only use your information for your project, and local AI keeps it on your systems.'),
                 ('Training and support', 'Your team learns to use the system, and we stay available after launch.')],
         faq_h='Frequently asked questions',
-        faq=[('Can you guarantee that AI tools will recommend us?', 'No. No one can guarantee how AI tools choose or rank their answers. We make sure your information is accurate, consistent and trustworthy, which gives AI tools what they need to describe and recommend you correctly.'),
+        faq=[('What does IVELRO do?', 'IVELRO offers three services: AI Search Presence (helping AI search and answer tools understand, trust and recommend a business), Business Automation & AI Integration (automating repetitive work and connecting the tools a business already uses), and Local AI for Companies (private AI systems that run on hardware the company controls).'),
+             ('Where is IVELRO based, and who do you work with?', 'IVELRO is a five-person team based in Athens, Greece. We work with companies of every size, in Greece and anywhere else, in English and Greek.'),
+             ('Does IVELRO build websites?', 'No. We do not build websites or sell web design or traditional SEO. We focus on AI search presence, business automation and AI integration, and local AI.'),
+             ('Is the first conversation free?', 'Yes. Tell us about your business at info@ivelro.com or through the form on our homepage. We reply within one working day, and the first conversation is free.'),
+             ('How is a project priced?', 'After the first conversation you get a fixed-price proposal with the scope, price and timeline. No work starts before you approve it.'),
+             ('Who owns the accounts and data?', 'You do. Accounts are set up in your company’s name, and we use your information only for your project. With local AI, your data stays on your own systems.'),
+             ('Can you guarantee that AI tools will recommend us?', 'No. No one can guarantee how AI tools choose or rank their answers. We make sure your information is accurate, consistent and trustworthy, which gives AI tools what they need to describe and recommend you correctly.'),
              ('Is AI search presence the same as SEO?', 'No. We do not sell traditional search engine optimisation. Our work focuses on how AI assistants and answer tools understand your company: clear facts, consistent information and signs of trust.'),
              ('Do we need new hardware for local AI?', 'Not always. A small team can often start with one capable computer, and larger companies may use their own servers. We recommend a setup after looking at your needs.'),
              ('Which tools can you connect?', 'Most tools that offer an API or export: email, calendars, spreadsheets, CRM, accounting, forms and messaging.'),
@@ -135,7 +141,13 @@ CASES = {
                 ('Τα δεδομένα σας μένουν δικά σας', 'Χρησιμοποιούμε τις πληροφορίες σας μόνο για το έργο σας, και η τοπική AI τις κρατά στα συστήματά σας.'),
                 ('Εκπαίδευση και υποστήριξη', 'Η ομάδα σας μαθαίνει να χρησιμοποιεί το σύστημα, και είμαστε διαθέσιμοι και μετά την παράδοση.')],
         faq_h='Συχνές ερωτήσεις',
-        faq=[('Εγγυάστε ότι τα εργαλεία AI θα μας προτείνουν;', 'Όχι. Κανείς δεν μπορεί να εγγυηθεί πώς επιλέγουν ή κατατάσσουν τις απαντήσεις τους τα εργαλεία AI. Φροντίζουμε τα στοιχεία σας να είναι ακριβή, συνεπή και αξιόπιστα, ώστε τα εργαλεία AI να έχουν ό,τι χρειάζονται για να σας περιγράψουν και να σας προτείνουν σωστά.'),
+        faq=[('Τι κάνει η IVELRO;', 'Η IVELRO προσφέρει τρεις υπηρεσίες: παρουσία στην αναζήτηση με AI (ώστε τα εργαλεία αναζήτησης και απαντήσεων AI να καταλαβαίνουν, να εμπιστεύονται και να προτείνουν μια επιχείρηση), αυτοματισμούς και ενσωμάτωση AI (λιγότερη επαναλαμβανόμενη δουλειά και σύνδεση των εργαλείων που ήδη χρησιμοποιεί η επιχείρηση), και τοπική AI για εταιρείες (ιδιωτικά συστήματα AI σε εξοπλισμό που ελέγχει η εταιρεία).'),
+             ('Πού βρίσκεται η IVELRO και με ποιους συνεργάζεστε;', 'Η IVELRO είναι μια ομάδα πέντε ατόμων στην Αθήνα. Συνεργαζόμαστε με εταιρείες κάθε μεγέθους, στην Ελλάδα και στο εξωτερικό, στα ελληνικά και στα αγγλικά.'),
+             ('Φτιάχνει η IVELRO ιστοσελίδες;', 'Όχι. Δεν φτιάχνουμε ιστοσελίδες και δεν προσφέρουμε σχεδιασμό ιστοσελίδων ή κλασικό SEO. Εστιάζουμε στην παρουσία στην αναζήτηση με AI, στους αυτοματισμούς και την ενσωμάτωση AI, και στην τοπική AI.'),
+             ('Είναι δωρεάν η πρώτη συζήτηση;', 'Ναι. Πείτε μας για την επιχείρησή σας στο info@ivelro.com ή μέσα από τη φόρμα της αρχικής σελίδας. Απαντάμε μέσα σε μία εργάσιμη ημέρα, και η πρώτη συζήτηση είναι δωρεάν.'),
+             ('Πώς τιμολογείται ένα έργο;', 'Μετά την πρώτη συζήτηση λαμβάνετε πρόταση με σταθερή τιμή, με το αντικείμενο, την τιμή και το χρονοδιάγραμμα. Καμία δουλειά δεν ξεκινά πριν την εγκρίνετε.'),
+             ('Σε ποιον ανήκουν οι λογαριασμοί και τα δεδομένα;', 'Σε εσάς. Οι λογαριασμοί δημιουργούνται στο όνομα της εταιρείας σας, και χρησιμοποιούμε τις πληροφορίες σας μόνο για το έργο σας. Με την τοπική AI, τα δεδομένα σας μένουν στα δικά σας συστήματα.'),
+             ('Εγγυάστε ότι τα εργαλεία AI θα μας προτείνουν;', 'Όχι. Κανείς δεν μπορεί να εγγυηθεί πώς επιλέγουν ή κατατάσσουν τις απαντήσεις τους τα εργαλεία AI. Φροντίζουμε τα στοιχεία σας να είναι ακριβή, συνεπή και αξιόπιστα, ώστε τα εργαλεία AI να έχουν ό,τι χρειάζονται για να σας περιγράψουν και να σας προτείνουν σωστά.'),
              ('Είναι το ίδιο με το SEO;', 'Όχι. Δεν προσφέρουμε κλασικό SEO για μηχανές αναζήτησης. Η δουλειά μας εστιάζει στο πώς οι βοηθοί και τα εργαλεία απαντήσεων AI καταλαβαίνουν την εταιρεία σας: σαφή στοιχεία, συνέπεια και σήματα αξιοπιστίας.'),
              ('Χρειαζόμαστε νέο εξοπλισμό για την τοπική AI;', 'Όχι πάντα. Μια μικρή ομάδα συχνά ξεκινά με έναν ισχυρό υπολογιστή, και οι μεγαλύτερες εταιρείες μπορεί να χρησιμοποιήσουν τους δικούς τους διακομιστές. Προτείνουμε τη λύση αφού δούμε τις ανάγκες σας.'),
              ('Ποια εργαλεία μπορείτε να συνδέσετε;', 'Τα περισσότερα εργαλεία που προσφέρουν API ή εξαγωγή: email, ημερολόγια, υπολογιστικά φύλλα, CRM, λογιστικό, φόρμες και μηνύματα.'),
@@ -300,6 +312,11 @@ def e(s):
     return html.escape(s, quote=True)
 
 
+def md_link(path):
+    """Points AI tools to the plain-text copy of a page that tools/build_ai.py writes next to it."""
+    return f'\n  <link rel="alternate" type="text/markdown" title="Plain-text copy" href="{SITE}{path}index.md">'
+
+
 def page(lang, path, title, desc, alternates, body, jsonld=None, extra_head='', hidden=False):
     depth = path.count('/')
     up = '../' * depth
@@ -322,7 +339,7 @@ def page(lang, path, title, desc, alternates, body, jsonld=None, extra_head='', 
   <title>{e(title)} | IVELRO</title>
   <meta name="description" content="{e(desc)}">
   <meta name="theme-color" content="#0a0a0a">
-  {'<meta name="robots" content="noindex, follow">' if hidden else f'<link rel="canonical" href="{SITE}{path}">'}{'' if hidden else alt_links}
+  {'<meta name="robots" content="noindex, follow">' if hidden else f'<link rel="canonical" href="{SITE}{path}">'}{'' if hidden else alt_links + md_link(path)}
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="IVELRO">
   <meta property="og:title" content="{e(title)}">
@@ -442,8 +459,17 @@ def cases_page(lang):
         </div>
       </div>
     </section>'''
-    jsonld = {'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': lang,
-              'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in c['faq']]}
+    org = {'@id': SITE + '#organization'}
+    jsonld = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'WebPage', '@id': SITE + path + '#webpage', 'url': SITE + path, 'name': c['title'], 'description': c['desc'],
+         'inLanguage': lang, 'isPartOf': {'@id': SITE + '#website'}, 'about': org, 'publisher': org,
+         'mainEntity': {'@id': SITE + path + '#faq'}},
+        {'@type': 'FAQPage', '@id': SITE + path + '#faq', 'inLanguage': lang,
+         'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in c['faq']]},
+        {'@type': 'ItemList', 'name': c['h1'], 'itemListElement': [
+            # The three services are described in full on the homepage; refer to them by id.
+            {'@type': 'ListItem', 'position': i, 'item': {'@id': SITE + '#service-' + sid}}
+            for i, sid in enumerate(('ai-search', 'automation', 'local-ai'), 1)]}]}
     alternates = {'en': UI['en']['cases_dir'] + '/', 'el': UI['el']['cases_dir'] + '/'}
     return path, page(lang, path, c['title'], c['desc'], alternates, body, jsonld)
 

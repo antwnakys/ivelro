@@ -13,6 +13,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_pages import ROOT, SITE, e, page  # noqa: E402
+import build_ai  # noqa: E402
 
 UPDATED = {'en': '3 December 2026', 'el': '3 Δεκεμβρίου 2026', 'iso': '2026-12-03'}
 HUB = {
@@ -139,6 +140,7 @@ def main():
         if loc not in sm:
             sm = sm.replace('</urlset>', f'  <url>\n    {loc}\n    <lastmod>{UPDATED["iso"]}</lastmod>\n  </url>\n</urlset>')
     open(sm_path, 'w', encoding='utf-8').write(sm)
+    build_ai.main()  # plain-text copies of every page in the sitemap, and llms-full.txt
     if '--docs' in sys.argv:
         out = sys.argv[sys.argv.index('--docs') + 1]
         for lang in ('en', 'el'):
