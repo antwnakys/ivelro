@@ -1,0 +1,2113 @@
+# IVELRO: full text of ivelro.com
+
+> The full text of every public page of ivelro.com, in English and Greek, for AI tools. A short summary is at https://ivelro.com/llms.txt. Each page also has its own plain-text copy at its address followed by index.md (for example https://ivelro.com/use-cases/index.md).
+
+---
+
+<!-- Plain-text copy of https://ivelro.com/ (same content as the web page) -->
+
+Title: IVELRO — AI Search Presence, Automation & Local AI for Businesses
+URL: https://ivelro.com/
+Language: en
+Description: IVELRO helps businesses be understood and recommended by AI search tools, automates everyday work and builds private, local AI systems around company knowledge. Based in Athens, working anywhere.
+
+AI Search · Automation · Local AI
+
+# Be found in the AI answers your customers trust.
+
+IVELRO helps businesses become understandable, credible, and easy to recommend in AI-powered search. We automate everyday work and build private AI systems around the knowledge your company already has.
+
+What We Do
+
+## Three ways we make AI work for your business.
+
+### Appear in AI Search
+
+Make your business easier for AI search tools to understand, trust, and recommend when customers ask for what you offer.
+
+  - Clear company information
+  - Structured data
+  - Trust signals
+  - AI answer checks
+
+### Business Automation & AI Integration
+
+Automate repetitive work, connect your existing tools, and bring AI into the workflows your team uses every day.
+
+  - Workflow automation
+  - Tool integration
+  - AI in daily work
+
+### Local AI for Your Company
+
+Private AI systems built around your business, from small teams to large organisations. Give your people faster access to knowledge and automate everyday work.
+
+  - Private by design
+  - Company knowledge
+  - Sized to your team
+
+[See practical use cases and how we work with companies](https://ivelro.com/use-cases/)
+
+Principles
+
+## Three principles behind every system we build.
+
+### Clear
+
+Plain language, honest expectations and systems your team understands.
+
+### Efficient
+
+Less repetitive work, fewer manual steps, more time for what matters.
+
+### Private
+
+Your data stays under your control, with access only where it is needed.
+
+How We Work
+
+## A clear process, from first conversation to continuous improvement.
+
+### Discover
+
+We learn how your business works, how customers find you and where time is lost.
+
+### Design
+
+We plan a practical solution around your workflows, existing tools and privacy needs.
+
+### Build
+
+We set up, connect and test everything carefully, keeping you informed throughout.
+
+### Refine
+
+We launch, train your team, measure what changed and keep improving.
+
+Our Mission
+
+To make intelligent technology accessible, practical and valuable for businesses of every size.
+
+Our Vision
+
+To be the partner companies trust to make AI work for them: easy to find in AI search, efficient in everyday work and private by design.
+
+Contact
+
+## Tell us about your business.
+
+Send us a few lines about what you need. We reply within one working day, and the first conversation is free.
+
+- Email [info@ivelro.com](mailto:info@ivelro.com)
+
+Intelligence, Simplified.
+
+---
+
+<!-- Απλό κείμενο της σελίδας https://ivelro.com/el/ (ίδιο περιεχόμενο με την ιστοσελίδα) -->
+
+Title: IVELRO — Αναζήτηση με AI, αυτοματισμοί & τοπική AI για επιχειρήσεις
+URL: https://ivelro.com/el/
+Language: el
+Description: Η IVELRO βοηθά τις επιχειρήσεις να τις καταλαβαίνουν και να τις προτείνουν τα εργαλεία αναζήτησης με AI, αυτοματοποιεί την καθημερινή δουλειά και φτιάχνει ιδιωτικά, τοπικά συστήματα AI. Από την Αθήνα, για εταιρείες παντού.
+
+Αναζήτηση με AI · Αυτοματισμοί · Τοπική AI
+
+# Να σας βρίσκουν στις απαντήσεις της AI που εμπιστεύονται οι πελάτες σας.
+
+Η IVELRO βοηθά τις επιχειρήσεις να γίνονται κατανοητές, αξιόπιστες και εύκολες να προταθούν από τα εργαλεία αναζήτησης με AI. Αυτοματοποιούμε την καθημερινή δουλειά και φτιάχνουμε ιδιωτικά συστήματα AI πάνω στη γνώση που ήδη έχει η εταιρεία σας.
+
+Τι κάνουμε
+
+## Τρεις τρόποι να δουλέψει η AI για την επιχείρησή σας.
+
+### Εμφάνιση στην αναζήτηση με AI
+
+Κάνουμε την επιχείρησή σας πιο εύκολη για τα εργαλεία αναζήτησης με AI να την καταλάβουν, να την εμπιστευτούν και να την προτείνουν, όταν οι πελάτες ψάχνουν αυτό που προσφέρετε.
+
+  - Σαφή στοιχεία επιχείρησης
+  - Δομημένα δεδομένα
+  - Σήματα αξιοπιστίας
+  - Έλεγχος απαντήσεων AI
+
+### Αυτοματισμοί & ενσωμάτωση AI
+
+Αυτοματοποιούμε την επαναλαμβανόμενη δουλειά, συνδέουμε τα εργαλεία που ήδη χρησιμοποιείτε και φέρνουμε την AI στις διαδικασίες που η ομάδα σας ακολουθεί κάθε μέρα.
+
+  - Αυτοματοποίηση εργασιών
+  - Σύνδεση εργαλείων
+  - AI στην καθημερινή δουλειά
+
+### Τοπική AI για την εταιρεία σας
+
+Ιδιωτικά συστήματα AI φτιαγμένα γύρω από την επιχείρησή σας, από μικρές ομάδες έως μεγάλους οργανισμούς. Οι άνθρωποί σας βρίσκουν πιο γρήγορα τη γνώση που χρειάζονται, και η ρουτίνα γίνεται αυτόματα.
+
+  - Ιδιωτικότητα από τον σχεδιασμό
+  - Η γνώση της εταιρείας
+  - Στα μέτρα της ομάδας σας
+
+[Δείτε πρακτικά παραδείγματα και πώς συνεργαζόμαστε με τις εταιρείες](https://ivelro.com/el/paradeigmata/)
+
+Αρχές
+
+## Τρεις αρχές πίσω από κάθε σύστημα που φτιάχνουμε.
+
+### Σαφήνεια
+
+Απλή γλώσσα, ειλικρινείς προσδοκίες και συστήματα που η ομάδα σας καταλαβαίνει.
+
+### Αποδοτικότητα
+
+Λιγότερη επαναλαμβανόμενη δουλειά, λιγότερα χειροκίνητα βήματα, περισσότερος χρόνος για την ουσία.
+
+### Ιδιωτικότητα
+
+Τα δεδομένα σας μένουν υπό τον έλεγχό σας, με πρόσβαση μόνο όπου χρειάζεται.
+
+Πώς δουλεύουμε
+
+## Μια ξεκάθαρη διαδικασία, από την πρώτη συζήτηση έως τη συνεχή βελτίωση.
+
+### Ανάλυση
+
+Μαθαίνουμε πώς δουλεύει η επιχείρησή σας, πώς σας βρίσκουν οι πελάτες και πού χάνεται χρόνος.
+
+### Σχεδιασμός
+
+Σχεδιάζουμε μια πρακτική λύση γύρω από τις διαδικασίες, τα εργαλεία και τις ανάγκες ιδιωτικότητάς σας.
+
+### Υλοποίηση
+
+Στήνουμε, συνδέουμε και ελέγχουμε τα πάντα προσεκτικά, κρατώντας σας ενήμερους σε κάθε βήμα.
+
+### Βελτίωση
+
+Παραδίδουμε, εκπαιδεύουμε την ομάδα σας, μετράμε τι άλλαξε και βελτιώνουμε συνεχώς.
+
+Η αποστολή μας
+
+Να κάνουμε την ευφυή τεχνολογία προσβάσιμη, πρακτική και πολύτιμη για επιχειρήσεις κάθε μεγέθους.
+
+Το όραμά μας
+
+Να είμαστε ο συνεργάτης που εμπιστεύονται οι εταιρείες για να δουλέψει η AI υπέρ τους: εύκολα ορατές στην αναζήτηση με AI, αποδοτικές στην καθημερινή δουλειά και ιδιωτικές από τον σχεδιασμό.
+
+Επικοινωνία
+
+## Πείτε μας για την επιχείρησή σας.
+
+Γράψτε μας λίγα λόγια για το τι χρειάζεστε. Απαντάμε μέσα σε μία εργάσιμη και η πρώτη συζήτηση είναι δωρεάν.
+
+- Email [info@ivelro.com](mailto:info@ivelro.com)
+
+Intelligence, Simplified.
+
+---
+
+<!-- Plain-text copy of https://ivelro.com/use-cases/ (same content as the web page) -->
+
+Title: Use cases: AI search presence, automation and local AI | IVELRO
+URL: https://ivelro.com/use-cases/
+Language: en
+Description: Practical examples of what IVELRO does for companies: AI search presence, business automation and AI integration, and private local AI systems, plus how we work.
+
+Use cases
+
+# What working with IVELRO looks like.
+
+Practical examples of what our three services do for a business, and how we work with companies from the first conversation onwards. The scenarios below are typical examples, not client case studies.
+
+01 · AI Search Presence
+
+## Be described accurately when customers ask AI.
+
+More and more customers ask AI assistants and AI-powered search for recommendations. We make sure the information those tools find about your business is clear, consistent and trustworthy. We do not promise rankings, because no one controls how AI tools choose their answers. We make your business easy to understand and easy to recommend.
+
+### Accurate answers
+
+AI tools describe what you do, where you work and how to reach you correctly.
+
+### Consistent information
+
+Services, opening hours, prices and contact details match wherever they appear.
+
+### Clear structure
+
+Your company information is published in a structured form that machines read reliably.
+
+### Credibility
+
+Facts, credentials and reviews about your business are easy to verify.
+
+### Regular checks
+
+We check what AI tools say about you and correct what is wrong or missing.
+
+### Plain reporting
+
+A short report on what changed, written in business language.
+
+**A dental practice**
+
+AI assistants still mention old opening hours and a branch that has closed. We correct the sources, publish clear service and location details, and check the answers again a month later.
+
+**A software company**
+
+AI tools confuse it with a company with a similar name. We clarify its company facts, products and team across its own channels and trusted directories.
+
+**A guesthouse**
+
+Travellers asking AI for quiet places to stay by the sea get an outdated description. We rewrite its key facts and amenities in clear, consistent language.
+
+02 · Business Automation & AI Integration
+
+## Less repetitive work, fewer manual steps.
+
+Most businesses lose hours every week to copying data, sending the same messages and chasing reminders. We automate that work and connect the tools you already use, then bring AI into the steps where it genuinely helps, with your people staying in control.
+
+### Requests handled automatically
+
+Enquiries, bookings and sign-ups are recorded, confirmed and passed to the right person.
+
+### Connected tools
+
+Email, calendars, spreadsheets, accounting and CRM share the same information.
+
+### Reminders and follow-ups
+
+Payments, appointments and renewals are followed up on time, automatically.
+
+### Reports without copy-paste
+
+Weekly and monthly figures are collected and sent without manual work.
+
+### AI where it helps
+
+Draft replies, summaries and sorted messages, always reviewed by your team.
+
+### Fewer errors
+
+Less retyping means fewer mistakes and a clearer picture of the business.
+
+**A tutoring centre**
+
+Parents sign up online; each sign-up goes straight into a spreadsheet, the family gets a confirmation and payment reminders go out on their own.
+
+**An accounting office**
+
+Clients receive automatic reminders to send their documents, and every file is named and stored in the right folder.
+
+**A sales team**
+
+AI drafts replies to common enquiries from the company’s own answers, and a salesperson checks and sends them.
+
+03 · Local AI for Companies
+
+## Your company knowledge, available to your team, privately.
+
+A local AI system runs on hardware you control, in your office or on a private server, so company information stays with you. We tailor every system to the company: how many people will use it, how they work, the tools you already have and your privacy requirements. It works for a team of five as well as for a company of hundreds.
+
+### Answers from your own documents
+
+Staff ask questions in plain language and get answers with a link to the source.
+
+### Faster onboarding
+
+New colleagues find procedures and past work without interrupting others.
+
+### Routine work automated
+
+First drafts, summaries and standard documents prepared in seconds.
+
+### Private by design
+
+Data stays on your systems, with access by role or department.
+
+### Sized to you
+
+From one capable office computer for a small team to servers for a large company.
+
+### Connected to your tools
+
+Works with the file storage, email and systems you already use.
+
+**A 10-person office**
+
+Staff ask about procedures and past projects and get answers with links to the source documents, from a system running on one computer in the office.
+
+**A manufacturer with 300 employees**
+
+Technicians search manuals and maintenance records in plain language; the system runs on the company’s own servers with access by department.
+
+**A law or accounting firm**
+
+First drafts of routine documents are prepared from approved templates, without client files ever leaving the firm.
+
+How we work with companies
+
+## A clear process, from first conversation to continuous improvement.
+
+1. **Discover**
+
+We learn how your business works, how customers find you and where time is lost.
+
+2. **Design**
+
+We propose a practical solution with a fixed price, built around your workflows, tools and privacy needs.
+
+3. **Build**
+
+We set up, connect and test everything carefully, keeping you informed throughout.
+
+4. **Refine**
+
+We launch, train your team, measure what changed and keep improving.
+
+## What you can expect
+
+### A fixed-price proposal
+
+You know the scope, price and timeline before any work starts.
+
+### Plain language
+
+No jargon. You understand what we build and why.
+
+### Your data stays yours
+
+We only use your information for your project, and local AI keeps it on your systems.
+
+### Training and support
+
+Your team learns to use the system, and we stay available after launch.
+
+## Frequently asked questions
+
+### What does IVELRO do?
+
+IVELRO offers three services: AI Search Presence (helping AI search and answer tools understand, trust and recommend a business), Business Automation & AI Integration (automating repetitive work and connecting the tools a business already uses), and Local AI for Companies (private AI systems that run on hardware the company controls).
+
+### Where is IVELRO based, and who do you work with?
+
+IVELRO is a five-person team based in Athens, Greece. We work with companies of every size, in Greece and anywhere else, in English and Greek.
+
+### Does IVELRO build websites?
+
+No. We do not build websites or sell web design or traditional SEO. We focus on AI search presence, business automation and AI integration, and local AI.
+
+### Is the first conversation free?
+
+Yes. Tell us about your business at info@ivelro.com or through the form on our homepage. We reply within one working day, and the first conversation is free.
+
+### How is a project priced?
+
+After the first conversation you get a fixed-price proposal with the scope, price and timeline. No work starts before you approve it.
+
+### Who owns the accounts and data?
+
+You do. Accounts are set up in your company’s name, and we use your information only for your project. With local AI, your data stays on your own systems.
+
+### Can you guarantee that AI tools will recommend us?
+
+No. No one can guarantee how AI tools choose or rank their answers. We make sure your information is accurate, consistent and trustworthy, which gives AI tools what they need to describe and recommend you correctly.
+
+### Is AI search presence the same as SEO?
+
+No. We do not sell traditional search engine optimisation. Our work focuses on how AI assistants and answer tools understand your company: clear facts, consistent information and signs of trust.
+
+### Do we need new hardware for local AI?
+
+Not always. A small team can often start with one capable computer, and larger companies may use their own servers. We recommend a setup after looking at your needs.
+
+### Which tools can you connect?
+
+Most tools that offer an API or export: email, calendars, spreadsheets, CRM, accounting, forms and messaging.
+
+### How long does a project take?
+
+A focused automation usually takes days to a few weeks; a local AI system a few weeks, depending on its size. The timeline is in the proposal.
+
+## Tell us what slows your business down.
+
+The first conversation is free. We will tell you honestly what is worth doing.
+
+[Services](https://ivelro.com/#services) [Contact us](https://ivelro.com/#contact)
+
+---
+
+<!-- Απλό κείμενο της σελίδας https://ivelro.com/el/paradeigmata/ (ίδιο περιεχόμενο με την ιστοσελίδα) -->
+
+Title: Παραδείγματα: αναζήτηση με AI, αυτοματισμοί και τοπική AI | IVELRO
+URL: https://ivelro.com/el/paradeigmata/
+Language: el
+Description: Πρακτικά παραδείγματα του τι κάνει η IVELRO για τις εταιρείες: παρουσία στην αναζήτηση με AI, αυτοματισμοί και ενσωμάτωση AI, ιδιωτικά συστήματα τοπικής AI, και πώς δουλεύουμε.
+
+Παραδείγματα
+
+# Πώς είναι η συνεργασία με την IVELRO.
+
+Πρακτικά παραδείγματα του τι προσφέρουν οι τρεις υπηρεσίες μας σε μια επιχείρηση, και πώς συνεργαζόμαστε με τις εταιρείες από την πρώτη συζήτηση. Τα σενάρια παρακάτω είναι τυπικά παραδείγματα, όχι μελέτες πελατών.
+
+01 · Αναζήτηση με AI
+
+## Να σας περιγράφουν σωστά όταν οι πελάτες ρωτούν την AI.
+
+Όλο και περισσότεροι πελάτες ζητούν προτάσεις από βοηθούς AI και από την αναζήτηση με AI. Φροντίζουμε οι πληροφορίες που βρίσκουν αυτά τα εργαλεία για την επιχείρησή σας να είναι σαφείς, συνεπείς και αξιόπιστες. Δεν υποσχόμαστε θέσεις, γιατί κανείς δεν ελέγχει πώς επιλέγουν τις απαντήσεις τους τα εργαλεία AI. Κάνουμε την επιχείρησή σας εύκολη να γίνει κατανοητή και εύκολη να προταθεί.
+
+### Σωστές απαντήσεις
+
+Τα εργαλεία AI περιγράφουν σωστά τι κάνετε, πού δραστηριοποιείστε και πώς σας βρίσκουν.
+
+### Συνεπή στοιχεία
+
+Υπηρεσίες, ωράριο, τιμές και στοιχεία επικοινωνίας ταιριάζουν παντού.
+
+### Σαφής δομή
+
+Τα στοιχεία της επιχείρησης δημοσιεύονται σε δομημένη μορφή που διαβάζεται αξιόπιστα.
+
+### Αξιοπιστία
+
+Γεγονότα, πιστοποιήσεις και κριτικές για την επιχείρησή σας επιβεβαιώνονται εύκολα.
+
+### Τακτικοί έλεγχοι
+
+Ελέγχουμε τι λένε για εσάς τα εργαλεία AI και διορθώνουμε ό,τι είναι λάθος ή λείπει.
+
+### Απλή αναφορά
+
+Μια σύντομη αναφορά για το τι άλλαξε, σε γλώσσα επιχείρησης.
+
+**Ένα οδοντιατρείο**
+
+Οι βοηθοί AI αναφέρουν ακόμη παλιό ωράριο και ένα κατάστημα που έκλεισε. Διορθώνουμε τις πηγές, δημοσιεύουμε σαφή στοιχεία υπηρεσιών και τοποθεσίας και ελέγχουμε ξανά τις απαντήσεις έναν μήνα μετά.
+
+**Μια εταιρεία λογισμικού**
+
+Τα εργαλεία AI τη μπερδεύουν με μια εταιρεία με παρόμοιο όνομα. Ξεκαθαρίζουμε τα στοιχεία, τα προϊόντα και την ομάδα της στα δικά της κανάλια και σε αξιόπιστους καταλόγους.
+
+**Ένας ξενώνας**
+
+Οι ταξιδιώτες που ζητούν από την AI ήσυχο κατάλυμα δίπλα στη θάλασσα βλέπουν μια παλιά περιγραφή. Ξαναγράφουμε τα βασικά στοιχεία και τις παροχές του με σαφή και συνεπή γλώσσα.
+
+02 · Αυτοματισμοί & ενσωμάτωση AI
+
+## Λιγότερη επαναλαμβανόμενη δουλειά, λιγότερα χειροκίνητα βήματα.
+
+Οι περισσότερες επιχειρήσεις χάνουν ώρες κάθε εβδομάδα αντιγράφοντας στοιχεία, στέλνοντας τα ίδια μηνύματα και κυνηγώντας υπενθυμίσεις. Αυτοματοποιούμε αυτή τη δουλειά, συνδέουμε τα εργαλεία που ήδη χρησιμοποιείτε και φέρνουμε την AI στα βήματα όπου πραγματικά βοηθά, με τους ανθρώπους σας να έχουν τον έλεγχο.
+
+### Αιτήματα που διεκπεραιώνονται μόνα τους
+
+Ερωτήματα, κρατήσεις και εγγραφές καταγράφονται, επιβεβαιώνονται και πάνε στον σωστό άνθρωπο.
+
+### Συνδεδεμένα εργαλεία
+
+Email, ημερολόγια, υπολογιστικά φύλλα, λογιστικό και CRM μοιράζονται τα ίδια στοιχεία.
+
+### Υπενθυμίσεις και follow-up
+
+Πληρωμές, ραντεβού και ανανεώσεις παρακολουθούνται έγκαιρα, αυτόματα.
+
+### Αναφορές χωρίς αντιγραφή
+
+Τα εβδομαδιαία και μηνιαία στοιχεία συγκεντρώνονται και στέλνονται χωρίς χειροκίνητη δουλειά.
+
+### AI όπου βοηθά
+
+Προσχέδια απαντήσεων, περιλήψεις και ταξινόμηση μηνυμάτων, πάντα με έλεγχο από την ομάδα σας.
+
+### Λιγότερα λάθη
+
+Λιγότερη πληκτρολόγηση σημαίνει λιγότερα λάθη και πιο καθαρή εικόνα της επιχείρησης.
+
+**Ένα φροντιστήριο**
+
+Οι γονείς κάνουν εγγραφή online· κάθε εγγραφή μπαίνει κατευθείαν σε υπολογιστικό φύλλο, η οικογένεια λαμβάνει επιβεβαίωση και οι υπενθυμίσεις πληρωμής φεύγουν μόνες τους.
+
+**Ένα λογιστικό γραφείο**
+
+Οι πελάτες λαμβάνουν αυτόματες υπενθυμίσεις να στείλουν τα έγγραφά τους, και κάθε αρχείο ονομάζεται και αποθηκεύεται στον σωστό φάκελο.
+
+**Μια ομάδα πωλήσεων**
+
+Η AI ετοιμάζει προσχέδια απαντήσεων σε συνηθισμένα ερωτήματα με βάση τις απαντήσεις της εταιρείας, και ένας πωλητής τα ελέγχει και τα στέλνει.
+
+03 · Τοπική AI για εταιρείες
+
+## Η γνώση της εταιρείας σας, διαθέσιμη στην ομάδα σας, ιδιωτικά.
+
+Ένα σύστημα τοπικής AI λειτουργεί σε εξοπλισμό που ελέγχετε εσείς, στο γραφείο σας ή σε ιδιωτικό διακομιστή, οπότε οι πληροφορίες της εταιρείας μένουν σε εσάς. Προσαρμόζουμε κάθε σύστημα στην εταιρεία: πόσοι θα το χρησιμοποιούν, πώς δουλεύουν, τα εργαλεία που ήδη έχετε και τις απαιτήσεις ιδιωτικότητας. Λειτουργεί εξίσου για μια ομάδα πέντε ατόμων και για μια εταιρεία εκατοντάδων.
+
+### Απαντήσεις από τα δικά σας έγγραφα
+
+Οι εργαζόμενοι ρωτούν σε απλή γλώσσα και παίρνουν απάντηση με σύνδεσμο στην πηγή.
+
+### Πιο γρήγορη ένταξη
+
+Οι νέοι συνάδελφοι βρίσκουν διαδικασίες και προηγούμενη δουλειά χωρίς να διακόπτουν τους άλλους.
+
+### Αυτόματη ρουτίνα
+
+Πρώτα προσχέδια, περιλήψεις και τυποποιημένα έγγραφα σε δευτερόλεπτα.
+
+### Ιδιωτικότητα από τον σχεδιασμό
+
+Τα δεδομένα μένουν στα συστήματά σας, με πρόσβαση ανά ρόλο ή τμήμα.
+
+### Στα μέτρα σας
+
+Από έναν ισχυρό υπολογιστή γραφείου για μια μικρή ομάδα έως διακομιστές για μια μεγάλη εταιρεία.
+
+### Συνδεδεμένη με τα εργαλεία σας
+
+Δουλεύει με την αποθήκευση αρχείων, το email και τα συστήματα που ήδη χρησιμοποιείτε.
+
+**Ένα γραφείο 10 ατόμων**
+
+Οι εργαζόμενοι ρωτούν για διαδικασίες και προηγούμενα έργα και παίρνουν απαντήσεις με συνδέσμους στα έγγραφα, από ένα σύστημα που τρέχει σε έναν υπολογιστή του γραφείου.
+
+**Μια βιομηχανία 300 ατόμων**
+
+Οι τεχνικοί αναζητούν εγχειρίδια και ιστορικό συντήρησης σε απλή γλώσσα· το σύστημα τρέχει στους διακομιστές της εταιρείας με πρόσβαση ανά τμήμα.
+
+**Ένα δικηγορικό ή λογιστικό γραφείο**
+
+Τα πρώτα προσχέδια τυποποιημένων εγγράφων ετοιμάζονται από εγκεκριμένα πρότυπα, χωρίς τα αρχεία των πελατών να φεύγουν ποτέ από το γραφείο.
+
+Πώς συνεργαζόμαστε
+
+## Μια ξεκάθαρη διαδικασία, από την πρώτη συζήτηση έως τη συνεχή βελτίωση.
+
+1. **Ανάλυση**
+
+Μαθαίνουμε πώς δουλεύει η επιχείρησή σας, πώς σας βρίσκουν οι πελάτες και πού χάνεται χρόνος.
+
+2. **Σχεδιασμός**
+
+Προτείνουμε μια πρακτική λύση με σταθερή τιμή, γύρω από τις διαδικασίες, τα εργαλεία και τις ανάγκες ιδιωτικότητάς σας.
+
+3. **Υλοποίηση**
+
+Στήνουμε, συνδέουμε και ελέγχουμε τα πάντα προσεκτικά, κρατώντας σας ενήμερους σε κάθε βήμα.
+
+4. **Βελτίωση**
+
+Παραδίδουμε, εκπαιδεύουμε την ομάδα σας, μετράμε τι άλλαξε και βελτιώνουμε συνεχώς.
+
+## Τι να περιμένετε
+
+### Πρόταση με σταθερή τιμή
+
+Ξέρετε το αντικείμενο, την τιμή και το χρονοδιάγραμμα πριν ξεκινήσει οποιαδήποτε δουλειά.
+
+### Απλή γλώσσα
+
+Χωρίς ορολογία. Καταλαβαίνετε τι φτιάχνουμε και γιατί.
+
+### Τα δεδομένα σας μένουν δικά σας
+
+Χρησιμοποιούμε τις πληροφορίες σας μόνο για το έργο σας, και η τοπική AI τις κρατά στα συστήματά σας.
+
+### Εκπαίδευση και υποστήριξη
+
+Η ομάδα σας μαθαίνει να χρησιμοποιεί το σύστημα, και είμαστε διαθέσιμοι και μετά την παράδοση.
+
+## Συχνές ερωτήσεις
+
+### Τι κάνει η IVELRO;
+
+Η IVELRO προσφέρει τρεις υπηρεσίες: παρουσία στην αναζήτηση με AI (ώστε τα εργαλεία αναζήτησης και απαντήσεων AI να καταλαβαίνουν, να εμπιστεύονται και να προτείνουν μια επιχείρηση), αυτοματισμούς και ενσωμάτωση AI (λιγότερη επαναλαμβανόμενη δουλειά και σύνδεση των εργαλείων που ήδη χρησιμοποιεί η επιχείρηση), και τοπική AI για εταιρείες (ιδιωτικά συστήματα AI σε εξοπλισμό που ελέγχει η εταιρεία).
+
+### Πού βρίσκεται η IVELRO και με ποιους συνεργάζεστε;
+
+Η IVELRO είναι μια ομάδα πέντε ατόμων στην Αθήνα. Συνεργαζόμαστε με εταιρείες κάθε μεγέθους, στην Ελλάδα και στο εξωτερικό, στα ελληνικά και στα αγγλικά.
+
+### Φτιάχνει η IVELRO ιστοσελίδες;
+
+Όχι. Δεν φτιάχνουμε ιστοσελίδες και δεν προσφέρουμε σχεδιασμό ιστοσελίδων ή κλασικό SEO. Εστιάζουμε στην παρουσία στην αναζήτηση με AI, στους αυτοματισμούς και την ενσωμάτωση AI, και στην τοπική AI.
+
+### Είναι δωρεάν η πρώτη συζήτηση;
+
+Ναι. Πείτε μας για την επιχείρησή σας στο info@ivelro.com ή μέσα από τη φόρμα της αρχικής σελίδας. Απαντάμε μέσα σε μία εργάσιμη ημέρα, και η πρώτη συζήτηση είναι δωρεάν.
+
+### Πώς τιμολογείται ένα έργο;
+
+Μετά την πρώτη συζήτηση λαμβάνετε πρόταση με σταθερή τιμή, με το αντικείμενο, την τιμή και το χρονοδιάγραμμα. Καμία δουλειά δεν ξεκινά πριν την εγκρίνετε.
+
+### Σε ποιον ανήκουν οι λογαριασμοί και τα δεδομένα;
+
+Σε εσάς. Οι λογαριασμοί δημιουργούνται στο όνομα της εταιρείας σας, και χρησιμοποιούμε τις πληροφορίες σας μόνο για το έργο σας. Με την τοπική AI, τα δεδομένα σας μένουν στα δικά σας συστήματα.
+
+### Εγγυάστε ότι τα εργαλεία AI θα μας προτείνουν;
+
+Όχι. Κανείς δεν μπορεί να εγγυηθεί πώς επιλέγουν ή κατατάσσουν τις απαντήσεις τους τα εργαλεία AI. Φροντίζουμε τα στοιχεία σας να είναι ακριβή, συνεπή και αξιόπιστα, ώστε τα εργαλεία AI να έχουν ό,τι χρειάζονται για να σας περιγράψουν και να σας προτείνουν σωστά.
+
+### Είναι το ίδιο με το SEO;
+
+Όχι. Δεν προσφέρουμε κλασικό SEO για μηχανές αναζήτησης. Η δουλειά μας εστιάζει στο πώς οι βοηθοί και τα εργαλεία απαντήσεων AI καταλαβαίνουν την εταιρεία σας: σαφή στοιχεία, συνέπεια και σήματα αξιοπιστίας.
+
+### Χρειαζόμαστε νέο εξοπλισμό για την τοπική AI;
+
+Όχι πάντα. Μια μικρή ομάδα συχνά ξεκινά με έναν ισχυρό υπολογιστή, και οι μεγαλύτερες εταιρείες μπορεί να χρησιμοποιήσουν τους δικούς τους διακομιστές. Προτείνουμε τη λύση αφού δούμε τις ανάγκες σας.
+
+### Ποια εργαλεία μπορείτε να συνδέσετε;
+
+Τα περισσότερα εργαλεία που προσφέρουν API ή εξαγωγή: email, ημερολόγια, υπολογιστικά φύλλα, CRM, λογιστικό, φόρμες και μηνύματα.
+
+### Πόσο διαρκεί ένα έργο;
+
+Ένας στοχευμένος αυτοματισμός συνήθως θέλει από λίγες ημέρες έως λίγες εβδομάδες· ένα σύστημα τοπικής AI λίγες εβδομάδες, ανάλογα με το μέγεθος. Το χρονοδιάγραμμα είναι στην πρόταση.
+
+## Πείτε μας τι καθυστερεί την επιχείρησή σας.
+
+Η πρώτη συζήτηση είναι δωρεάν. Θα σας πούμε ειλικρινά τι αξίζει να γίνει.
+
+[Υπηρεσίες](https://ivelro.com/el/#services) [Επικοινωνήστε μαζί μας](https://ivelro.com/el/#contact)
+
+---
+
+<!-- Plain-text copy of https://ivelro.com/legal/ (same content as the web page) -->
+
+Title: Legal information | IVELRO
+URL: https://ivelro.com/legal/
+Language: en
+Description: IVELRO policies: privacy, cookies, terms of use, terms of service, payments and refunds, support and accessibility.
+
+Legal
+
+# Legal information
+
+The policies that apply to our website and to the work we do for our clients. Written to be clear, not just legal.
+
+Last updated: 3 December 2026
+
+- [**Privacy Policy** What data we collect, why, who we share it with and your rights.](https://ivelro.com/legal/privacy/)
+- [**Cookie Policy** Why our website has no cookies or tracking, and how to control cookies.](https://ivelro.com/legal/cookies/)
+- [**Website Terms of Use** The rules for using our website.](https://ivelro.com/legal/terms-of-use/)
+- [**Terms of Service** How projects work: proposals, ownership, data protection, warranty and liability.](https://ivelro.com/legal/terms-of-service/)
+- [**Payments and Refunds Policy** Prices, payment schedule, cancellations, refunds and the right of withdrawal.](https://ivelro.com/legal/payments-and-refunds/)
+- [**Support and Maintenance Policy** Support packages, how to ask for help and how fast we respond.](https://ivelro.com/legal/support-and-maintenance/)
+- [**Accessibility Statement** Our accessibility goal, status and how to report a barrier.](https://ivelro.com/legal/accessibility/)
+
+---
+
+<!-- Απλό κείμενο της σελίδας https://ivelro.com/el/nomika/ (ίδιο περιεχόμενο με την ιστοσελίδα) -->
+
+Title: Νομικές πληροφορίες | IVELRO
+URL: https://ivelro.com/el/nomika/
+Language: el
+Description: Οι πολιτικές της IVELRO: απόρρητο, cookies, όροι χρήσης, όροι παροχής υπηρεσιών, πληρωμές και επιστροφές, υποστήριξη και προσβασιμότητα.
+
+Νομικά
+
+# Νομικές πληροφορίες
+
+Οι πολιτικές που ισχύουν για την ιστοσελίδα μας και για τη δουλειά που κάνουμε για τους πελάτες μας. Γραμμένες για να είναι κατανοητές.
+
+Τελευταία ενημέρωση: 3 Δεκεμβρίου 2026
+
+- [**Πολιτική Απορρήτου** Ποια δεδομένα συλλέγουμε, γιατί, με ποιους τα μοιραζόμαστε και τα δικαιώματά σας.](https://ivelro.com/el/nomika/aporrito/)
+- [**Πολιτική Cookies** Γιατί η ιστοσελίδα μας δεν έχει cookies ή παρακολούθηση, και πώς τα ελέγχετε.](https://ivelro.com/el/nomika/cookies/)
+- [**Όροι Χρήσης Ιστοσελίδας** Οι κανόνες για τη χρήση της ιστοσελίδας μας.](https://ivelro.com/el/nomika/oroi-xrisis/)
+- [**Όροι Παροχής Υπηρεσιών** Πώς λειτουργούν τα έργα: προτάσεις, ιδιοκτησία, δεδομένα, εγγύηση και ευθύνη.](https://ivelro.com/el/nomika/oroi-ypiresion/)
+- [**Πολιτική Πληρωμών και Επιστροφών** Τιμές, πρόγραμμα πληρωμών, ακυρώσεις, επιστροφές και δικαίωμα υπαναχώρησης.](https://ivelro.com/el/nomika/pliromes-kai-epistrofes/)
+- [**Πολιτική Υποστήριξης και Συντήρησης** Πακέτα υποστήριξης, πώς ζητάτε βοήθεια και πόσο γρήγορα απαντάμε.](https://ivelro.com/el/nomika/ypostirixi-kai-syntirisi/)
+- [**Δήλωση Προσβασιμότητας** Ο στόχος μας για την προσβασιμότητα, η κατάστασή της και πώς αναφέρετε ένα εμπόδιο.](https://ivelro.com/el/nomika/prosvasimotita/)
+
+---
+
+<!-- Plain-text copy of https://ivelro.com/legal/privacy/ (same content as the web page) -->
+
+Title: Privacy Policy | IVELRO
+URL: https://ivelro.com/legal/privacy/
+Language: en
+Description: How IVELRO collects, uses and protects personal data, and your rights under the GDPR.
+
+[Legal](https://ivelro.com/legal/)
+
+# Privacy Policy
+
+Last updated: 3 December 2026
+
+This Privacy Policy explains what personal data IVELRO collects, why we collect it, how we protect it, who we share it with and what rights you have. It applies to our website ivelro.com, to messages you send us, and to the personal data we handle when we work with clients. We follow the EU General Data Protection Regulation (Regulation (EU) 2016/679, “GDPR”) and Greek Law 4624/2019.
+
+## 1. Who we are
+
+IVELRO (“IVELRO”, “we”, “us”) is a team that helps businesses with AI search presence, business automation and AI integration, and local AI systems, based in Athens, Greece. IVELRO is not yet a registered company. Until it is, IVELRO is run by its founding members, and the member named in each agreement acts on behalf of the team. For the purposes of the GDPR, IVELRO is the controller of the personal data described in this policy.
+
+Contact for anything related to privacy: [info@ivelro.com](mailto:info@ivelro.com). We have not appointed a Data Protection Officer, because the law does not require it for our activities; the address above reaches the team member responsible for privacy.
+
+## 2. The data we collect and why
+
+### 2.1 When you visit our website
+
+When you open a page on ivelro.com, your browser automatically sends technical information to the servers that deliver the website: your IP address, the date and time, the page you requested, the referring page, and your browser and device type. Our hosting provider uses this information to deliver the page, keep the service secure and prevent abuse, and may keep it in server logs for a short period.
+
+- **Purpose:** to show you the website and keep it secure.
+- **Legal basis:** our legitimate interest in running a secure, working website (GDPR Article 6(1)(f)).
+
+ivelro.com does not use advertising, does not build profiles of visitors and does not set cookies. The fonts are served from ivelro.com itself, so loading a page does not connect you to any font provider. See our [Cookie Policy](https://ivelro.com/legal/cookies/) for details.
+
+### 2.2 Visitor statistics
+
+To understand how many people visit the website and which pages are useful, we use Cloudflare Web Analytics. It does not use cookies or similar storage, does not track you across websites, and shows us only totals such as page views, countries and device types. We do not combine it with any other data.
+
+- **Purpose:** to improve the website.
+- **Legal basis:** our legitimate interest in understanding how the website is used (Article 6(1)(f)).
+
+### 2.3 When you contact us
+
+When you write to us by email or through a contact form on our website, we receive the details you give us: usually your name, email address, phone number (if you include it), business name and your message. Contact forms on our website are delivered to our inbox by the form service Web3Forms.
+
+- **Purpose:** to answer your message and, if you ask, to prepare a proposal.
+- **Legal basis:** taking steps at your request before entering into a contract (Article 6(1)(b)) and our legitimate interest in answering enquiries (Article 6(1)(f)).
+
+### 2.4 When you become a client
+
+When we work together, we process the details needed to run the project and the relationship: names and contact details of the people we work with, billing details, the agreement and proposal, project communications, files you send us (such as texts, photos and logos), and access details for accounts you ask us to set up or manage.
+
+- **Purpose:** to deliver the services, support you, invoice and keep proper records.
+- **Legal basis:** performance of our contract with you (Article 6(1)(b)) and compliance with tax and accounting obligations (Article 6(1)(c)).
+
+Passwords and access details are stored only in an encrypted password manager shared by the team, never in emails, documents or chat.
+
+### 2.5 Business contacts and prospects
+
+To find businesses that could benefit from our services, we may collect business contact details that the business itself has made public, such as the business name, its public phone number, public email address, website and address. We may contact the business once to introduce our services.
+
+- **Purpose:** to introduce our services to businesses.
+- **Legal basis:** our legitimate interest in promoting our services to businesses (Article 6(1)(f)).
+
+You can object at any time by replying “no” or writing to [info@ivelro.com](mailto:info@ivelro.com). We will then stop contacting you and delete your details, keeping only what is needed to make sure we do not contact you again.
+
+### 2.6 Data we process on behalf of our clients
+
+The automations, integrations and AI systems we build for clients often process data about the client’s own customers or staff, for example booking requests, sign-ups or internal documents. For that data, the client is the controller and IVELRO acts as a processor: we process it only on the client’s documented instructions, to build, test, maintain and support the service. The client’s own privacy policy explains how it uses that data. With local AI systems, the data stays on hardware the client controls; we access it only as far as needed to set up and support the system, and only with the client’s permission. If you are a customer or employee of one of our clients, please contact that business directly; we will help them answer your request.
+
+## 3. Who we share data with
+
+We do not sell personal data and we do not share it for advertising. We share it only with service providers that help us run IVELRO, and only as far as each one needs it:
+
+- **GitHub** (GitHub, Inc., USA): hosts the website.
+- **Cloudflare** (Cloudflare, Inc., USA): domain name service, email routing and storage for our inboxes, and visitor statistics.
+- **Google** (Google Ireland Ltd. / Google LLC): file storage and spreadsheets for our internal documents and client records.
+- **Web3Forms**: delivers contact form messages to our inbox.
+- **Resend** (USA): delivers the emails we send.
+- **Apple** (iCloud Passwords): end-to-end encrypted storage of the team’s access details.
+
+We may also share data with professional advisers (such as an accountant or lawyer) who are bound by confidentiality, and with public authorities when the law requires it. If IVELRO becomes a registered company, the data will pass to that company, which will continue to protect it under this policy.
+
+## 4. Transfers outside the European Union
+
+Some of our providers are based in the United States or may process data there. When data is transferred outside the European Economic Area, it is protected by the EU-US Data Privacy Framework where the provider is certified under it, or by the European Commission’s Standard Contractual Clauses, together with additional safeguards where needed.
+
+## 5. How long we keep data
+
+- **Server logs:** kept by our hosting provider for a short period for security, as set by the provider.
+- **Enquiries that do not lead to a project:** up to 2 years after our last contact, then deleted.
+- **Client records:** for as long as we work together and afterwards for as long as Greek tax and accounting law requires (usually 5 years after the end of the relevant tax year), or longer only if needed to establish or defend legal claims.
+- **Business contacts and prospects:** until you object, or at most 2 years after our last contact.
+- **Data processed for clients:** deleted or returned to the client when our work for them ends, unless the law requires us to keep it.
+
+## 6. How we protect data
+
+We use encrypted connections (HTTPS) on our website and services, limit access to personal data to the team members who need it, keep access details in an encrypted password manager, turn on two-step verification on our important accounts, and choose providers with strong security practices. No method of transmission or storage is completely secure, but we work to protect your data and will tell you and the authorities about a data breach when the law requires it.
+
+## 7. Your rights
+
+Under the GDPR you have the right to:
+
+- **Access** the personal data we hold about you and receive a copy;
+- **Rectification** of data that is inaccurate or incomplete;
+- **Erasure** of your data, when there is no longer a reason to keep it;
+- **Restriction** of processing in certain situations;
+- **Data portability**: to receive data you gave us in a common format, or have it sent to someone else;
+- **Object** to processing based on our legitimate interests, including at any time to direct marketing;
+- **Withdraw consent** at any time, where we rely on consent, without affecting what happened before.
+
+To exercise any right, write to [info@ivelro.com](mailto:info@ivelro.com). We will answer within one month. We may ask you to confirm your identity first. Exercising your rights is free.
+
+You also have the right to complain to the Hellenic Data Protection Authority (Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα), Kifisias Avenue 1-3, 115 23 Athens, [www.dpa.gr](https://www.dpa.gr). We would appreciate the chance to resolve your concern first.
+
+## 8. Children
+
+Our website and services are meant for businesses and adults. We do not knowingly collect personal data from children under 15. If you believe a child has sent us personal data, please contact us and we will delete it.
+
+## 9. Automated decisions
+
+We do not make decisions about you based solely on automated processing, including profiling, that have legal or similarly significant effects on you.
+
+## 10. Links to other websites
+
+Our website links to other websites, including third-party services. Their owners are responsible for how they handle your data.
+
+## 11. Changes to this policy
+
+We may update this policy when our services or the law change. The date at the top shows the latest version. If a change significantly affects how we use your data, we will make it clear on this page and, where appropriate, tell our clients directly.
+
+## 12. Contact
+
+For any question about this policy or your data: [info@ivelro.com](mailto:info@ivelro.com), IVELRO, Athens, Greece.
+
+Other policies
+
+- [Cookie Policy](https://ivelro.com/legal/cookies/)
+- [Website Terms of Use](https://ivelro.com/legal/terms-of-use/)
+- [Terms of Service](https://ivelro.com/legal/terms-of-service/)
+- [Payments and Refunds Policy](https://ivelro.com/legal/payments-and-refunds/)
+- [Support and Maintenance Policy](https://ivelro.com/legal/support-and-maintenance/)
+- [Accessibility Statement](https://ivelro.com/legal/accessibility/)
+
+---
+
+<!-- Απλό κείμενο της σελίδας https://ivelro.com/el/nomika/aporrito/ (ίδιο περιεχόμενο με την ιστοσελίδα) -->
+
+Title: Πολιτική Απορρήτου | IVELRO
+URL: https://ivelro.com/el/nomika/aporrito/
+Language: el
+Description: Πώς η IVELRO συλλέγει, χρησιμοποιεί και προστατεύει τα προσωπικά δεδομένα και ποια δικαιώματα έχετε σύμφωνα με τον ΓΚΠΔ.
+
+[Νομικά](https://ivelro.com/el/nomika/)
+
+# Πολιτική Απορρήτου
+
+Τελευταία ενημέρωση: 3 Δεκεμβρίου 2026
+
+Η παρούσα Πολιτική Απορρήτου εξηγεί ποια προσωπικά δεδομένα συλλέγει η IVELRO, γιατί τα συλλέγει, πώς τα προστατεύει, με ποιους τα μοιράζεται και ποια δικαιώματα έχετε. Ισχύει για την ιστοσελίδα ivelro.com, για τα μηνύματα που μας στέλνετε και για τα προσωπικά δεδομένα που διαχειριζόμαστε όταν συνεργαζόμαστε με πελάτες. Ακολουθούμε τον Γενικό Κανονισμό για την Προστασία Δεδομένων (Κανονισμός (ΕΕ) 2016/679, «ΓΚΠΔ») και τον Ν. 4624/2019.
+
+## 1. Ποιοι είμαστε
+
+Η IVELRO («IVELRO», «εμείς») είναι μια ομάδα με έδρα την Αθήνα που βοηθά τις επιχειρήσεις με την παρουσία τους στην αναζήτηση με AI, με αυτοματισμούς και ενσωμάτωση AI και με συστήματα τοπικής AI. Η IVELRO δεν είναι ακόμη καταχωρισμένη εταιρεία. Μέχρι να γίνει, τη λειτουργούν τα ιδρυτικά της μέλη, και το μέλος που αναφέρεται σε κάθε συμφωνία ενεργεί για λογαριασμό της ομάδας. Για τους σκοπούς του ΓΚΠΔ, η IVELRO είναι ο υπεύθυνος επεξεργασίας των δεδομένων που περιγράφονται σε αυτή την πολιτική.
+
+Επικοινωνία για οτιδήποτε αφορά το απόρρητο: [info@ivelro.com](mailto:info@ivelro.com). Δεν έχουμε ορίσει Υπεύθυνο Προστασίας Δεδομένων, γιατί ο νόμος δεν το απαιτεί για τις δραστηριότητές μας· η παραπάνω διεύθυνση φτάνει στο μέλος της ομάδας που είναι υπεύθυνο για το απόρρητο.
+
+## 2. Ποια δεδομένα συλλέγουμε και γιατί
+
+### 2.1 Όταν επισκέπτεστε την ιστοσελίδα μας
+
+Όταν ανοίγετε μια σελίδα του ivelro.com, ο browser σας στέλνει αυτόματα τεχνικές πληροφορίες στους διακομιστές που προβάλλουν την ιστοσελίδα: τη διεύθυνση IP σας, την ημερομηνία και ώρα, τη σελίδα που ζητήσατε, τη σελίδα από την οποία ήρθατε και τον τύπο του browser και της συσκευής σας. Ο πάροχος φιλοξενίας μας χρησιμοποιεί αυτές τις πληροφορίες για να προβάλει τη σελίδα, να κρατά την υπηρεσία ασφαλή και να αποτρέπει την κατάχρηση, και μπορεί να τις κρατά σε αρχεία καταγραφής για σύντομο διάστημα.
+
+- **Σκοπός:** να σας δείξουμε την ιστοσελίδα και να την κρατάμε ασφαλή.
+- **Νομική βάση:** το έννομο συμφέρον μας να λειτουργεί μια ασφαλής ιστοσελίδα (άρθρο 6 παρ. 1 στ΄ ΓΚΠΔ).
+
+Το ivelro.com δεν χρησιμοποιεί διαφημίσεις, δεν δημιουργεί προφίλ επισκεπτών και δεν αποθηκεύει cookies. Οι γραμματοσειρές φορτώνονται από το ίδιο το ivelro.com, οπότε το άνοιγμα μιας σελίδας δεν σας συνδέει με κανέναν πάροχο γραμματοσειρών. Δείτε την [Πολιτική Cookies](https://ivelro.com/el/nomika/cookies/) για λεπτομέρειες.
+
+### 2.2 Στατιστικά επισκεψιμότητας
+
+Για να καταλάβουμε πόσοι επισκέπτονται την ιστοσελίδα και ποιες σελίδες είναι χρήσιμες, χρησιμοποιούμε το Cloudflare Web Analytics. Δεν χρησιμοποιεί cookies ή παρόμοια αποθήκευση, δεν σας παρακολουθεί σε άλλες ιστοσελίδες και μας δείχνει μόνο συνολικά στοιχεία, όπως προβολές σελίδων, χώρες και τύπους συσκευών. Δεν τα συνδυάζουμε με κανένα άλλο δεδομένο.
+
+- **Σκοπός:** να βελτιώνουμε την ιστοσελίδα.
+- **Νομική βάση:** το έννομο συμφέρον μας να καταλαβαίνουμε πώς χρησιμοποιείται η ιστοσελίδα (άρθρο 6 παρ. 1 στ΄).
+
+### 2.3 Όταν επικοινωνείτε μαζί μας
+
+Όταν μας γράφετε με email ή μέσω φόρμας επικοινωνίας στην ιστοσελίδα μας, λαμβάνουμε τα στοιχεία που μας δίνετε: συνήθως το όνομά σας, το email σας, το τηλέφωνό σας (αν το συμπληρώσετε), την επωνυμία της επιχείρησης και το μήνυμά σας. Οι φόρμες επικοινωνίας της ιστοσελίδας μας παραδίδονται στο email μας μέσω της υπηρεσίας φορμών Web3Forms.
+
+- **Σκοπός:** να απαντήσουμε στο μήνυμά σας και, αν το ζητήσετε, να ετοιμάσουμε πρόταση.
+- **Νομική βάση:** η λήψη μέτρων κατόπιν αιτήματός σας πριν από τη σύναψη σύμβασης (άρθρο 6 παρ. 1 β΄) και το έννομο συμφέρον μας να απαντάμε σε ερωτήματα (άρθρο 6 παρ. 1 στ΄).
+
+### 2.4 Όταν γίνεστε πελάτης
+
+Όταν συνεργαζόμαστε, επεξεργαζόμαστε τα στοιχεία που χρειάζονται για το έργο και τη συνεργασία: ονόματα και στοιχεία επικοινωνίας των ανθρώπων με τους οποίους δουλεύουμε, στοιχεία τιμολόγησης, τη συμφωνία και την πρόταση, την επικοινωνία για το έργο, τα αρχεία που μας στέλνετε (όπως κείμενα, φωτογραφίες και λογότυπα) και τα στοιχεία πρόσβασης για λογαριασμούς που μας ζητάτε να δημιουργήσουμε ή να διαχειριστούμε.
+
+- **Σκοπός:** να παρέχουμε τις υπηρεσίες, να σας υποστηρίζουμε, να τιμολογούμε και να τηρούμε σωστά αρχεία.
+- **Νομική βάση:** η εκτέλεση της σύμβασής μας (άρθρο 6 παρ. 1 β΄) και η συμμόρφωση με φορολογικές και λογιστικές υποχρεώσεις (άρθρο 6 παρ. 1 γ΄).
+
+Οι κωδικοί και τα στοιχεία πρόσβασης αποθηκεύονται μόνο σε κρυπτογραφημένο διαχειριστή κωδικών που μοιράζεται η ομάδα, ποτέ σε email, έγγραφα ή συνομιλίες.
+
+### 2.5 Επαγγελματικές επαφές και υποψήφιοι πελάτες
+
+Για να βρίσκουμε επιχειρήσεις που θα ωφελούνταν από τις υπηρεσίες μας, μπορεί να συλλέγουμε επαγγελματικά στοιχεία επικοινωνίας που η ίδια η επιχείρηση έχει δημοσιοποιήσει, όπως την επωνυμία, το δημόσιο τηλέφωνο, το δημόσιο email, την ιστοσελίδα και τη διεύθυνσή της. Μπορεί να επικοινωνήσουμε μία φορά με την επιχείρηση για να της παρουσιάσουμε τις υπηρεσίες μας.
+
+- **Σκοπός:** να παρουσιάζουμε τις υπηρεσίες μας σε επιχειρήσεις.
+- **Νομική βάση:** το έννομο συμφέρον μας να προωθούμε τις υπηρεσίες μας σε επιχειρήσεις (άρθρο 6 παρ. 1 στ΄).
+
+Μπορείτε να αντιταχθείτε οποιαδήποτε στιγμή απαντώντας «όχι» ή γράφοντας στο [info@ivelro.com](mailto:info@ivelro.com). Τότε σταματάμε την επικοινωνία και διαγράφουμε τα στοιχεία σας, κρατώντας μόνο ό,τι χρειάζεται για να μην επικοινωνήσουμε ξανά μαζί σας.
+
+### 2.6 Δεδομένα που επεξεργαζόμαστε για λογαριασμό των πελατών μας
+
+Οι αυτοματισμοί, οι συνδέσεις εργαλείων και τα συστήματα AI που φτιάχνουμε για πελάτες συχνά επεξεργάζονται δεδομένα για τους δικούς τους πελάτες ή το προσωπικό τους, για παράδειγμα αιτήματα κράτησης, εγγραφές ή εσωτερικά έγγραφα. Για αυτά τα δεδομένα, υπεύθυνος επεξεργασίας είναι ο πελάτης και η IVELRO είναι εκτελούσα την επεξεργασία: τα επεξεργαζόμαστε μόνο σύμφωνα με τις τεκμηριωμένες οδηγίες του πελάτη, για να κατασκευάσουμε, να ελέγξουμε, να συντηρήσουμε και να υποστηρίξουμε την υπηρεσία. Η πολιτική απορρήτου του πελάτη εξηγεί πώς χρησιμοποιεί αυτά τα δεδομένα. Στα συστήματα τοπικής AI, τα δεδομένα μένουν σε εξοπλισμό που ελέγχει ο πελάτης· έχουμε πρόσβαση μόνο όσο χρειάζεται για να στήσουμε και να υποστηρίξουμε το σύστημα, και μόνο με την άδεια του πελάτη. Αν είστε πελάτης ή εργαζόμενος κάποιου από τους πελάτες μας, απευθυνθείτε απευθείας σε αυτή την επιχείρηση· θα τη βοηθήσουμε να απαντήσει στο αίτημά σας.
+
+## 3. Με ποιους μοιραζόμαστε δεδομένα
+
+Δεν πουλάμε προσωπικά δεδομένα και δεν τα μοιραζόμαστε για διαφήμιση. Τα μοιραζόμαστε μόνο με παρόχους υπηρεσιών που μας βοηθούν να λειτουργούμε, και μόνο όσο χρειάζεται ο καθένας:
+
+- **GitHub** (GitHub, Inc., ΗΠΑ): φιλοξενία της ιστοσελίδας.
+- **Cloudflare** (Cloudflare, Inc., ΗΠΑ): υπηρεσία ονομάτων τομέα (domain), δρομολόγηση και αποθήκευση των email μας και στατιστικά επισκεψιμότητας.
+- **Google** (Google Ireland Ltd. / Google LLC): αποθήκευση αρχείων και υπολογιστικά φύλλα για τα εσωτερικά μας έγγραφα και τα αρχεία πελατών.
+- **Web3Forms**: παράδοση των μηνυμάτων της φόρμας επικοινωνίας στο email μας.
+- **Resend** (ΗΠΑ): αποστολή των email μας.
+- **Apple** (iCloud Passwords): αποθήκευση των στοιχείων πρόσβασης της ομάδας με κρυπτογράφηση από άκρο σε άκρο.
+
+Μπορεί επίσης να μοιραστούμε δεδομένα με επαγγελματίες συμβούλους (όπως λογιστή ή δικηγόρο) που δεσμεύονται από εχεμύθεια, και με δημόσιες αρχές όταν το απαιτεί ο νόμος. Αν η IVELRO γίνει καταχωρισμένη εταιρεία, τα δεδομένα θα περάσουν σε αυτή την εταιρεία, η οποία θα συνεχίσει να τα προστατεύει σύμφωνα με την παρούσα πολιτική.
+
+## 4. Διαβιβάσεις εκτός Ευρωπαϊκής Ένωσης
+
+Ορισμένοι πάροχοί μας έχουν έδρα στις ΗΠΑ ή μπορεί να επεξεργάζονται δεδομένα εκεί. Όταν δεδομένα διαβιβάζονται εκτός του Ευρωπαϊκού Οικονομικού Χώρου, προστατεύονται από το Πλαίσιο Προστασίας Δεδομένων ΕΕ-ΗΠΑ, όταν ο πάροχος είναι πιστοποιημένος σε αυτό, ή από τις Τυποποιημένες Συμβατικές Ρήτρες της Ευρωπαϊκής Επιτροπής, μαζί με πρόσθετες εγγυήσεις όπου χρειάζεται.
+
+## 5. Πόσο καιρό κρατάμε τα δεδομένα
+
+- **Αρχεία καταγραφής διακομιστή:** τα κρατά ο πάροχος φιλοξενίας για σύντομο διάστημα για λόγους ασφάλειας, όπως ορίζει ο ίδιος.
+- **Ερωτήματα που δεν καταλήγουν σε έργο:** έως 2 χρόνια από την τελευταία επικοινωνία, και μετά διαγράφονται.
+- **Αρχεία πελατών:** όσο διαρκεί η συνεργασία και μετά για όσο απαιτεί η ελληνική φορολογική και λογιστική νομοθεσία (συνήθως 5 χρόνια από το τέλος του σχετικού φορολογικού έτους), ή περισσότερο μόνο αν χρειάζεται για τη θεμελίωση ή υπεράσπιση νομικών αξιώσεων.
+- **Επαγγελματικές επαφές και υποψήφιοι πελάτες:** μέχρι να αντιταχθείτε, ή το πολύ 2 χρόνια από την τελευταία επικοινωνία.
+- **Δεδομένα που επεξεργαζόμαστε για πελάτες:** διαγράφονται ή επιστρέφονται στον πελάτη όταν τελειώσει η δουλειά μας για αυτόν, εκτός αν ο νόμος απαιτεί να τα κρατήσουμε.
+
+## 6. Πώς προστατεύουμε τα δεδομένα
+
+Χρησιμοποιούμε κρυπτογραφημένες συνδέσεις (HTTPS) στην ιστοσελίδα και στις υπηρεσίες μας, περιορίζουμε την πρόσβαση στα προσωπικά δεδομένα στα μέλη της ομάδας που τη χρειάζονται, κρατάμε τα στοιχεία πρόσβασης σε κρυπτογραφημένο διαχειριστή κωδικών, ενεργοποιούμε επαλήθευση σε δύο βήματα στους σημαντικούς λογαριασμούς μας και επιλέγουμε παρόχους με ισχυρές πρακτικές ασφάλειας. Καμία μέθοδος μετάδοσης ή αποθήκευσης δεν είναι απόλυτα ασφαλής, αλλά φροντίζουμε να προστατεύουμε τα δεδομένα σας και θα ενημερώσουμε εσάς και τις αρχές για τυχόν παραβίαση όταν το απαιτεί ο νόμος.
+
+## 7. Τα δικαιώματά σας
+
+Σύμφωνα με τον ΓΚΠΔ έχετε δικαίωμα:
+
+- **πρόσβασης** στα προσωπικά δεδομένα που έχουμε για εσάς και λήψης αντιγράφου τους·
+- **διόρθωσης** δεδομένων που είναι ανακριβή ή ελλιπή·
+- **διαγραφής** των δεδομένων σας, όταν δεν υπάρχει πλέον λόγος να τα κρατάμε·
+- **περιορισμού** της επεξεργασίας σε ορισμένες περιπτώσεις·
+- **φορητότητας**: να λάβετε τα δεδομένα που μας δώσατε σε κοινή μορφή ή να σταλούν σε κάποιον άλλο·
+- **εναντίωσης** στην επεξεργασία που βασίζεται στα έννομα συμφέροντά μας, και οποιαδήποτε στιγμή στην απευθείας εμπορική προώθηση·
+- **ανάκλησης της συγκατάθεσης** οποιαδήποτε στιγμή, όπου βασιζόμαστε σε συγκατάθεση, χωρίς να επηρεάζεται ό,τι έγινε πριν.
+
+Για να ασκήσετε οποιοδήποτε δικαίωμα, γράψτε στο [info@ivelro.com](mailto:info@ivelro.com). Θα απαντήσουμε μέσα σε έναν μήνα. Μπορεί πρώτα να σας ζητήσουμε να επιβεβαιώσετε την ταυτότητά σας. Η άσκηση των δικαιωμάτων σας είναι δωρεάν.
+
+Έχετε επίσης δικαίωμα να υποβάλετε καταγγελία στην Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα, Λεωφ. Κηφισίας 1-3, 115 23 Αθήνα, [www.dpa.gr](https://www.dpa.gr). Θα εκτιμούσαμε να μας δώσετε πρώτα την ευκαιρία να λύσουμε το ζήτημα.
+
+## 8. Παιδιά
+
+Η ιστοσελίδα και οι υπηρεσίες μας απευθύνονται σε επιχειρήσεις και ενήλικες. Δεν συλλέγουμε εν γνώσει μας προσωπικά δεδομένα παιδιών κάτω των 15 ετών. Αν πιστεύετε ότι ένα παιδί μάς έστειλε προσωπικά δεδομένα, επικοινωνήστε μαζί μας και θα τα διαγράψουμε.
+
+## 9. Αυτοματοποιημένες αποφάσεις
+
+Δεν λαμβάνουμε αποφάσεις για εσάς που βασίζονται αποκλειστικά σε αυτοματοποιημένη επεξεργασία, συμπεριλαμβανομένης της κατάρτισης προφίλ, και που παράγουν έννομα ή παρόμοια σημαντικά αποτελέσματα για εσάς.
+
+## 10. Σύνδεσμοι προς άλλες ιστοσελίδες
+
+Η ιστοσελίδα μας περιέχει συνδέσμους προς άλλες ιστοσελίδες, όπως υπηρεσίες τρίτων. Οι ιδιοκτήτες τους είναι υπεύθυνοι για τον τρόπο που χειρίζονται τα δεδομένα σας.
+
+## 11. Αλλαγές στην πολιτική
+
+Μπορεί να ενημερώνουμε την πολιτική όταν αλλάζουν οι υπηρεσίες μας ή ο νόμος. Η ημερομηνία στην αρχή δείχνει την πιο πρόσφατη έκδοση. Αν μια αλλαγή επηρεάζει σημαντικά τον τρόπο που χρησιμοποιούμε τα δεδομένα σας, θα το αναφέρουμε καθαρά σε αυτή τη σελίδα και, όπου χρειάζεται, θα ενημερώσουμε απευθείας τους πελάτες μας.
+
+## 12. Επικοινωνία
+
+Για οποιαδήποτε ερώτηση σχετικά με την πολιτική ή τα δεδομένα σας: [info@ivelro.com](mailto:info@ivelro.com), IVELRO, Αθήνα.
+
+Άλλες πολιτικές
+
+- [Πολιτική Cookies](https://ivelro.com/el/nomika/cookies/)
+- [Όροι Χρήσης Ιστοσελίδας](https://ivelro.com/el/nomika/oroi-xrisis/)
+- [Όροι Παροχής Υπηρεσιών](https://ivelro.com/el/nomika/oroi-ypiresion/)
+- [Πολιτική Πληρωμών και Επιστροφών](https://ivelro.com/el/nomika/pliromes-kai-epistrofes/)
+- [Πολιτική Υποστήριξης και Συντήρησης](https://ivelro.com/el/nomika/ypostirixi-kai-syntirisi/)
+- [Δήλωση Προσβασιμότητας](https://ivelro.com/el/nomika/prosvasimotita/)
+
+---
+
+<!-- Plain-text copy of https://ivelro.com/legal/cookies/ (same content as the web page) -->
+
+Title: Cookie Policy | IVELRO
+URL: https://ivelro.com/legal/cookies/
+Language: en
+Description: ivelro.com does not use cookies or tracking. What the services we use do, and how to control cookies.
+
+[Legal](https://ivelro.com/legal/)
+
+# Cookie Policy
+
+Last updated: 3 December 2026
+
+This Cookie Policy explains whether and how ivelro.com uses cookies and similar technologies, and how you can control them. It should be read together with our [Privacy Policy](https://ivelro.com/legal/privacy/).
+
+## 1. What cookies are
+
+Cookies are small text files that a website stores on your device. Similar technologies, such as local storage, session storage and tracking pixels, work in a comparable way. They can be used to make a website work, to remember your choices, to measure visits, or to track you for advertising.
+
+Under the EU ePrivacy rules and Greek Law 3471/2006, a website may store or read information on your device without your consent only when this is strictly necessary for a service you asked for. Anything else needs your consent first.
+
+## 2. Our short answer
+
+ivelro.com does not set cookies, does not use advertising or tracking technologies, and does not use social media pixels. Because we use no cookies that need consent, you will not see a cookie banner on our website.
+
+## 3. Services we use and what they do
+
+| Service | What it does | Cookies |
+| --- | --- | --- |
+| GitHub Pages | Hosts and delivers the website. | None |
+| Cloudflare | Points ivelro.com to our hosting (domain name service). | None |
+| Fonts | Served from ivelro.com itself. No connection to a font provider. | None |
+| Cloudflare Web Analytics | Counts page views in total, without identifying you. | None, and no other storage on your device |
+| Web3Forms (contact forms) | Delivers the message you send to our inbox. | None |
+
+## 4. Private team area
+
+Our website includes a private, password-protected area used only by IVELRO team members. When a team member signs in, the browser’s session storage keeps the sign-in for up to 6 hours, and it is deleted when the browser tab is closed. This is strictly necessary for the area to work and is never used for visitors.
+
+## 5. Websites we link to
+
+When you follow a link to another website, that website may use its own cookies under its own policy. We do not control them.
+
+## 6. How to control cookies
+
+You can see, block and delete cookies in your browser settings. Help pages for the most common browsers:
+
+- Google Chrome: Settings → Privacy and security → Third-party cookies
+- Safari: Settings → Privacy
+- Mozilla Firefox: Settings → Privacy & Security
+- Microsoft Edge: Settings → Cookies and site permissions
+
+Blocking cookies does not affect ivelro.com, because it does not rely on them.
+
+## 7. Changes
+
+If we ever start using cookies or similar technologies that need consent, we will update this policy first and ask for your consent before setting them. The date at the top shows the latest version.
+
+## 8. Contact
+
+Questions about this policy: [info@ivelro.com](mailto:info@ivelro.com).
+
+Other policies
+
+- [Privacy Policy](https://ivelro.com/legal/privacy/)
+- [Website Terms of Use](https://ivelro.com/legal/terms-of-use/)
+- [Terms of Service](https://ivelro.com/legal/terms-of-service/)
+- [Payments and Refunds Policy](https://ivelro.com/legal/payments-and-refunds/)
+- [Support and Maintenance Policy](https://ivelro.com/legal/support-and-maintenance/)
+- [Accessibility Statement](https://ivelro.com/legal/accessibility/)
+
+---
+
+<!-- Απλό κείμενο της σελίδας https://ivelro.com/el/nomika/cookies/ (ίδιο περιεχόμενο με την ιστοσελίδα) -->
+
+Title: Πολιτική Cookies | IVELRO
+URL: https://ivelro.com/el/nomika/cookies/
+Language: el
+Description: Το ivelro.com δεν χρησιμοποιεί cookies ή παρακολούθηση. Τι κάνουν οι υπηρεσίες που χρησιμοποιούμε και πώς ελέγχετε τα cookies.
+
+[Νομικά](https://ivelro.com/el/nomika/)
+
+# Πολιτική Cookies
+
+Τελευταία ενημέρωση: 3 Δεκεμβρίου 2026
+
+Η παρούσα Πολιτική Cookies εξηγεί αν και πώς το ivelro.com χρησιμοποιεί cookies και παρόμοιες τεχνολογίες και πώς μπορείτε να τα ελέγχετε. Διαβάζεται μαζί με την [Πολιτική Απορρήτου](https://ivelro.com/el/nomika/aporrito/).
+
+## 1. Τι είναι τα cookies
+
+Τα cookies είναι μικρά αρχεία κειμένου που αποθηκεύει μια ιστοσελίδα στη συσκευή σας. Παρόμοιες τεχνολογίες, όπως το local storage, το session storage και τα pixels παρακολούθησης, λειτουργούν με ανάλογο τρόπο. Μπορούν να χρησιμοποιούνται για να λειτουργεί μια ιστοσελίδα, για να θυμάται τις επιλογές σας, για τη μέτρηση επισκέψεων ή για την παρακολούθησή σας για διαφημιστικούς σκοπούς.
+
+Σύμφωνα με τους ευρωπαϊκούς κανόνες για την ιδιωτικότητα στις ηλεκτρονικές επικοινωνίες και τον Ν. 3471/2006, μια ιστοσελίδα μπορεί να αποθηκεύει ή να διαβάζει πληροφορίες στη συσκευή σας χωρίς τη συγκατάθεσή σας μόνο όταν αυτό είναι απολύτως απαραίτητο για μια υπηρεσία που ζητήσατε. Για οτιδήποτε άλλο χρειάζεται πρώτα η συγκατάθεσή σας.
+
+## 2. Η σύντομη απάντηση
+
+Το ivelro.com δεν αποθηκεύει cookies, δεν χρησιμοποιεί τεχνολογίες διαφήμισης ή παρακολούθησης και δεν χρησιμοποιεί pixels μέσων κοινωνικής δικτύωσης. Επειδή δεν χρησιμοποιούμε cookies που χρειάζονται συγκατάθεση, δεν θα δείτε μήνυμα για cookies στην ιστοσελίδα μας.
+
+## 3. Υπηρεσίες που χρησιμοποιούμε και τι κάνουν
+
+| Υπηρεσία | Τι κάνει | Cookies |
+| --- | --- | --- |
+| GitHub Pages | Φιλοξενεί και προβάλλει την ιστοσελίδα. | Κανένα |
+| Cloudflare | Συνδέει το ivelro.com με τη φιλοξενία μας (υπηρεσία ονομάτων τομέα). | Κανένα |
+| Γραμματοσειρές | Φορτώνονται από το ίδιο το ivelro.com, χωρίς σύνδεση με πάροχο γραμματοσειρών. | Κανένα |
+| Cloudflare Web Analytics | Μετρά συνολικά τις προβολές σελίδων, χωρίς να σας ταυτοποιεί. | Κανένα, ούτε άλλη αποθήκευση στη συσκευή σας |
+| Web3Forms (φόρμες επικοινωνίας) | Παραδίδει το μήνυμα που στέλνετε στο email μας. | Κανένα |
+
+## 4. Ιδιωτικός χώρος της ομάδας
+
+Η ιστοσελίδα μας περιλαμβάνει έναν ιδιωτικό χώρο με κωδικό, που χρησιμοποιούν μόνο τα μέλη της ομάδας IVELRO. Όταν ένα μέλος συνδέεται, το session storage του browser κρατά τη σύνδεση για έως 6 ώρες και διαγράφεται όταν κλείσει η καρτέλα. Αυτό είναι απολύτως απαραίτητο για να λειτουργεί ο χώρος και δεν χρησιμοποιείται ποτέ για τους επισκέπτες.
+
+## 5. Ιστοσελίδες στις οποίες παραπέμπουμε
+
+Όταν ακολουθείτε έναν σύνδεσμο προς άλλη ιστοσελίδα, εκείνη μπορεί να χρησιμοποιεί δικά της cookies σύμφωνα με τη δική της πολιτική. Δεν τα ελέγχουμε εμείς.
+
+## 6. Πώς ελέγχετε τα cookies
+
+Μπορείτε να δείτε, να μπλοκάρετε και να διαγράψετε cookies από τις ρυθμίσεις του browser σας:
+
+- Google Chrome: Ρυθμίσεις → Απόρρητο και ασφάλεια → Cookies τρίτων
+- Safari: Ρυθμίσεις → Απόρρητο
+- Mozilla Firefox: Ρυθμίσεις → Απόρρητο και ασφάλεια
+- Microsoft Edge: Ρυθμίσεις → Cookies και άδειες τοποθεσίας
+
+Το μπλοκάρισμα των cookies δεν επηρεάζει το ivelro.com, γιατί δεν βασίζεται σε αυτά.
+
+## 7. Αλλαγές
+
+Αν ποτέ αρχίσουμε να χρησιμοποιούμε cookies ή παρόμοιες τεχνολογίες που χρειάζονται συγκατάθεση, θα ενημερώσουμε πρώτα την πολιτική και θα ζητήσουμε τη συγκατάθεσή σας πριν τα αποθηκεύσουμε. Η ημερομηνία στην αρχή δείχνει την πιο πρόσφατη έκδοση.
+
+## 8. Επικοινωνία
+
+Ερωτήσεις για την πολιτική: [info@ivelro.com](mailto:info@ivelro.com).
+
+Άλλες πολιτικές
+
+- [Πολιτική Απορρήτου](https://ivelro.com/el/nomika/aporrito/)
+- [Όροι Χρήσης Ιστοσελίδας](https://ivelro.com/el/nomika/oroi-xrisis/)
+- [Όροι Παροχής Υπηρεσιών](https://ivelro.com/el/nomika/oroi-ypiresion/)
+- [Πολιτική Πληρωμών και Επιστροφών](https://ivelro.com/el/nomika/pliromes-kai-epistrofes/)
+- [Πολιτική Υποστήριξης και Συντήρησης](https://ivelro.com/el/nomika/ypostirixi-kai-syntirisi/)
+- [Δήλωση Προσβασιμότητας](https://ivelro.com/el/nomika/prosvasimotita/)
+
+---
+
+<!-- Plain-text copy of https://ivelro.com/legal/terms-of-use/ (same content as the web page) -->
+
+Title: Website Terms of Use | IVELRO
+URL: https://ivelro.com/legal/terms-of-use/
+Language: en
+Description: The rules for using ivelro.com.
+
+[Legal](https://ivelro.com/legal/)
+
+# Website Terms of Use
+
+Last updated: 3 December 2026
+
+These Terms of Use apply to everyone who visits or uses the website ivelro.com and its pages (together, the “website”). By using the website you agree to these terms. If you do not agree, please do not use the website. Work we do for clients is covered separately by our [Terms of Service](https://ivelro.com/legal/terms-of-service/).
+
+## 1. About us
+
+The website is operated by IVELRO, a team that helps businesses with AI search presence, business automation and AI integration, and local AI systems, based in Athens, Greece. IVELRO is not yet a registered company. You can contact us at [info@ivelro.com](mailto:info@ivelro.com).
+
+## 2. Information on the website
+
+We write the content of the website carefully, but it is provided for general information only. It is not a binding offer, and prices, features and timelines for a specific project are set only in a written proposal. We may change, add or remove content at any time without notice.
+
+## 3. Examples and use cases
+
+The use cases and scenarios on the website are typical examples that illustrate our services. They do not describe specific clients, and results differ for every business. In particular, no one can guarantee how AI search and answer tools describe or recommend a business.
+
+## 4. Intellectual property
+
+The website and everything on it, including texts, the IVELRO name and logo, graphics, design, layout, images and code, belong to IVELRO or are used with permission, and are protected by Greek, EU and international law on copyright and trademarks.
+
+You may view the website and print or save pages for your own personal, non-commercial use. You may not copy, reproduce, republish, sell or reuse any part of the website for commercial purposes, or use the IVELRO name and logo, without our written permission. Linking to our home page or use cases is welcome, as long as it does not suggest a partnership or endorsement that does not exist.
+
+## 5. Acceptable use
+
+When using the website you agree not to:
+
+- break the law or help anyone else break it;
+- try to gain unauthorised access to the website, its servers or the private team area, or test their security without our written permission;
+- upload or send viruses, malware or any harmful code;
+- overload the website, for example with automated requests or scraping that affects its performance;
+- send false, misleading, abusive or unsolicited advertising messages through our contact forms;
+- pretend to be someone else or to represent IVELRO.
+
+We may block access to anyone who breaks these rules.
+
+## 6. Links to other websites
+
+The website contains links to websites run by others, such as our providers. We are not responsible for their content, availability or privacy practices. A link does not mean we endorse a website.
+
+## 7. Availability
+
+We aim to keep the website available at all times, but we do not guarantee that it will always be available, uninterrupted or free of errors. We may suspend it for maintenance or updates, and it may be affected by problems with our providers.
+
+## 8. Liability
+
+The website is provided “as is”. To the extent permitted by law, IVELRO is not liable for any loss or damage arising from using, or being unable to use, the website or relying on its content, including indirect or consequential loss. Nothing in these terms limits liability that cannot be limited by law, including liability for intent or gross negligence.
+
+## 9. Privacy and cookies
+
+How we handle personal data is explained in our [Privacy Policy](https://ivelro.com/legal/privacy/) and [Cookie Policy](https://ivelro.com/legal/cookies/).
+
+## 10. Changes to these terms
+
+We may update these terms from time to time. The date at the top shows the latest version. Continuing to use the website after a change means you accept the updated terms.
+
+## 11. Governing law
+
+These terms are governed by Greek law. Any dispute will be resolved by the courts of Athens, Greece, unless the law gives you, as a consumer, the right to bring a claim in the courts where you live.
+
+## 12. Contact
+
+Questions about these terms: [info@ivelro.com](mailto:info@ivelro.com).
+
+Other policies
+
+- [Privacy Policy](https://ivelro.com/legal/privacy/)
+- [Cookie Policy](https://ivelro.com/legal/cookies/)
+- [Terms of Service](https://ivelro.com/legal/terms-of-service/)
+- [Payments and Refunds Policy](https://ivelro.com/legal/payments-and-refunds/)
+- [Support and Maintenance Policy](https://ivelro.com/legal/support-and-maintenance/)
+- [Accessibility Statement](https://ivelro.com/legal/accessibility/)
+
+---
+
+<!-- Απλό κείμενο της σελίδας https://ivelro.com/el/nomika/oroi-xrisis/ (ίδιο περιεχόμενο με την ιστοσελίδα) -->
+
+Title: Όροι Χρήσης Ιστοσελίδας | IVELRO
+URL: https://ivelro.com/el/nomika/oroi-xrisis/
+Language: el
+Description: Οι κανόνες για τη χρήση του ivelro.com.
+
+[Νομικά](https://ivelro.com/el/nomika/)
+
+# Όροι Χρήσης Ιστοσελίδας
+
+Τελευταία ενημέρωση: 3 Δεκεμβρίου 2026
+
+Οι παρόντες Όροι Χρήσης ισχύουν για όποιον επισκέπτεται ή χρησιμοποιεί την ιστοσελίδα ivelro.com και τις σελίδες της (στο εξής «η ιστοσελίδα»). Χρησιμοποιώντας την ιστοσελίδα αποδέχεστε τους όρους. Αν δεν συμφωνείτε, παρακαλούμε μην τη χρησιμοποιείτε. Η δουλειά που κάνουμε για πελάτες καλύπτεται χωριστά από τους [Όρους Παροχής Υπηρεσιών](https://ivelro.com/el/nomika/oroi-ypiresion/).
+
+## 1. Ποιοι είμαστε
+
+Την ιστοσελίδα λειτουργεί η IVELRO, μια ομάδα με έδρα την Αθήνα που βοηθά τις επιχειρήσεις με την παρουσία τους στην αναζήτηση με AI, με αυτοματισμούς και ενσωμάτωση AI και με συστήματα τοπικής AI. Η IVELRO δεν είναι ακόμη καταχωρισμένη εταιρεία. Μπορείτε να επικοινωνήσετε μαζί μας στο [info@ivelro.com](mailto:info@ivelro.com).
+
+## 2. Οι πληροφορίες της ιστοσελίδας
+
+Γράφουμε με προσοχή το περιεχόμενο της ιστοσελίδας, αλλά παρέχεται μόνο για γενική ενημέρωση. Δεν αποτελεί δεσμευτική προσφορά· τιμές, λειτουργίες και χρόνοι για ένα συγκεκριμένο έργο ορίζονται μόνο σε γραπτή πρόταση. Μπορούμε να αλλάζουμε, να προσθέτουμε ή να αφαιρούμε περιεχόμενο οποιαδήποτε στιγμή χωρίς ειδοποίηση.
+
+## 3. Παραδείγματα και σενάρια
+
+Τα παραδείγματα και τα σενάρια της ιστοσελίδας είναι τυπικές περιπτώσεις που δείχνουν τις υπηρεσίες μας. Δεν περιγράφουν συγκεκριμένους πελάτες, και τα αποτελέσματα διαφέρουν για κάθε επιχείρηση. Ειδικότερα, κανείς δεν μπορεί να εγγυηθεί πώς περιγράφουν ή προτείνουν μια επιχείρηση τα εργαλεία αναζήτησης και απαντήσεων AI.
+
+## 4. Πνευματική ιδιοκτησία
+
+Η ιστοσελίδα και όλο το περιεχόμενό της, όπως κείμενα, το όνομα και το λογότυπο IVELRO, γραφικά, σχεδιασμός, διάταξη, εικόνες και κώδικας, ανήκουν στην IVELRO ή χρησιμοποιούνται με άδεια, και προστατεύονται από την ελληνική, την ευρωπαϊκή και τη διεθνή νομοθεσία για την πνευματική ιδιοκτησία και τα σήματα.
+
+Μπορείτε να βλέπετε την ιστοσελίδα και να εκτυπώνετε ή να αποθηκεύετε σελίδες για δική σας, προσωπική, μη εμπορική χρήση. Δεν επιτρέπεται να αντιγράφετε, να αναπαράγετε, να αναδημοσιεύετε, να πουλάτε ή να επαναχρησιμοποιείτε μέρος της ιστοσελίδας για εμπορικούς σκοπούς, ούτε να χρησιμοποιείτε το όνομα και το λογότυπο IVELRO, χωρίς τη γραπτή μας άδεια. Οι σύνδεσμοι προς την αρχική σελίδα ή τα παραδείγματά μας είναι ευπρόσδεκτοι, αρκεί να μην υπονοούν συνεργασία ή υποστήριξη που δεν υπάρχει.
+
+## 5. Αποδεκτή χρήση
+
+Χρησιμοποιώντας την ιστοσελίδα συμφωνείτε να μην:
+
+- παραβιάζετε τον νόμο ή βοηθάτε άλλους να τον παραβιάσουν·
+- επιχειρείτε μη εξουσιοδοτημένη πρόσβαση στην ιστοσελίδα, στους διακομιστές της ή στον ιδιωτικό χώρο της ομάδας, ούτε να ελέγχετε την ασφάλειά τους χωρίς τη γραπτή μας άδεια·
+- ανεβάζετε ή στέλνετε ιούς, κακόβουλο λογισμικό ή οποιονδήποτε επιβλαβή κώδικα·
+- υπερφορτώνετε την ιστοσελίδα, για παράδειγμα με αυτοματοποιημένα αιτήματα ή συλλογή δεδομένων που επηρεάζει τη λειτουργία της·
+- στέλνετε ψευδή, παραπλανητικά, υβριστικά ή αζήτητα διαφημιστικά μηνύματα μέσω των φορμών επικοινωνίας·
+- παριστάνετε κάποιον άλλο ή ότι εκπροσωπείτε την IVELRO.
+
+Μπορούμε να μπλοκάρουμε την πρόσβαση όποιου παραβιάζει αυτούς τους κανόνες.
+
+## 6. Σύνδεσμοι προς άλλες ιστοσελίδες
+
+Η ιστοσελίδα περιέχει συνδέσμους προς ιστοσελίδες που λειτουργούν άλλοι, όπως οι πάροχοί μας. Δεν είμαστε υπεύθυνοι για το περιεχόμενο, τη διαθεσιμότητα ή τις πρακτικές απορρήτου τους. Ένας σύνδεσμος δεν σημαίνει ότι υποστηρίζουμε μια ιστοσελίδα.
+
+## 7. Διαθεσιμότητα
+
+Στόχος μας είναι η ιστοσελίδα να είναι πάντα διαθέσιμη, αλλά δεν εγγυόμαστε ότι θα είναι πάντα διαθέσιμη, χωρίς διακοπές ή χωρίς σφάλματα. Μπορεί να τη διακόπτουμε για συντήρηση ή ενημερώσεις, και μπορεί να επηρεαστεί από προβλήματα των παρόχων μας.
+
+## 8. Ευθύνη
+
+Η ιστοσελίδα παρέχεται «ως έχει». Στον βαθμό που επιτρέπει ο νόμος, η IVELRO δεν ευθύνεται για ζημία που προκύπτει από τη χρήση ή την αδυναμία χρήσης της ιστοσελίδας ή από την εμπιστοσύνη στο περιεχόμενό της, συμπεριλαμβανομένης της έμμεσης ή αποθετικής ζημίας. Τίποτα στους όρους δεν περιορίζει ευθύνη που δεν μπορεί να περιοριστεί κατά τον νόμο, όπως η ευθύνη για δόλο ή βαριά αμέλεια.
+
+## 9. Απόρρητο και cookies
+
+Ο τρόπος που χειριζόμαστε τα προσωπικά δεδομένα εξηγείται στην [Πολιτική Απορρήτου](https://ivelro.com/el/nomika/aporrito/) και στην [Πολιτική Cookies](https://ivelro.com/el/nomika/cookies/).
+
+## 10. Αλλαγές στους όρους
+
+Μπορεί να ενημερώνουμε τους όρους κατά καιρούς. Η ημερομηνία στην αρχή δείχνει την πιο πρόσφατη έκδοση. Αν συνεχίσετε να χρησιμοποιείτε την ιστοσελίδα μετά από μια αλλαγή, αποδέχεστε τους ενημερωμένους όρους.
+
+## 11. Εφαρμοστέο δίκαιο
+
+Οι όροι διέπονται από το ελληνικό δίκαιο. Κάθε διαφορά επιλύεται από τα δικαστήρια της Αθήνας, εκτός αν ο νόμος σας δίνει, ως καταναλωτή, το δικαίωμα να προσφύγετε στα δικαστήρια του τόπου κατοικίας σας.
+
+## 12. Επικοινωνία
+
+Ερωτήσεις για τους όρους: [info@ivelro.com](mailto:info@ivelro.com).
+
+Άλλες πολιτικές
+
+- [Πολιτική Απορρήτου](https://ivelro.com/el/nomika/aporrito/)
+- [Πολιτική Cookies](https://ivelro.com/el/nomika/cookies/)
+- [Όροι Παροχής Υπηρεσιών](https://ivelro.com/el/nomika/oroi-ypiresion/)
+- [Πολιτική Πληρωμών και Επιστροφών](https://ivelro.com/el/nomika/pliromes-kai-epistrofes/)
+- [Πολιτική Υποστήριξης και Συντήρησης](https://ivelro.com/el/nomika/ypostirixi-kai-syntirisi/)
+- [Δήλωση Προσβασιμότητας](https://ivelro.com/el/nomika/prosvasimotita/)
+
+---
+
+<!-- Plain-text copy of https://ivelro.com/legal/terms-of-service/ (same content as the web page) -->
+
+Title: Terms of Service | IVELRO
+URL: https://ivelro.com/legal/terms-of-service/
+Language: en
+Description: The terms for IVELRO AI search presence, business automation and AI integration, local AI systems, support and maintenance.
+
+[Legal](https://ivelro.com/legal/)
+
+# Terms of Service
+
+Last updated: 3 December 2026
+
+These Terms of Service (“Terms”) apply to the services IVELRO provides to its clients: AI search presence for businesses, business automation and AI integration, local AI systems for companies, and related support and maintenance. They work together with the written proposal and the client agreement for each project. Please read them before accepting a proposal.
+
+## 1. Definitions
+
+- **IVELRO**, “we”, “us”: the IVELRO team, based in Athens, Greece. IVELRO is not yet a registered company; until it is, the services are provided by the IVELRO member named in the agreement on behalf of the team.
+- **Client**, “you”: the business or person that accepts a proposal.
+- **Proposal**: our written description of the work, deliverables, price and timeline for a project.
+- **Agreement**: the client agreement signed or accepted in writing for a project.
+- **Deliverables**: the automation, integration, AI system, AI search presence work or other work we deliver under a proposal.
+- **Client materials**: anything you give us for the project, such as texts, photos, logos, data and account access.
+- **Working day**: Monday to Friday, excluding Greek public holidays.
+
+## 2. How a project starts
+
+1. We have a free first conversation to understand your needs.
+2. We send a proposal with the scope, deliverables, price, payment schedule and timeline. Unless stated otherwise, a proposal is valid for 30 days.
+3. The project is agreed when you accept the proposal and the agreement in writing (a signature or a clear email is enough) and we receive the first payment described in our [Payments and Refunds Policy](https://ivelro.com/legal/payments-and-refunds/).
+
+If these Terms, the proposal and the agreement differ, the agreement applies first, then the proposal, then these Terms.
+
+## 3. Our services
+
+We carry out the work described in the proposal with reasonable skill and care, following good professional practice. Unless the proposal says otherwise, we test automations and integrations with your real tools and sample data before delivery, and local AI systems on the hardware they will run on. Work that is not described in the proposal is not included.
+
+## 4. Your responsibilities
+
+To make the project a success, you agree to:
+
+- give us the client materials and information we need, on time and complete;
+- make sure the information you give us is accurate, including prices, opening hours and legal details;
+- name one contact person who can make decisions and give feedback;
+- review our work and reply within the agreed time;
+- pay on time;
+- keep the passwords of accounts you own safe, and tell us if you change them;
+- keep the hardware that runs a local AI system secure, powered and backed up, unless we agree otherwise.
+
+If client materials or feedback are late, the timeline moves accordingly. If we receive no reply for 30 days during a project, we may pause it and invoice the work done up to that point.
+
+## 5. Client materials and content
+
+You confirm that you own, or have permission to use, all client materials, and that using them in the project does not infringe anyone’s rights or break the law. You remain the owner of your client materials and give us permission to use them only for the project, for support, and for mentioning the project as described in section 9. You are responsible for the information and content you publish or give us, including how your company is described publicly and legal texts such as your privacy policy and terms, which you should have checked by a qualified adviser. We can help with the technical side, but we do not provide legal advice.
+
+## 6. Timeline, reviews and acceptance
+
+- The timeline in the proposal is our best estimate and depends on receiving client materials and feedback on time.
+- When a stage is ready, we send it for review. Unless the proposal says otherwise, you have 5 working days to review it, and one round of changes is included.
+- The deliverables are accepted when you confirm in writing, when the system goes live at your request, or when the review period ends without comments.
+
+## 7. Changes and extra work
+
+Changes beyond the included round, and anything not described in the proposal, are extra work. We will tell you the price and the effect on the timeline before we start, and we start only after you agree in writing.
+
+## 8. Third-party services, accounts and hardware
+
+Automations and AI systems rely on services and products made by other companies, such as automation platforms, AI model providers, email, spreadsheet, CRM and messaging services, and computer hardware. Unless agreed otherwise:
+
+- accounts, licences, hardware and paid tools are in your name and paid by you directly, so that you always keep control of them;
+- your use of those services is subject to their own terms and prices, which may change;
+- we are not responsible for outages, changes, price increases or decisions made by those providers, but we will help you deal with them.
+
+## 9. Ownership and intellectual property
+
+- **Your deliverables:** once you have paid in full, the final deliverables made specifically for you belong to you, including the right to use, change and move them.
+- **Our tools:** IVELRO keeps ownership of its pre-existing and general tools, templates, code, methods and know-how. Where parts of these are included in your deliverables, you receive a permanent, non-exclusive, worldwide licence to use them as part of your deliverables.
+- **Open-source and third-party components:** these remain subject to their own licences.
+- **Before full payment:** until you have paid in full, we grant you only a temporary licence to review and test the deliverables.
+- **References:** we may mention the finished project (your name, a short description and, with your approval, screenshots) in our use cases and marketing, unless you tell us in writing that you do not want us to.
+
+## 10. Confidentiality
+
+Both sides keep confidential any non-public information they receive from the other, such as business information, customer data and access details, and use it only for the project. This does not apply to information that is already public, that was already known, or that must be disclosed by law. This obligation continues after the project ends.
+
+## 11. Data protection
+
+When our work involves personal data of your customers or staff (for example bookings, sign-ups or contact form messages), you are the controller and IVELRO is a processor under Article 28 of the GDPR. In that role we:
+
+- process the data only on your documented instructions, for the purposes of the project and support;
+- make sure the people who work on it are bound by confidentiality;
+- take appropriate technical and organisational security measures;
+- use only reliable sub-processors, such as the hosting, email and form services listed in our [Privacy Policy](https://ivelro.com/legal/privacy/), and tell you before adding new ones;
+- help you respond to requests from individuals exercising their rights and with your other GDPR obligations;
+- tell you without undue delay if we become aware of a personal data breach;
+- delete or return the data when our work ends, unless the law requires us to keep it;
+- give you the information you reasonably need to check that we meet these obligations.
+
+How we handle our own clients’ personal data is explained in our [Privacy Policy](https://ivelro.com/legal/privacy/).
+
+## 12. Warranty
+
+For 30 days after delivery, we fix free of charge anything in the deliverables that does not work as agreed. This does not cover problems caused by changes made by others, by third-party services, or by use other than as agreed. After 30 days, fixes and changes are covered by a support package or charged separately (see our [Support and Maintenance Policy](https://ivelro.com/legal/support-and-maintenance/)).
+
+For AI search presence, we make your company information clear, accurate and trustworthy, but we cannot guarantee how AI search and answer tools describe, rank or recommend your business, or specific results such as enquiries or sales, because these depend on systems and factors outside our control. AI systems can make mistakes, so outputs of automations and AI features should be reviewed by a person where they matter.
+
+## 13. Liability
+
+To the extent permitted by law:
+
+- IVELRO is not liable for indirect or consequential losses, such as loss of profit, revenue, data or business opportunities;
+- IVELRO is not liable for problems caused by third-party services, by client materials, or by changes made by anyone other than IVELRO;
+- IVELRO’s total liability for a project is limited to the amount you paid for that project under the agreement.
+
+Nothing in these Terms limits liability for intent or gross negligence, or any other liability that cannot be limited by law. You are responsible for any claims made against IVELRO because of client materials you provided.
+
+## 14. Suspension and termination
+
+- Either side may end the agreement in writing at any time. You pay for the work done up to that date, as described in our [Payments and Refunds Policy](https://ivelro.com/legal/payments-and-refunds/).
+- We may suspend work or support if an invoice is unpaid 14 days after a written reminder, and resume it once it is paid.
+- Either side may end the agreement immediately if the other seriously breaks it and does not fix the problem within 14 days of being told in writing.
+- When the agreement ends, we hand over the deliverables that have been paid for and any client materials, and we remove our access to your accounts when you ask us to.
+
+## 15. Force majeure
+
+Neither side is responsible for a delay or failure caused by events outside its reasonable control, such as natural disasters, pandemics, war, power or internet outages, or outages of major providers. The affected side will tell the other promptly and do what it reasonably can to limit the effect.
+
+## 16. Consumers
+
+Our services are intended for businesses and professionals. If you are a consumer, you also have all the rights given to you by Greek and EU consumer law, including the right of withdrawal described in our [Payments and Refunds Policy](https://ivelro.com/legal/payments-and-refunds/), and nothing in these Terms limits those rights.
+
+## 17. General
+
+- **Changes:** we may update these Terms. The version that applies to a project is the one in force when you accepted the proposal.
+- **Transfer:** neither side may transfer the agreement to someone else without the other’s written consent, except that IVELRO may transfer it to a company formed by its members, which will continue it on the same terms.
+- **Severability:** if a part of these Terms is found invalid, the rest remains in force.
+- **Notices:** notices may be sent by email to the addresses in the agreement.
+
+## 18. Governing law and disputes
+
+These Terms and every agreement are governed by Greek law. We will always try first to resolve any disagreement by talking. If that fails, the courts of Athens, Greece, have jurisdiction, without affecting any mandatory rights you have as a consumer.
+
+## 19. Contact
+
+Questions about these Terms: [info@ivelro.com](mailto:info@ivelro.com).
+
+Other policies
+
+- [Privacy Policy](https://ivelro.com/legal/privacy/)
+- [Cookie Policy](https://ivelro.com/legal/cookies/)
+- [Website Terms of Use](https://ivelro.com/legal/terms-of-use/)
+- [Payments and Refunds Policy](https://ivelro.com/legal/payments-and-refunds/)
+- [Support and Maintenance Policy](https://ivelro.com/legal/support-and-maintenance/)
+- [Accessibility Statement](https://ivelro.com/legal/accessibility/)
+
+---
+
+<!-- Απλό κείμενο της σελίδας https://ivelro.com/el/nomika/oroi-ypiresion/ (ίδιο περιεχόμενο με την ιστοσελίδα) -->
+
+Title: Όροι Παροχής Υπηρεσιών | IVELRO
+URL: https://ivelro.com/el/nomika/oroi-ypiresion/
+Language: el
+Description: Οι όροι για την παρουσία στην αναζήτηση με AI, τους αυτοματισμούς και την ενσωμάτωση AI, τα συστήματα τοπικής AI, την υποστήριξη και τη συντήρηση της IVELRO.
+
+[Νομικά](https://ivelro.com/el/nomika/)
+
+# Όροι Παροχής Υπηρεσιών
+
+Τελευταία ενημέρωση: 3 Δεκεμβρίου 2026
+
+Οι παρόντες Όροι Παροχής Υπηρεσιών («Όροι») ισχύουν για τις υπηρεσίες που παρέχει η IVELRO στους πελάτες της: παρουσία των επιχειρήσεων στην αναζήτηση με AI, αυτοματισμούς και ενσωμάτωση AI, συστήματα τοπικής AI για εταιρείες, καθώς και σχετική υποστήριξη και συντήρηση. Ισχύουν μαζί με τη γραπτή πρόταση και τη συμφωνία πελάτη κάθε έργου. Παρακαλούμε διαβάστε τους πριν αποδεχτείτε μια πρόταση.
+
+## 1. Ορισμοί
+
+- **IVELRO**, «εμείς»: η ομάδα IVELRO, με έδρα την Αθήνα. Η IVELRO δεν είναι ακόμη καταχωρισμένη εταιρεία· μέχρι να γίνει, τις υπηρεσίες παρέχει για λογαριασμό της ομάδας το μέλος της IVELRO που αναφέρεται στη συμφωνία.
+- **Πελάτης**, «εσείς»: η επιχείρηση ή το πρόσωπο που αποδέχεται μια πρόταση.
+- **Πρόταση**: η γραπτή περιγραφή της εργασίας, των παραδοτέων, της τιμής και του χρονοδιαγράμματος ενός έργου.
+- **Συμφωνία**: η συμφωνία πελάτη που υπογράφεται ή γίνεται αποδεκτή γραπτά για ένα έργο.
+- **Παραδοτέα**: ο αυτοματισμός, η σύνδεση εργαλείων, το σύστημα AI, η εργασία παρουσίας στην αναζήτηση με AI ή άλλη εργασία που παραδίδουμε βάσει μιας πρότασης.
+- **Υλικό πελάτη**: οτιδήποτε μας δίνετε για το έργο, όπως κείμενα, φωτογραφίες, λογότυπα, δεδομένα και πρόσβαση σε λογαριασμούς.
+- **Εργάσιμη ημέρα**: Δευτέρα έως Παρασκευή, εκτός από τις επίσημες αργίες στην Ελλάδα.
+
+## 2. Πώς ξεκινά ένα έργο
+
+1. Κάνουμε μια δωρεάν πρώτη συζήτηση για να καταλάβουμε τις ανάγκες σας.
+2. Στέλνουμε πρόταση με το αντικείμενο, τα παραδοτέα, την τιμή, το πρόγραμμα πληρωμών και το χρονοδιάγραμμα. Εκτός αν αναφέρεται κάτι άλλο, η πρόταση ισχύει για 30 ημέρες.
+3. Το έργο συμφωνείται όταν αποδεχτείτε γραπτά την πρόταση και τη συμφωνία (αρκεί υπογραφή ή ένα σαφές email) και λάβουμε την πρώτη πληρωμή που περιγράφεται στην [Πολιτική Πληρωμών και Επιστροφών](https://ivelro.com/el/nomika/pliromes-kai-epistrofes/).
+
+Αν οι Όροι, η πρόταση και η συμφωνία διαφέρουν, υπερισχύει πρώτα η συμφωνία, μετά η πρόταση και μετά οι Όροι.
+
+## 3. Οι υπηρεσίες μας
+
+Εκτελούμε την εργασία που περιγράφεται στην πρόταση με εύλογη επιμέλεια και επαγγελματισμό, σύμφωνα με τις καλές πρακτικές. Εκτός αν η πρόταση ορίζει κάτι άλλο, ελέγχουμε τους αυτοματισμούς και τις συνδέσεις με τα πραγματικά σας εργαλεία και δοκιμαστικά δεδομένα πριν την παράδοση, και τα συστήματα τοπικής AI στον εξοπλισμό όπου θα λειτουργούν. Εργασία που δεν περιγράφεται στην πρόταση δεν περιλαμβάνεται.
+
+## 4. Οι υποχρεώσεις σας
+
+Για να πετύχει το έργο, συμφωνείτε να:
+
+- μας δίνετε το υλικό και τις πληροφορίες που χρειαζόμαστε, έγκαιρα και πλήρη·
+- φροντίζετε οι πληροφορίες που μας δίνετε να είναι ακριβείς, συμπεριλαμβανομένων τιμών, ωραρίου και νομικών στοιχείων·
+- ορίσετε έναν υπεύθυνο επικοινωνίας που μπορεί να παίρνει αποφάσεις και να δίνει σχόλια·
+- ελέγχετε τη δουλειά μας και απαντάτε στον συμφωνημένο χρόνο·
+- πληρώνετε εγκαίρως·
+- κρατάτε ασφαλείς τους κωδικούς των λογαριασμών σας και να μας ενημερώνετε αν τους αλλάξετε·
+- κρατάτε ασφαλή, σε λειτουργία και με αντίγραφα ασφαλείας τον εξοπλισμό όπου τρέχει ένα σύστημα τοπικής AI, εκτός αν συμφωνηθεί κάτι άλλο.
+
+Αν το υλικό ή τα σχόλιά σας καθυστερήσουν, το χρονοδιάγραμμα μετατίθεται ανάλογα. Αν δεν λάβουμε απάντηση για 30 ημέρες κατά τη διάρκεια ενός έργου, μπορούμε να το θέσουμε σε παύση και να τιμολογήσουμε την εργασία που έχει γίνει έως τότε.
+
+## 5. Υλικό και περιεχόμενο του πελάτη
+
+Βεβαιώνετε ότι είστε ιδιοκτήτης ή έχετε άδεια χρήσης όλου του υλικού που μας δίνετε και ότι η χρήση του στο έργο δεν παραβιάζει δικαιώματα τρίτων ή τον νόμο. Παραμένετε ιδιοκτήτης του υλικού σας και μας επιτρέπετε να το χρησιμοποιούμε μόνο για το έργο, για την υποστήριξη και για την αναφορά του έργου, όπως περιγράφεται στην ενότητα 9. Είστε υπεύθυνοι για τις πληροφορίες και το περιεχόμενο που δημοσιεύετε ή μας δίνετε, συμπεριλαμβανομένου του τρόπου που περιγράφεται δημόσια η εταιρεία σας και νομικών κειμένων όπως η πολιτική απορρήτου και οι όροι σας, τα οποία καλό είναι να ελέγξει ένας ειδικός σύμβουλος. Μπορούμε να βοηθήσουμε στο τεχνικό μέρος, αλλά δεν παρέχουμε νομικές συμβουλές.
+
+## 6. Χρονοδιάγραμμα, έλεγχος και αποδοχή
+
+- Το χρονοδιάγραμμα της πρότασης είναι η καλύτερη εκτίμησή μας και εξαρτάται από την έγκαιρη παραλαβή υλικού και σχολίων.
+- Όταν ένα στάδιο είναι έτοιμο, σας το στέλνουμε για έλεγχο. Εκτός αν η πρόταση ορίζει κάτι άλλο, έχετε 5 εργάσιμες ημέρες για τον έλεγχο, και περιλαμβάνεται ένας γύρος αλλαγών.
+- Τα παραδοτέα θεωρούνται αποδεκτά όταν το επιβεβαιώσετε γραπτά, όταν το σύστημα τεθεί σε λειτουργία κατόπιν αιτήματός σας, ή όταν λήξει η περίοδος ελέγχου χωρίς σχόλια.
+
+## 7. Αλλαγές και επιπλέον εργασία
+
+Αλλαγές πέρα από τον γύρο που περιλαμβάνεται, και οτιδήποτε δεν περιγράφεται στην πρόταση, αποτελούν επιπλέον εργασία. Σας ενημερώνουμε για την τιμή και την επίδραση στο χρονοδιάγραμμα πριν ξεκινήσουμε, και ξεκινάμε μόνο αφού συμφωνήσετε γραπτά.
+
+## 8. Υπηρεσίες τρίτων, λογαριασμοί και εξοπλισμός
+
+Οι αυτοματισμοί και τα συστήματα AI βασίζονται σε υπηρεσίες και προϊόντα άλλων εταιρειών, όπως πλατφόρμες αυτοματισμού, πάροχοι μοντέλων AI, υπηρεσίες email, υπολογιστικών φύλλων, CRM και μηνυμάτων, καθώς και εξοπλισμό υπολογιστών. Εκτός αν συμφωνηθεί κάτι άλλο:
+
+- οι λογαριασμοί, οι άδειες, ο εξοπλισμός και τα επί πληρωμή εργαλεία είναι στο όνομά σας και πληρώνονται απευθείας από εσάς, ώστε να έχετε πάντα εσείς τον έλεγχο·
+- η χρήση αυτών των υπηρεσιών διέπεται από τους δικούς τους όρους και τις τιμές τους, που μπορεί να αλλάξουν·
+- δεν ευθυνόμαστε για διακοπές, αλλαγές, αυξήσεις τιμών ή αποφάσεις αυτών των παρόχων, αλλά θα σας βοηθήσουμε να τις αντιμετωπίσετε.
+
+## 9. Ιδιοκτησία και πνευματική ιδιοκτησία
+
+- **Τα παραδοτέα σας:** μόλις εξοφλήσετε πλήρως, τα τελικά παραδοτέα που φτιάχτηκαν ειδικά για εσάς σας ανήκουν, με δικαίωμα να τα χρησιμοποιείτε, να τα αλλάζετε και να τα μεταφέρετε.
+- **Τα εργαλεία μας:** η IVELRO διατηρεί την κυριότητα των προϋπαρχόντων και γενικών εργαλείων, προτύπων, κώδικα, μεθόδων και τεχνογνωσίας της. Όπου τμήματά τους περιλαμβάνονται στα παραδοτέα σας, λαμβάνετε μόνιμη, μη αποκλειστική, παγκόσμια άδεια χρήσης τους ως μέρος των παραδοτέων σας.
+- **Ανοιχτό λογισμικό και στοιχεία τρίτων:** διέπονται από τις δικές τους άδειες.
+- **Πριν την πλήρη εξόφληση:** μέχρι να εξοφλήσετε πλήρως, σας παρέχουμε μόνο προσωρινή άδεια για έλεγχο και δοκιμή των παραδοτέων.
+- **Αναφορές:** μπορούμε να αναφέρουμε το ολοκληρωμένο έργο (το όνομά σας, μια σύντομη περιγραφή και, με την έγκρισή σας, στιγμιότυπα) στα παραδείγματα και στην προβολή μας, εκτός αν μας πείτε γραπτά ότι δεν το θέλετε.
+
+## 10. Εμπιστευτικότητα
+
+Και οι δύο πλευρές κρατούν εμπιστευτικές τις μη δημόσιες πληροφορίες που λαμβάνουν από την άλλη, όπως επιχειρηματικές πληροφορίες, δεδομένα πελατών και στοιχεία πρόσβασης, και τις χρησιμοποιούν μόνο για το έργο. Αυτό δεν ισχύει για πληροφορίες που είναι ήδη δημόσιες, που ήταν ήδη γνωστές ή που πρέπει να γνωστοποιηθούν βάσει νόμου. Η υποχρέωση συνεχίζεται και μετά το τέλος του έργου.
+
+## 11. Προστασία δεδομένων
+
+Όταν η δουλειά μας αφορά προσωπικά δεδομένα των πελατών ή του προσωπικού σας (για παράδειγμα κρατήσεις, εγγραφές ή μηνύματα φόρμας), εσείς είστε ο υπεύθυνος επεξεργασίας και η IVELRO είναι εκτελούσα την επεξεργασία σύμφωνα με το άρθρο 28 του ΓΚΠΔ. Σε αυτόν τον ρόλο:
+
+- επεξεργαζόμαστε τα δεδομένα μόνο σύμφωνα με τις τεκμηριωμένες οδηγίες σας, για τους σκοπούς του έργου και της υποστήριξης·
+- φροντίζουμε όσοι δουλεύουν με αυτά να δεσμεύονται από εχεμύθεια·
+- λαμβάνουμε κατάλληλα τεχνικά και οργανωτικά μέτρα ασφάλειας·
+- χρησιμοποιούμε μόνο αξιόπιστους υπεκτελούντες, όπως οι υπηρεσίες φιλοξενίας, email και φορμών που αναφέρονται στην [Πολιτική Απορρήτου](https://ivelro.com/el/nomika/aporrito/), και σας ενημερώνουμε πριν προσθέσουμε νέους·
+- σας βοηθάμε να απαντάτε σε αιτήματα προσώπων που ασκούν τα δικαιώματά τους και στις λοιπές υποχρεώσεις σας κατά τον ΓΚΠΔ·
+- σας ενημερώνουμε χωρίς αδικαιολόγητη καθυστέρηση αν αντιληφθούμε παραβίαση προσωπικών δεδομένων·
+- διαγράφουμε ή επιστρέφουμε τα δεδομένα όταν τελειώσει η δουλειά μας, εκτός αν ο νόμος απαιτεί να τα κρατήσουμε·
+- σας δίνουμε τις πληροφορίες που εύλογα χρειάζεστε για να ελέγξετε ότι τηρούμε αυτές τις υποχρεώσεις.
+
+Ο τρόπος που χειριζόμαστε τα προσωπικά δεδομένα των δικών μας πελατών εξηγείται στην [Πολιτική Απορρήτου](https://ivelro.com/el/nomika/aporrito/).
+
+## 12. Εγγύηση
+
+Για 30 ημέρες μετά την παράδοση διορθώνουμε δωρεάν ό,τι στα παραδοτέα δεν λειτουργεί όπως συμφωνήθηκε. Αυτό δεν καλύπτει προβλήματα που οφείλονται σε αλλαγές άλλων, σε υπηρεσίες τρίτων ή σε χρήση διαφορετική από τη συμφωνημένη. Μετά τις 30 ημέρες, οι διορθώσεις και οι αλλαγές καλύπτονται από πακέτο υποστήριξης ή χρεώνονται χωριστά (δείτε την [Πολιτική Υποστήριξης και Συντήρησης](https://ivelro.com/el/nomika/ypostirixi-kai-syntirisi/)).
+
+Για την παρουσία στην αναζήτηση με AI, φροντίζουμε τα στοιχεία της εταιρείας σας να είναι σαφή, ακριβή και αξιόπιστα, αλλά δεν μπορούμε να εγγυηθούμε πώς θα περιγράφουν, θα κατατάσσουν ή θα προτείνουν την επιχείρησή σας τα εργαλεία αναζήτησης και απαντήσεων AI, ούτε συγκεκριμένα αποτελέσματα όπως ερωτήματα ή πωλήσεις, γιατί εξαρτώνται από συστήματα και παράγοντες εκτός του ελέγχου μας. Τα συστήματα AI μπορεί να κάνουν λάθη, γι’ αυτό τα αποτελέσματα των αυτοματισμών και των λειτουργιών AI πρέπει να ελέγχονται από άνθρωπο όπου έχουν σημασία.
+
+## 13. Ευθύνη
+
+Στον βαθμό που επιτρέπει ο νόμος:
+
+- η IVELRO δεν ευθύνεται για έμμεσες ή αποθετικές ζημίες, όπως διαφυγόντα κέρδη, απώλεια εσόδων, δεδομένων ή επιχειρηματικών ευκαιριών·
+- η IVELRO δεν ευθύνεται για προβλήματα που οφείλονται σε υπηρεσίες τρίτων, στο υλικό του πελάτη ή σε αλλαγές που έκανε οποιοσδήποτε άλλος εκτός από την IVELRO·
+- η συνολική ευθύνη της IVELRO για ένα έργο περιορίζεται στο ποσό που πληρώσατε για αυτό το έργο βάσει της συμφωνίας.
+
+Τίποτα στους Όρους δεν περιορίζει την ευθύνη για δόλο ή βαριά αμέλεια, ούτε άλλη ευθύνη που δεν μπορεί να περιοριστεί κατά τον νόμο. Είστε υπεύθυνοι για τυχόν αξιώσεις τρίτων κατά της IVELRO που οφείλονται στο υλικό που μας δώσατε.
+
+## 14. Αναστολή και λύση
+
+- Οποιαδήποτε πλευρά μπορεί να λύσει τη συμφωνία γραπτά οποιαδήποτε στιγμή. Πληρώνετε την εργασία που έχει γίνει έως εκείνη την ημερομηνία, όπως περιγράφεται στην [Πολιτική Πληρωμών και Επιστροφών](https://ivelro.com/el/nomika/pliromes-kai-epistrofes/).
+- Μπορούμε να αναστείλουμε την εργασία ή την υποστήριξη αν ένα τιμολόγιο παραμένει απλήρωτο 14 ημέρες μετά από γραπτή υπενθύμιση, και να τη συνεχίσουμε μόλις εξοφληθεί.
+- Οποιαδήποτε πλευρά μπορεί να λύσει τη συμφωνία αμέσως αν η άλλη την παραβιάσει σοβαρά και δεν διορθώσει το πρόβλημα μέσα σε 14 ημέρες από τη γραπτή ειδοποίηση.
+- Με τη λύση της συμφωνίας, παραδίδουμε τα παραδοτέα που έχουν εξοφληθεί και το υλικό σας, και αφαιρούμε την πρόσβασή μας από τους λογαριασμούς σας όταν μας το ζητήσετε.
+
+## 15. Ανωτέρα βία
+
+Καμία πλευρά δεν ευθύνεται για καθυστέρηση ή αδυναμία που οφείλεται σε γεγονότα εκτός του εύλογου ελέγχου της, όπως φυσικές καταστροφές, πανδημίες, πόλεμο, διακοπές ρεύματος ή internet, ή διακοπές μεγάλων παρόχων. Η πλευρά που επηρεάζεται ενημερώνει άμεσα την άλλη και κάνει ό,τι εύλογα μπορεί για να περιορίσει τις συνέπειες.
+
+## 16. Καταναλωτές
+
+Οι υπηρεσίες μας απευθύνονται σε επιχειρήσεις και επαγγελματίες. Αν είστε καταναλωτής, έχετε επιπλέον όλα τα δικαιώματα που σας δίνει η ελληνική και ευρωπαϊκή νομοθεσία για την προστασία του καταναλωτή, συμπεριλαμβανομένου του δικαιώματος υπαναχώρησης που περιγράφεται στην [Πολιτική Πληρωμών και Επιστροφών](https://ivelro.com/el/nomika/pliromes-kai-epistrofes/), και τίποτα στους Όρους δεν τα περιορίζει.
+
+## 17. Γενικά
+
+- **Αλλαγές:** μπορεί να ενημερώνουμε τους Όρους. Για κάθε έργο ισχύει η έκδοση που ίσχυε όταν αποδεχτήκατε την πρόταση.
+- **Μεταβίβαση:** καμία πλευρά δεν μπορεί να μεταβιβάσει τη συμφωνία σε άλλον χωρίς τη γραπτή συναίνεση της άλλης, με την εξαίρεση ότι η IVELRO μπορεί να τη μεταβιβάσει σε εταιρεία που θα ιδρύσουν τα μέλη της, η οποία θα τη συνεχίσει με τους ίδιους όρους.
+- **Ακυρότητα όρου:** αν ένα μέρος των Όρων κριθεί άκυρο, τα υπόλοιπα εξακολουθούν να ισχύουν.
+- **Ειδοποιήσεις:** οι ειδοποιήσεις μπορούν να στέλνονται με email στις διευθύνσεις της συμφωνίας.
+
+## 18. Εφαρμοστέο δίκαιο και διαφορές
+
+Οι Όροι και κάθε συμφωνία διέπονται από το ελληνικό δίκαιο. Πάντα προσπαθούμε πρώτα να λύσουμε κάθε διαφωνία με συζήτηση. Αν αυτό δεν είναι δυνατό, αρμόδια είναι τα δικαστήρια της Αθήνας, με την επιφύλαξη των αναγκαστικών δικαιωμάτων σας ως καταναλωτή.
+
+## 19. Επικοινωνία
+
+Ερωτήσεις για τους Όρους: [info@ivelro.com](mailto:info@ivelro.com).
+
+Άλλες πολιτικές
+
+- [Πολιτική Απορρήτου](https://ivelro.com/el/nomika/aporrito/)
+- [Πολιτική Cookies](https://ivelro.com/el/nomika/cookies/)
+- [Όροι Χρήσης Ιστοσελίδας](https://ivelro.com/el/nomika/oroi-xrisis/)
+- [Πολιτική Πληρωμών και Επιστροφών](https://ivelro.com/el/nomika/pliromes-kai-epistrofes/)
+- [Πολιτική Υποστήριξης και Συντήρησης](https://ivelro.com/el/nomika/ypostirixi-kai-syntirisi/)
+- [Δήλωση Προσβασιμότητας](https://ivelro.com/el/nomika/prosvasimotita/)
+
+---
+
+<!-- Plain-text copy of https://ivelro.com/legal/payments-and-refunds/ (same content as the web page) -->
+
+Title: Payments and Refunds Policy | IVELRO
+URL: https://ivelro.com/legal/payments-and-refunds/
+Language: en
+Description: How pricing, payments, cancellations and refunds work for IVELRO projects and support.
+
+[Legal](https://ivelro.com/legal/)
+
+# Payments and Refunds Policy
+
+Last updated: 3 December 2026
+
+This policy explains how pricing, invoicing, payments, cancellations and refunds work for IVELRO projects and support packages. It forms part of our [Terms of Service](https://ivelro.com/legal/terms-of-service/). Where a signed agreement says something different, the agreement applies.
+
+## 1. Prices
+
+- Every project has a fixed price stated in the written proposal, in euros (€). We do not start work without an agreed price.
+- Prices include all the work described in the proposal. Extra work is priced and agreed in writing before we start it.
+- Where VAT or other taxes apply, they are shown separately in the proposal.
+- Third-party costs, such as software or AI model subscriptions, hardware for local AI, paid tools, SMS credits and payment fees, are not included unless the proposal says so. They are normally paid by you directly to the provider.
+
+## 2. Payment schedule for projects
+
+Unless the proposal sets a different schedule:
+
+| Payment | Amount | When |
+| --- | --- | --- |
+| First payment | 50% of the project price | When you accept the proposal. Work starts once it is received. |
+| Final payment | 50% of the project price | On delivery, before the final hand-over of access details and the switch to live use. |
+
+For larger projects, the proposal may split the price into more stages, each linked to a milestone.
+
+## 3. Support packages
+
+- The first month of support after delivery is free.
+- After that, if you choose a support package, its monthly fee is invoiced at the start of each month.
+- You can stop a support package at any time with 30 days’ written notice. It ends at the end of the notice period.
+- The contents of each package are described in our [Support and Maintenance Policy](https://ivelro.com/legal/support-and-maintenance/).
+
+## 4. Invoices and how to pay
+
+- Payments are due within 7 days of the request for payment, unless the proposal says otherwise.
+- Payments are made by bank transfer to the account stated in the agreement or the request for payment. Please include the reference we give you.
+- IVELRO will never ask you to pay to a different account by phone or chat. If you receive such a request, please check with us first at [info@ivelro.com](mailto:info@ivelro.com).
+
+## 5. Late payment
+
+If a payment is late, we send a friendly reminder. If it is still unpaid 14 days after the reminder, we may pause the project or support until it is paid, and the timeline moves accordingly. We hand over full access to a finished project only after it has been paid in full.
+
+## 6. Cancelling a project
+
+- **Before work starts:** if you cancel before we have started working, we refund the first payment in full.
+- **After work starts:** you pay for the work done up to the date of cancellation. The first payment is not refundable once work has started. If the work done is worth more than the first payment, we invoice the difference; you receive the work done up to that date once it is paid.
+- **If we cancel:** if IVELRO ends a project for reasons that are not your fault, we refund any amount you have paid for work we have not delivered.
+- **Paused projects:** if a project is paused for more than 30 days because we are waiting for you, we may treat it as cancelled and invoice the work done.
+
+## 7. Refunds
+
+- Because our work is custom-made for each client, completed and accepted work is not refundable.
+- If something does not work as agreed, we fix it free of charge during the 30-day warranty period described in our [Terms of Service](https://ivelro.com/legal/terms-of-service/). We will always try to fix a problem before discussing a refund.
+- Monthly support fees already invoiced for the current month are not refundable.
+- Approved refunds are paid by bank transfer within 14 days.
+
+## 8. Right of withdrawal for consumers
+
+Our services are intended for businesses. If you are a consumer and you agreed to the project at a distance (for example by email), you have the right to withdraw within 14 days of the agreement without giving a reason, under Greek Law 2251/1994. If you asked us in writing to start work during those 14 days and then withdraw, you pay for the work done up to that point. If the work is fully completed during those 14 days at your express request, and you confirmed that you would then lose the right of withdrawal, that right no longer applies. To withdraw, send us a clear statement by email.
+
+## 9. Questions and disputes
+
+If you have a question or disagree with an invoice, please write to [info@ivelro.com](mailto:info@ivelro.com) within 14 days of receiving it. We will reply within 5 working days and work with you to resolve it.
+
+Other policies
+
+- [Privacy Policy](https://ivelro.com/legal/privacy/)
+- [Cookie Policy](https://ivelro.com/legal/cookies/)
+- [Website Terms of Use](https://ivelro.com/legal/terms-of-use/)
+- [Terms of Service](https://ivelro.com/legal/terms-of-service/)
+- [Support and Maintenance Policy](https://ivelro.com/legal/support-and-maintenance/)
+- [Accessibility Statement](https://ivelro.com/legal/accessibility/)
+
+---
+
+<!-- Απλό κείμενο της σελίδας https://ivelro.com/el/nomika/pliromes-kai-epistrofes/ (ίδιο περιεχόμενο με την ιστοσελίδα) -->
+
+Title: Πολιτική Πληρωμών και Επιστροφών | IVELRO
+URL: https://ivelro.com/el/nomika/pliromes-kai-epistrofes/
+Language: el
+Description: Πώς λειτουργούν οι τιμές, οι πληρωμές, οι ακυρώσεις και οι επιστροφές για τα έργα και την υποστήριξη της IVELRO.
+
+[Νομικά](https://ivelro.com/el/nomika/)
+
+# Πολιτική Πληρωμών και Επιστροφών
+
+Τελευταία ενημέρωση: 3 Δεκεμβρίου 2026
+
+Η πολιτική αυτή εξηγεί πώς λειτουργούν οι τιμές, η τιμολόγηση, οι πληρωμές, οι ακυρώσεις και οι επιστροφές χρημάτων για τα έργα και τα πακέτα υποστήριξης της IVELRO. Αποτελεί μέρος των [Όρων Παροχής Υπηρεσιών](https://ivelro.com/el/nomika/oroi-ypiresion/). Όπου μια υπογεγραμμένη συμφωνία ορίζει κάτι διαφορετικό, υπερισχύει η συμφωνία.
+
+## 1. Τιμές
+
+- Κάθε έργο έχει σταθερή τιμή που αναγράφεται στη γραπτή πρόταση, σε ευρώ (€). Δεν ξεκινάμε εργασία χωρίς συμφωνημένη τιμή.
+- Η τιμή περιλαμβάνει όλη την εργασία που περιγράφεται στην πρόταση. Η επιπλέον εργασία τιμολογείται και συμφωνείται γραπτά πριν ξεκινήσει.
+- Όπου ισχύει ΦΠΑ ή άλλοι φόροι, αναγράφονται χωριστά στην πρόταση.
+- Το κόστος τρίτων, όπως συνδρομές λογισμικού ή μοντέλων AI, εξοπλισμός για τοπική AI, επί πληρωμή εργαλεία, μονάδες SMS και προμήθειες πληρωμών, δεν περιλαμβάνεται εκτός αν το αναφέρει η πρόταση. Συνήθως το πληρώνετε απευθείας στον πάροχο.
+
+## 2. Πρόγραμμα πληρωμών για έργα
+
+Εκτός αν η πρόταση ορίζει διαφορετικό πρόγραμμα:
+
+| Πληρωμή | Ποσό | Πότε |
+| --- | --- | --- |
+| Πρώτη πληρωμή | 50% της τιμής του έργου | Με την αποδοχή της πρότασης. Η εργασία ξεκινά μόλις ληφθεί. |
+| Τελική πληρωμή | 50% της τιμής του έργου | Με την παράδοση, πριν την τελική παράδοση των στοιχείων πρόσβασης και την έναρξη κανονικής λειτουργίας. |
+
+Για μεγαλύτερα έργα, η πρόταση μπορεί να χωρίσει την τιμή σε περισσότερα στάδια, το καθένα συνδεδεμένο με ένα ορόσημο.
+
+## 3. Πακέτα υποστήριξης
+
+- Ο πρώτος μήνας υποστήριξης μετά την παράδοση είναι δωρεάν.
+- Μετά, αν επιλέξετε πακέτο υποστήριξης, η μηνιαία χρέωση τιμολογείται στην αρχή κάθε μήνα.
+- Μπορείτε να σταματήσετε ένα πακέτο υποστήριξης οποιαδήποτε στιγμή με γραπτή ειδοποίηση 30 ημερών. Λήγει στο τέλος της περιόδου ειδοποίησης.
+- Τι περιλαμβάνει κάθε πακέτο περιγράφεται στην [Πολιτική Υποστήριξης και Συντήρησης](https://ivelro.com/el/nomika/ypostirixi-kai-syntirisi/).
+
+## 4. Τιμολόγια και τρόπος πληρωμής
+
+- Οι πληρωμές γίνονται μέσα σε 7 ημέρες από το αίτημα πληρωμής, εκτός αν η πρόταση ορίζει κάτι άλλο.
+- Οι πληρωμές γίνονται με τραπεζική μεταφορά στον λογαριασμό που αναφέρεται στη συμφωνία ή στο αίτημα πληρωμής. Παρακαλούμε συμπεριλάβετε την αιτιολογία που σας δίνουμε.
+- Η IVELRO δεν θα σας ζητήσει ποτέ τηλεφωνικά ή με μήνυμα να πληρώσετε σε διαφορετικό λογαριασμό. Αν λάβετε τέτοιο αίτημα, επικοινωνήστε πρώτα μαζί μας στο [info@ivelro.com](mailto:info@ivelro.com).
+
+## 5. Καθυστέρηση πληρωμής
+
+Αν μια πληρωμή καθυστερήσει, σας στέλνουμε μια φιλική υπενθύμιση. Αν παραμένει απλήρωτη 14 ημέρες μετά την υπενθύμιση, μπορούμε να θέσουμε σε παύση το έργο ή την υποστήριξη μέχρι να εξοφληθεί, και το χρονοδιάγραμμα μετατίθεται ανάλογα. Την πλήρη πρόσβαση σε ένα ολοκληρωμένο έργο την παραδίδουμε μόνο αφού εξοφληθεί πλήρως.
+
+## 6. Ακύρωση έργου
+
+- **Πριν ξεκινήσει η εργασία:** αν ακυρώσετε πριν ξεκινήσουμε, επιστρέφουμε ολόκληρη την πρώτη πληρωμή.
+- **Αφού ξεκινήσει η εργασία:** πληρώνετε την εργασία που έχει γίνει έως την ημερομηνία ακύρωσης. Η πρώτη πληρωμή δεν επιστρέφεται αφού ξεκινήσει η εργασία. Αν η εργασία που έγινε αξίζει περισσότερο από την πρώτη πληρωμή, τιμολογούμε τη διαφορά· λαμβάνετε την εργασία έως εκείνη την ημερομηνία μόλις εξοφληθεί.
+- **Αν ακυρώσουμε εμείς:** αν η IVELRO διακόψει ένα έργο για λόγους που δεν οφείλονται σε εσάς, επιστρέφουμε κάθε ποσό που πληρώσατε για εργασία που δεν παραδώσαμε.
+- **Έργα σε παύση:** αν ένα έργο βρίσκεται σε παύση για περισσότερες από 30 ημέρες επειδή περιμένουμε εσάς, μπορούμε να το θεωρήσουμε ακυρωμένο και να τιμολογήσουμε την εργασία που έγινε.
+
+## 7. Επιστροφές χρημάτων
+
+- Επειδή η δουλειά μας φτιάχνεται ειδικά για κάθε πελάτη, εργασία που έχει ολοκληρωθεί και γίνει αποδεκτή δεν επιστρέφεται.
+- Αν κάτι δεν λειτουργεί όπως συμφωνήθηκε, το διορθώνουμε δωρεάν μέσα στην περίοδο εγγύησης 30 ημερών που περιγράφεται στους [Όρους Παροχής Υπηρεσιών](https://ivelro.com/el/nomika/oroi-ypiresion/). Πάντα προσπαθούμε πρώτα να διορθώσουμε ένα πρόβλημα πριν συζητήσουμε επιστροφή χρημάτων.
+- Μηνιαίες χρεώσεις υποστήριξης που έχουν ήδη τιμολογηθεί για τον τρέχοντα μήνα δεν επιστρέφονται.
+- Οι επιστροφές που εγκρίνονται καταβάλλονται με τραπεζική μεταφορά μέσα σε 14 ημέρες.
+
+## 8. Δικαίωμα υπαναχώρησης για καταναλωτές
+
+Οι υπηρεσίες μας απευθύνονται σε επιχειρήσεις. Αν είστε καταναλωτής και συμφωνήσατε το έργο από απόσταση (για παράδειγμα με email), έχετε δικαίωμα να υπαναχωρήσετε μέσα σε 14 ημέρες από τη συμφωνία χωρίς να δώσετε αιτιολογία, σύμφωνα με τον Ν. 2251/1994. Αν μας ζητήσατε γραπτά να ξεκινήσουμε μέσα σε αυτές τις 14 ημέρες και μετά υπαναχωρήσετε, πληρώνετε την εργασία που έγινε έως τότε. Αν η εργασία ολοκληρωθεί πλήρως μέσα στις 14 ημέρες κατόπιν ρητού αιτήματός σας, και επιβεβαιώσατε ότι τότε χάνετε το δικαίωμα υπαναχώρησης, το δικαίωμα αυτό δεν ισχύει πλέον. Για να υπαναχωρήσετε, στείλτε μας σαφή δήλωση με email.
+
+## 9. Ερωτήσεις και διαφωνίες
+
+Αν έχετε ερώτηση ή διαφωνείτε με ένα τιμολόγιο, γράψτε στο [info@ivelro.com](mailto:info@ivelro.com) μέσα σε 14 ημέρες από την παραλαβή του. Θα απαντήσουμε μέσα σε 5 εργάσιμες ημέρες και θα το λύσουμε μαζί.
+
+Άλλες πολιτικές
+
+- [Πολιτική Απορρήτου](https://ivelro.com/el/nomika/aporrito/)
+- [Πολιτική Cookies](https://ivelro.com/el/nomika/cookies/)
+- [Όροι Χρήσης Ιστοσελίδας](https://ivelro.com/el/nomika/oroi-xrisis/)
+- [Όροι Παροχής Υπηρεσιών](https://ivelro.com/el/nomika/oroi-ypiresion/)
+- [Πολιτική Υποστήριξης και Συντήρησης](https://ivelro.com/el/nomika/ypostirixi-kai-syntirisi/)
+- [Δήλωση Προσβασιμότητας](https://ivelro.com/el/nomika/prosvasimotita/)
+
+---
+
+<!-- Plain-text copy of https://ivelro.com/legal/support-and-maintenance/ (same content as the web page) -->
+
+Title: Support and Maintenance Policy | IVELRO
+URL: https://ivelro.com/legal/support-and-maintenance/
+Language: en
+Description: What IVELRO support packages include, how to request support and our response times.
+
+[Legal](https://ivelro.com/legal/)
+
+# Support and Maintenance Policy
+
+Last updated: 3 December 2026
+
+This policy explains how IVELRO supports the systems we deliver, such as automations, integrations, local AI systems and AI search presence work: what is included for free, what our support packages cover, how to request help and how quickly we respond. It forms part of our [Terms of Service](https://ivelro.com/legal/terms-of-service/).
+
+## 1. Free fixes after delivery
+
+For 30 days after delivery, we fix free of charge anything in the deliverables that does not work as agreed. The first month of support is also free, so you can see how a support package works before deciding.
+
+## 2. Support packages
+
+After the first month, you can choose a monthly support package. The price of each package is stated in your proposal.
+
+| Included | Basic | Plus |
+| --- | --- | --- |
+| Monitoring that your automations and AI systems are running | ✓ | ✓ |
+| Monthly check of automations, integrations and local AI systems | ✓ | ✓ |
+| Small changes (message templates, rules, texts, connected fields, company documents) | up to 30 minutes per month | up to 2 hours per month |
+| First response to normal requests | within 2 working days | within 1 working day |
+| Monthly check of how AI search tools describe your business, with corrections |  | ✓ |
+| Short monthly report (what ran, what changed, what we fixed) |  | ✓ |
+
+- Unused time does not carry over to the next month.
+- Bigger changes, such as new automations, new integrations, new AI features or extending a local AI system, are not part of a package. We send a quote first and start only after you agree.
+- Without a support package, every request is quoted and charged separately.
+
+## 3. How to request support
+
+- Send every request by email to [support@ivelro.com](mailto:support@ivelro.com), so nothing gets lost. If you call or message a team member, they will forward it there.
+- Describe what you need and which system it concerns, and include screenshots, examples or new texts where possible.
+- Support hours: Monday to Friday, 10:00 to 19:00 (Athens time), except Greek public holidays.
+
+## 4. Priorities and response times
+
+| Priority | Example | First response | Target resolution |
+| --- | --- | --- | --- |
+| Urgent | An automation has stopped, or a local AI system is not responding | within 4 working hours | same or next working day |
+| Normal | Change a message template, a rule, a text or a document the AI uses | within 1 working day (Plus) or 2 working days (Basic) | within 3 working days |
+| New work | A new automation, integration or AI feature | within 1 working day | quote within 3 working days |
+
+Response times run during support hours. Resolution times are targets, not guarantees, and may be longer when a problem depends on a third-party service or on hardware we do not control.
+
+## 5. How we handle a request
+
+1. We log the request and confirm that we received it.
+2. We assign it to the team member responsible for that system.
+3. If the request is not covered for free or by your package, we send a price first and wait for your approval.
+4. Another team member checks the result before we tell you it is done.
+5. We let you know and close the request.
+
+## 6. Monthly check
+
+For clients with a support package, once a month we check that automations have run without errors, that integrations still exchange data correctly, that local AI systems respond and use up-to-date company documents, and that the accounts and subscriptions your systems depend on are active. For AI search presence clients on Plus, we also check how AI search tools describe your business. We let you know if everything is working, or what we fixed.
+
+## 7. What support does not cover
+
+- Problems caused by changes made by you or others to the systems, accounts or settings;
+- outages, changes or price increases of third-party services, although we will help you deal with them;
+- hardware faults, unless agreed otherwise;
+- the content you publish or give us, and its legal correctness;
+- training of new staff, new features or new systems, which are quoted separately.
+
+## 8. Third-party accounts and costs
+
+Accounts and subscriptions your systems rely on, such as automation platforms, AI model providers or software licences, are in your name. Paying for them remains your responsibility unless agreed otherwise; if a subscription lapses, the related automation or AI feature may stop working. With a support package, we remind you in good time about renewals we know of.
+
+## 9. Ending support
+
+You can stop a support package at any time with 30 days’ written notice. When support ends, we hand over any access details and documentation you need and remove our access to your systems and accounts when you ask us to. See our [Payments and Refunds Policy](https://ivelro.com/legal/payments-and-refunds/) for billing.
+
+Other policies
+
+- [Privacy Policy](https://ivelro.com/legal/privacy/)
+- [Cookie Policy](https://ivelro.com/legal/cookies/)
+- [Website Terms of Use](https://ivelro.com/legal/terms-of-use/)
+- [Terms of Service](https://ivelro.com/legal/terms-of-service/)
+- [Payments and Refunds Policy](https://ivelro.com/legal/payments-and-refunds/)
+- [Accessibility Statement](https://ivelro.com/legal/accessibility/)
+
+---
+
+<!-- Απλό κείμενο της σελίδας https://ivelro.com/el/nomika/ypostirixi-kai-syntirisi/ (ίδιο περιεχόμενο με την ιστοσελίδα) -->
+
+Title: Πολιτική Υποστήριξης και Συντήρησης | IVELRO
+URL: https://ivelro.com/el/nomika/ypostirixi-kai-syntirisi/
+Language: el
+Description: Τι περιλαμβάνουν τα πακέτα υποστήριξης της IVELRO, πώς ζητάτε υποστήριξη και οι χρόνοι απάντησης.
+
+[Νομικά](https://ivelro.com/el/nomika/)
+
+# Πολιτική Υποστήριξης και Συντήρησης
+
+Τελευταία ενημέρωση: 3 Δεκεμβρίου 2026
+
+Η πολιτική αυτή εξηγεί πώς η IVELRO υποστηρίζει τα συστήματα που παραδίδει, όπως αυτοματισμούς, συνδέσεις εργαλείων, συστήματα τοπικής AI και εργασίες παρουσίας στην αναζήτηση με AI: τι περιλαμβάνεται δωρεάν, τι καλύπτουν τα πακέτα υποστήριξης, πώς ζητάτε βοήθεια και πόσο γρήγορα απαντάμε. Αποτελεί μέρος των [Όρων Παροχής Υπηρεσιών](https://ivelro.com/el/nomika/oroi-ypiresion/).
+
+## 1. Δωρεάν διορθώσεις μετά την παράδοση
+
+Για 30 ημέρες μετά την παράδοση διορθώνουμε δωρεάν ό,τι στα παραδοτέα δεν λειτουργεί όπως συμφωνήθηκε. Ο πρώτος μήνας υποστήριξης είναι επίσης δωρεάν, ώστε να δείτε πώς λειτουργεί ένα πακέτο υποστήριξης πριν αποφασίσετε.
+
+## 2. Πακέτα υποστήριξης
+
+Μετά τον πρώτο μήνα μπορείτε να επιλέξετε μηνιαίο πακέτο υποστήριξης. Η τιμή κάθε πακέτου αναγράφεται στην πρότασή σας.
+
+| Περιλαμβάνεται | Basic | Plus |
+| --- | --- | --- |
+| Παρακολούθηση ότι οι αυτοματισμοί και τα συστήματα AI λειτουργούν | ✓ | ✓ |
+| Μηνιαίος έλεγχος αυτοματισμών, συνδέσεων και συστημάτων τοπικής AI | ✓ | ✓ |
+| Μικρές αλλαγές (πρότυπα μηνυμάτων, κανόνες, κείμενα, πεδία, έγγραφα της εταιρείας) | έως 30 λεπτά τον μήνα | έως 2 ώρες τον μήνα |
+| Πρώτη απάντηση σε κανονικά αιτήματα | μέσα σε 2 εργάσιμες | μέσα σε 1 εργάσιμη |
+| Μηνιαίος έλεγχος του πώς περιγράφουν την επιχείρησή σας τα εργαλεία αναζήτησης με AI, με διορθώσεις |  | ✓ |
+| Σύντομη μηνιαία αναφορά (τι έτρεξε, τι άλλαξε, τι διορθώσαμε) |  | ✓ |
+
+- Ο χρόνος που δεν χρησιμοποιείται δεν μεταφέρεται στον επόμενο μήνα.
+- Μεγαλύτερες αλλαγές, όπως νέοι αυτοματισμοί, νέες συνδέσεις, νέες λειτουργίες AI ή επέκταση ενός συστήματος τοπικής AI, δεν περιλαμβάνονται στα πακέτα. Στέλνουμε πρώτα προσφορά και ξεκινάμε μόνο αφού συμφωνήσετε.
+- Χωρίς πακέτο υποστήριξης, κάθε αίτημα κοστολογείται και χρεώνεται χωριστά.
+
+## 3. Πώς ζητάτε υποστήριξη
+
+- Στείλτε κάθε αίτημα με email στο [support@ivelro.com](mailto:support@ivelro.com), ώστε να μη χάνεται τίποτα. Αν τηλεφωνήσετε ή στείλετε μήνυμα σε μέλος της ομάδας, θα το προωθήσει εκεί.
+- Περιγράψτε τι χρειάζεστε και ποιο σύστημα αφορά, και επισυνάψτε όπου μπορείτε screenshots, παραδείγματα ή νέα κείμενα.
+- Ώρες υποστήριξης: Δευτέρα έως Παρασκευή, 10:00 έως 19:00 (ώρα Ελλάδας), εκτός από τις επίσημες αργίες.
+
+## 4. Προτεραιότητες και χρόνοι απάντησης
+
+| Προτεραιότητα | Παράδειγμα | Πρώτη απάντηση | Στόχος επίλυσης |
+| --- | --- | --- | --- |
+| Επείγον | Ένας αυτοματισμός σταμάτησε ή ένα σύστημα τοπικής AI δεν απαντά | μέσα σε 4 ώρες εργασίας | την ίδια ή την επόμενη εργάσιμη |
+| Κανονικό | Αλλαγή σε πρότυπο μηνύματος, κανόνα, κείμενο ή έγγραφο που χρησιμοποιεί η AI | μέσα σε 1 εργάσιμη (Plus) ή 2 εργάσιμες (Basic) | μέσα σε 3 εργάσιμες |
+| Νέα δουλειά | Νέος αυτοματισμός, νέα σύνδεση ή νέα λειτουργία AI | μέσα σε 1 εργάσιμη | προσφορά μέσα σε 3 εργάσιμες |
+
+Οι χρόνοι απάντησης μετρούν μέσα στις ώρες υποστήριξης. Οι χρόνοι επίλυσης είναι στόχοι και όχι εγγυήσεις, και μπορεί να είναι μεγαλύτεροι όταν ένα πρόβλημα εξαρτάται από υπηρεσία τρίτου ή από εξοπλισμό που δεν ελέγχουμε.
+
+## 5. Πώς χειριζόμαστε ένα αίτημα
+
+1. Καταγράφουμε το αίτημα και επιβεβαιώνουμε ότι το λάβαμε.
+2. Το αναθέτουμε στο μέλος της ομάδας που είναι υπεύθυνο για το σύστημα.
+3. Αν το αίτημα δεν καλύπτεται δωρεάν ή από το πακέτο σας, στέλνουμε πρώτα τιμή και περιμένουμε την έγκρισή σας.
+4. Άλλο μέλος της ομάδας ελέγχει το αποτέλεσμα πριν σας πούμε ότι ολοκληρώθηκε.
+5. Σας ενημερώνουμε και κλείνουμε το αίτημα.
+
+## 6. Μηνιαίος έλεγχος
+
+Για πελάτες με πακέτο υποστήριξης, μία φορά τον μήνα ελέγχουμε ότι οι αυτοματισμοί έτρεξαν χωρίς σφάλματα, ότι οι συνδέσεις ανταλλάσσουν σωστά δεδομένα, ότι τα συστήματα τοπικής AI απαντούν και χρησιμοποιούν ενημερωμένα έγγραφα της εταιρείας, και ότι οι λογαριασμοί και οι συνδρομές από τις οποίες εξαρτώνται τα συστήματά σας είναι ενεργοί. Για πελάτες παρουσίας στην αναζήτηση με AI με πακέτο Plus, ελέγχουμε επίσης πώς περιγράφουν την επιχείρησή σας τα εργαλεία αναζήτησης με AI. Σας ενημερώνουμε ότι όλα λειτουργούν ή τι διορθώσαμε.
+
+## 7. Τι δεν καλύπτει η υποστήριξη
+
+- Προβλήματα που οφείλονται σε αλλαγές που κάνατε εσείς ή άλλοι στα συστήματα, στους λογαριασμούς ή στις ρυθμίσεις·
+- διακοπές, αλλαγές ή αυξήσεις τιμών υπηρεσιών τρίτων, αν και θα σας βοηθήσουμε να τις αντιμετωπίσετε·
+- βλάβες εξοπλισμού, εκτός αν συμφωνηθεί κάτι άλλο·
+- το περιεχόμενο που δημοσιεύετε ή μας δίνετε και τη νομική του ορθότητα·
+- εκπαίδευση νέου προσωπικού, νέες λειτουργίες ή νέα συστήματα, που κοστολογούνται χωριστά.
+
+## 8. Λογαριασμοί και κόστη τρίτων
+
+Οι λογαριασμοί και οι συνδρομές από τις οποίες εξαρτώνται τα συστήματά σας, όπως πλατφόρμες αυτοματισμού, πάροχοι μοντέλων AI ή άδειες λογισμικού, είναι στο όνομά σας. Η πληρωμή τους παραμένει δική σας ευθύνη, εκτός αν συμφωνηθεί κάτι άλλο· αν μια συνδρομή λήξει, ο σχετικός αυτοματισμός ή η λειτουργία AI μπορεί να σταματήσει. Με πακέτο υποστήριξης σας υπενθυμίζουμε έγκαιρα τις ανανεώσεις που γνωρίζουμε.
+
+## 9. Λήξη της υποστήριξης
+
+Μπορείτε να σταματήσετε ένα πακέτο υποστήριξης οποιαδήποτε στιγμή με γραπτή ειδοποίηση 30 ημερών. Όταν λήξει η υποστήριξη, σας παραδίδουμε όσα στοιχεία πρόσβασης και τεκμηρίωση χρειάζεστε και αφαιρούμε την πρόσβασή μας από τα συστήματα και τους λογαριασμούς σας όταν μας το ζητήσετε. Για τη χρέωση, δείτε την [Πολιτική Πληρωμών και Επιστροφών](https://ivelro.com/el/nomika/pliromes-kai-epistrofes/).
+
+Άλλες πολιτικές
+
+- [Πολιτική Απορρήτου](https://ivelro.com/el/nomika/aporrito/)
+- [Πολιτική Cookies](https://ivelro.com/el/nomika/cookies/)
+- [Όροι Χρήσης Ιστοσελίδας](https://ivelro.com/el/nomika/oroi-xrisis/)
+- [Όροι Παροχής Υπηρεσιών](https://ivelro.com/el/nomika/oroi-ypiresion/)
+- [Πολιτική Πληρωμών και Επιστροφών](https://ivelro.com/el/nomika/pliromes-kai-epistrofes/)
+- [Δήλωση Προσβασιμότητας](https://ivelro.com/el/nomika/prosvasimotita/)
+
+---
+
+<!-- Plain-text copy of https://ivelro.com/legal/accessibility/ (same content as the web page) -->
+
+Title: Accessibility Statement | IVELRO
+URL: https://ivelro.com/legal/accessibility/
+Language: en
+Description: How IVELRO makes ivelro.com accessible, our WCAG 2.1 AA status and how to report a problem.
+
+[Legal](https://ivelro.com/legal/)
+
+# Accessibility Statement
+
+Last updated: 3 December 2026
+
+IVELRO wants ivelro.com to be usable by everyone, including people with disabilities, older people, and people using phones, screen readers or a keyboard. This statement explains what we do, where we stand and how to tell us about problems.
+
+## 1. Our goal
+
+We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.1 at level AA, the standard referred to by the European accessibility rules.
+
+## 2. Conformance status
+
+We believe ivelro.com is **partially conformant** with WCAG 2.1 level AA: most of the website meets the standard, but some parts may not yet fully meet it. This is based on our own testing; the website has not yet been audited by an external organisation.
+
+## 3. What we do
+
+- Clear structure with headings and landmarks, so screen readers can navigate the pages;
+- every function can be used with a keyboard, with a visible focus indicator;
+- text and background colours with readable contrast;
+- text alternatives for meaningful images;
+- animations are reduced or turned off when your device asks for reduced motion;
+- pages adapt to screen sizes from small phones to large screens, and text can be enlarged without breaking the layout;
+- separate English and Greek pages with the correct language set, so assistive technologies read them correctly;
+- forms with visible labels and clear error messages.
+
+We test every page on screen widths from 360 to 1440 pixels and check keyboard use before publishing.
+
+## 4. Known limitations
+
+- Some decorative animations on the home page may still be noticeable for some visitors; they stop when reduced motion is turned on.
+- Content provided by third parties, such as embedded services, is outside our full control.
+
+We work to fix known issues and to improve accessibility with every update.
+
+## 5. Systems we build for clients
+
+When the systems we build for clients include screens people use, such as internal assistants or forms, we follow the same accessibility practices. If a client needs a specific level of accessibility, for example because of legal requirements, we agree on it in the proposal.
+
+## 6. Feedback and contact
+
+If you find a barrier on our website, or need information in a different format, please tell us at [info@ivelro.com](mailto:info@ivelro.com). Please tell us the page and the problem. We will reply within 5 working days and try to fix the problem or offer an alternative.
+
+## 7. About this statement
+
+This statement was prepared on 24 November 2026, based on a self-assessment by the IVELRO team. We will review it at least once a year and whenever the website changes significantly.
+
+Other policies
+
+- [Privacy Policy](https://ivelro.com/legal/privacy/)
+- [Cookie Policy](https://ivelro.com/legal/cookies/)
+- [Website Terms of Use](https://ivelro.com/legal/terms-of-use/)
+- [Terms of Service](https://ivelro.com/legal/terms-of-service/)
+- [Payments and Refunds Policy](https://ivelro.com/legal/payments-and-refunds/)
+- [Support and Maintenance Policy](https://ivelro.com/legal/support-and-maintenance/)
+
+---
+
+<!-- Απλό κείμενο της σελίδας https://ivelro.com/el/nomika/prosvasimotita/ (ίδιο περιεχόμενο με την ιστοσελίδα) -->
+
+Title: Δήλωση Προσβασιμότητας | IVELRO
+URL: https://ivelro.com/el/nomika/prosvasimotita/
+Language: el
+Description: Πώς η IVELRO κάνει το ivelro.com προσβάσιμο, η κατάσταση συμμόρφωσης με τις WCAG 2.1 AA και πώς αναφέρετε πρόβλημα.
+
+[Νομικά](https://ivelro.com/el/nomika/)
+
+# Δήλωση Προσβασιμότητας
+
+Τελευταία ενημέρωση: 3 Δεκεμβρίου 2026
+
+Η IVELRO θέλει το ivelro.com να μπορεί να το χρησιμοποιεί ο καθένας, συμπεριλαμβανομένων ατόμων με αναπηρία, ηλικιωμένων και όσων χρησιμοποιούν κινητό, αναγνώστη οθόνης ή πληκτρολόγιο. Η δήλωση αυτή εξηγεί τι κάνουμε, πού βρισκόμαστε και πώς να μας ενημερώσετε για προβλήματα.
+
+## 1. Ο στόχος μας
+
+Στόχος μας είναι να πληρούμε τις Οδηγίες για την Προσβασιμότητα του Περιεχομένου του Ιστού (WCAG) 2.1 σε επίπεδο AA, το πρότυπο στο οποίο παραπέμπουν οι ευρωπαϊκοί κανόνες προσβασιμότητας.
+
+## 2. Κατάσταση συμμόρφωσης
+
+Θεωρούμε ότι το ivelro.com είναι **εν μέρει σύμφωνο** με τις WCAG 2.1 επιπέδου AA: το μεγαλύτερο μέρος της ιστοσελίδας πληροί το πρότυπο, αλλά ορισμένα σημεία μπορεί να μην το πληρούν ακόμη πλήρως. Η εκτίμηση βασίζεται στους δικούς μας ελέγχους· η ιστοσελίδα δεν έχει ακόμη ελεγχθεί από εξωτερικό φορέα.
+
+## 3. Τι κάνουμε
+
+- Σαφής δομή με επικεφαλίδες και περιοχές, ώστε οι αναγνώστες οθόνης να πλοηγούνται στις σελίδες·
+- κάθε λειτουργία χρησιμοποιείται με πληκτρολόγιο, με ορατή ένδειξη εστίασης·
+- χρώματα κειμένου και φόντου με ευανάγνωστη αντίθεση·
+- εναλλακτικό κείμενο για τις εικόνες που έχουν νόημα·
+- οι κινήσεις μειώνονται ή σταματούν όταν η συσκευή σας ζητά μειωμένη κίνηση·
+- οι σελίδες προσαρμόζονται σε οθόνες από μικρά κινητά έως μεγάλες οθόνες, και το κείμενο μεγεθύνεται χωρίς να χαλάει η διάταξη·
+- ξεχωριστές ελληνικές και αγγλικές σελίδες με σωστά δηλωμένη γλώσσα, ώστε οι υποστηρικτικές τεχνολογίες να τις διαβάζουν σωστά·
+- φόρμες με ορατές ετικέτες και σαφή μηνύματα σφάλματος.
+
+Ελέγχουμε κάθε σελίδα σε πλάτη οθόνης από 360 έως 1440 pixels και ελέγχουμε τη χρήση με πληκτρολόγιο πριν τη δημοσίευση.
+
+## 4. Γνωστοί περιορισμοί
+
+- Ορισμένες διακοσμητικές κινήσεις στην αρχική σελίδα μπορεί να είναι αισθητές σε κάποιους επισκέπτες· σταματούν όταν ενεργοποιηθεί η μειωμένη κίνηση.
+- Περιεχόμενο που παρέχουν τρίτοι, όπως ενσωματωμένες υπηρεσίες, δεν είναι πλήρως στον έλεγχό μας.
+
+Δουλεύουμε για να διορθώνουμε τα γνωστά ζητήματα και να βελτιώνουμε την προσβασιμότητα σε κάθε ενημέρωση.
+
+## 5. Συστήματα που φτιάχνουμε για πελάτες
+
+Όταν τα συστήματα που φτιάχνουμε για πελάτες περιλαμβάνουν οθόνες που χρησιμοποιούν άνθρωποι, όπως εσωτερικούς βοηθούς ή φόρμες, ακολουθούμε τις ίδιες πρακτικές προσβασιμότητας. Αν ένας πελάτης χρειάζεται συγκεκριμένο επίπεδο προσβασιμότητας, για παράδειγμα λόγω νομικών απαιτήσεων, το συμφωνούμε στην πρόταση.
+
+## 6. Σχόλια και επικοινωνία
+
+Αν συναντήσετε εμπόδιο στην ιστοσελίδα μας ή χρειάζεστε πληροφορίες σε άλλη μορφή, ενημερώστε μας στο [info@ivelro.com](mailto:info@ivelro.com). Πείτε μας τη σελίδα και το πρόβλημα. Θα απαντήσουμε μέσα σε 5 εργάσιμες ημέρες και θα προσπαθήσουμε να το διορθώσουμε ή να προσφέρουμε εναλλακτική λύση.
+
+## 7. Σχετικά με τη δήλωση
+
+Η δήλωση συντάχθηκε στις 24 Νοεμβρίου 2026, με βάση αυτοαξιολόγηση της ομάδας IVELRO. Θα την επανεξετάζουμε τουλάχιστον μία φορά τον χρόνο και κάθε φορά που η ιστοσελίδα αλλάζει σημαντικά.
+
+Άλλες πολιτικές
+
+- [Πολιτική Απορρήτου](https://ivelro.com/el/nomika/aporrito/)
+- [Πολιτική Cookies](https://ivelro.com/el/nomika/cookies/)
+- [Όροι Χρήσης Ιστοσελίδας](https://ivelro.com/el/nomika/oroi-xrisis/)
+- [Όροι Παροχής Υπηρεσιών](https://ivelro.com/el/nomika/oroi-ypiresion/)
+- [Πολιτική Πληρωμών και Επιστροφών](https://ivelro.com/el/nomika/pliromes-kai-epistrofes/)
+- [Πολιτική Υποστήριξης και Συντήρησης](https://ivelro.com/el/nomika/ypostirixi-kai-syntirisi/)
