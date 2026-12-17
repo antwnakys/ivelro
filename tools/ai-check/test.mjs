@@ -35,7 +35,7 @@ const TEMPLATE_EN = [
   ['p', 'This proposal is valid until [date]. Questions? Contact [your name] at [email] or [phone].']
 ];
 
-function makeWorld({ geminiFails = 0, siteDown = false, badJson = false, checks, leads = [], tick = 0, searchQuota = false, dailyLimit = false, props = {}, notionBlocks = {}, foundSite = 'Found it: https://www.booking.com/hotel/x.html and https://demo-found.example/en/.' } = {}) {
+function makeWorld({ geminiFails = 0, siteDown = false, badJson = false, emptyAnalysis = 0, checks, leads = [], tick = 0, searchQuota = false, dailyLimit = false, props = {}, notionBlocks = {}, foundSite = 'Found it: https://www.booking.com/hotel/x.html and https://demo-found.example/en/.' } = {}) {
   let clock = NOW;
   const calls = { gemini: [], notion: [], fetched: [], toasts: [], triggers: [], created: [], deletedTriggers: [], folders: [], files: [] };
 
@@ -183,6 +183,7 @@ function makeWorld({ geminiFails = 0, siteDown = false, badJson = false, checks,
 
   // ---- Gemini, Notion and the website ----
   let geminiLeft = geminiFails;
+  let emptyLeft = emptyAnalysis;
   let pageNo = 0;
   const resp = (code, body) => ({ getResponseCode: () => code, getContentText: () => (typeof body === 'string' ? body : JSON.stringify(body)) });
   const UrlFetchApp = {
@@ -204,6 +205,8 @@ function makeWorld({ geminiFails = 0, siteDown = false, badJson = false, checks,
             findings_en: ['Finding one'], themes: [{ title: 'Hours', detail: 'Hours are often wrong at demo-physio.example' }],
             advice_en: ['Keep hours the same everywhere'], instagram_el: ['Διαφάνεια 1', 'Διαφάνεια 2'], instagram_en: ['Slide one'], press_en: 'Press paragraph.'
           });
+        } else if (body.generationConfig.responseMimeType === 'application/json' && emptyLeft-- > 0) {
+          text = 'I could not compare these answers.';
         } else if (body.generationConfig.responseMimeType === 'application/json') {
           text = badJson ? 'Sorry, here you go:\n```json\n{"mentioned":"Partly","rows":[{"memory":"WRONG","search":"right","note":"old hours"}],"problems":["Two different opening hours"],"fixes":["Pick one set of hours", {"fix":"Say Athens, Greece","why":"US clinics share the name"}],"hook":"Your site shows two opening hours.","summary":"Hours conflict."}\n```'
             : JSON.stringify({
@@ -479,6 +482,22 @@ test('website down: the check still runs and says so', () => {
   const { ctx, calls } = makeWorld({ siteDown: true });
   ctx.runSelectedRow();
   assert.match(JSON.stringify(pagesCreated(calls)[0].body.children), /Could not read the website \(website answered 503\)/);
+});
+
+test('an unreadable comparison is asked again once', () => {
+  const { ctx, calls } = makeWorld({ emptyAnalysis: 1 });
+  ctx.runSelectedRow();
+  assert.equal(calls.gemini.length, 6, '4 answers + 2 comparison attempts');
+  assert.equal(pagesCreated(calls).length, 1);
+  assert.match(pagesCreated(calls)[0].body.properties.Notes.rich_text[0].text.content, /Score 80\/100/);
+});
+
+test('a comparison that stays unreadable stops with an error, not an empty draft', () => {
+  const { ctx, calls, sheetValues } = makeWorld({ emptyAnalysis: 2 });
+  ctx.runSelectedRow();
+  assert.equal(calls.gemini.length, 6);
+  assert.equal(pagesCreated(calls).length, 0, 'no Notion page');
+  assert.match(sheetValues[1][5], /Error: Gemini's comparison came back empty twice/);
 });
 
 test('messy JSON from Gemini is tolerated and normalised', () => {
