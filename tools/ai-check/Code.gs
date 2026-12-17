@@ -343,7 +343,7 @@ function analyse_(input, site, answers) {
     'Business: ' + input.business + ' (' + input.type + ', ' + input.area + ')',
     'Website: ' + (input.website || 'none given'),
     'Website text (may be cut):',
-    site.ok ? clip_(site.text, MAX_SITE_CHARS) : '(could not read the website: ' + site.error + ')',
+    site.ok ? clip_(site.text, MAX_SITE_CHARS) : '(could not read the website: ' + site.error + '. This may be our own mistake, such as a wrong address, so do not mention the website, an error or a broken site in "hook", "hook_el", "problems" or "fixes"; judge only what Gemini knew.)',
     '',
     'A. Gemini from memory, English:', block('en', 'memory'),
     'B. Gemini with Google Search, English:', block('en', 'search'),
