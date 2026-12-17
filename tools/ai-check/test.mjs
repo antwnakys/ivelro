@@ -484,6 +484,7 @@ test('website down: the check still runs and says so', () => {
   const { ctx, calls } = makeWorld({ siteDown: true });
   ctx.runSelectedRow();
   assert.match(JSON.stringify(pagesCreated(calls)[0].body.children), /Could not read the website \(website answered 503\)/);
+  assert.match(calls.gemini.at(-1).body.contents[0].parts[0].text, /may be our own mistake/, 'the comparison is told not to blame their website');
 });
 
 test('an unreadable comparison is asked again once', () => {
