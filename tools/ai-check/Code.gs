@@ -360,8 +360,12 @@ function analyse_(input, site, answers) {
     '"mentioned" = whether the business itself appears in the recommendation answers (Q4).',
     answers.noSearch ? 'B and D were not checked: set every "search" to "n/a" and judge only A and C.' : ''
   ].join('\n');
-  var raw = gemini_(prompt, false, true).text;
-  return normaliseAnalysis_(parseJson_(raw), answers.noSearch);
+  // A reply that isn't the JSON asked for would give an empty draft that looks finished: try once more, then stop with an error.
+  for (var attempt = 0; attempt < 2; attempt++) {
+    var parsed = parseJson_(gemini_(prompt, false, true).text);
+    if (parsed && Array.isArray(parsed.rows) && parsed.rows.length) return normaliseAnalysis_(parsed, answers.noSearch);
+  }
+  throw new Error('Gemini\'s comparison came back empty twice. Clear this row\'s Status and run it again later.');
 }
 
 function normaliseAnalysis_(a, noSearch) {
