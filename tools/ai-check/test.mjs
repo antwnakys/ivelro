@@ -35,7 +35,7 @@ const TEMPLATE_EN = [
   ['p', 'This proposal is valid until [date]. Questions? Contact [your name] at [email] or [phone].']
 ];
 
-function makeWorld({ geminiFails = 0, siteDown = false, badJson = false, emptyAnalysis = 0, checks, leads = [], tick = 0, searchQuota = false, dailyLimit = false, props = {}, notionBlocks = {}, foundSite = 'Found it: https://www.booking.com/hotel/x.html and https://demo-found.example/en/.' } = {}) {
+function makeWorld({ geminiFails = 0, siteDown = false, badJson = false, emptyAnalysis = 0, busy = 0, checks, leads = [], tick = 0, searchQuota = false, dailyLimit = false, props = {}, notionBlocks = {}, foundSite = 'Found it: https://www.booking.com/hotel/x.html and https://demo-found.example/en/.' } = {}) {
   let clock = NOW;
   const calls = { gemini: [], notion: [], fetched: [], toasts: [], triggers: [], created: [], deletedTriggers: [], folders: [], files: [] };
 
@@ -184,6 +184,7 @@ function makeWorld({ geminiFails = 0, siteDown = false, badJson = false, emptyAn
   // ---- Gemini, Notion and the website ----
   let geminiLeft = geminiFails;
   let emptyLeft = emptyAnalysis;
+  let busyLeft = busy;
   let pageNo = 0;
   const resp = (code, body) => ({ getResponseCode: () => code, getContentText: () => (typeof body === 'string' ? body : JSON.stringify(body)) });
   const UrlFetchApp = {
@@ -193,6 +194,7 @@ function makeWorld({ geminiFails = 0, siteDown = false, badJson = false, emptyAn
         const body = JSON.parse(opts.payload);
         calls.gemini.push({ url, body, key: opts.headers['x-goog-api-key'] });
         if (geminiLeft-- > 0) return resp(429, { error: 'quota' });
+        if (busyLeft-- > 0) return resp(503, { error: { code: 503, message: 'This model is currently experiencing high demand.', status: 'UNAVAILABLE' } });
         if (searchQuota && body.tools) return resp(429, { error: { code: 429, message: 'You exceeded your current quota, please check your plan and billing details. Quota exceeded for metric: generativelanguage.googleapis.com/search_grounding_free_tier, limit: 0' } });
         if (dailyLimit) return resp(429, { error: { code: 429, message: 'You exceeded your current quota', details: [{ quotaId: 'GenerateRequestsPerDayPerProjectPerModel-FreeTier' }] } });
         const prompt = body.contents[0].parts[0].text;
@@ -498,6 +500,24 @@ test('a comparison that stays unreadable stops with an error, not an empty draft
   assert.equal(calls.gemini.length, 6);
   assert.equal(pagesCreated(calls).length, 0, 'no Notion page');
   assert.match(sheetValues[1][5], /Error: Gemini's comparison came back empty twice/);
+});
+
+test('Gemini busy (503) is retried, then the run stops and the row stays empty for next time', () => {
+  const { ctx, calls, sheetValues } = makeWorld({ busy: 99 });
+  sheetValues.push(['Second Biz', 'https://second.example', 'Athens', 'gym', 'George', '', '', '', '', 'Lead', '', '', '']);
+  ctx.runPendingRows();
+  assert.equal(calls.gemini.length, 4, 'one call, tried 4 times, then stop');
+  assert.equal(sheetValues[1][5], '', 'row 2 left empty, so the next run tries it again');
+  assert.equal(sheetValues[2][5], '', 'the next row was not touched');
+  assert.equal(pagesCreated(calls).length, 0);
+  assert.match(calls.toasts.at(-1), /Gemini is busy right now/);
+});
+
+test('a short Gemini busy spell is ridden out by the retries', () => {
+  const { ctx, calls, sheetValues } = makeWorld({ busy: 2 });
+  ctx.runSelectedRow();
+  assert.equal(pagesCreated(calls).length, 1);
+  assert.equal(sheetValues[1][5], 'Draft ready: check it in Notion');
 });
 
 test('messy JSON from Gemini is tolerated and normalised', () => {

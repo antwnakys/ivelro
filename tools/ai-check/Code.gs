@@ -224,7 +224,8 @@ function runPendingRows() {
     var v = sh.getRange(row, 1, 1, HEADERS.length).getValues()[0];
     if (!v[COLS.business - 1] || v[COLS.status - 1]) continue;
     if (Date.now() - start > TIME_BUDGET_MS - 90 * 1000) { toast_('Time is up for this run: run it again for the rest.'); break; }
-    runRow_(sh, row);
+    var err = runRow_(sh, row);
+    if (err && (err.busy || err.quota === 'day')) { toast_(err.message); return; }
     done++;
   }
   toast_(done ? done + ' check(s) done.' : 'No rows without a status.');
@@ -260,7 +261,9 @@ function runRow_(sh, row) {
     status.setValue(study ? 'Done (study)' : 'Draft ready: check it in Notion');
   } catch (e) {
     console.error(e);
-    status.setValue('Error: ' + String(e.message || e).slice(0, 300));
+    // Gemini busy: leave Status empty, so the next "Run all rows without a status" tries this row again.
+    status.setValue(e.busy ? '' : 'Error: ' + String(e.message || e).slice(0, 300));
+    return e;
   }
 }
 
@@ -500,6 +503,11 @@ function gemini_(prompt, withSearch, asJson) {
     if (code === 429 && /PerDay/i.test(raw)) throw quotaError_('day', true);
     if ((code === 429 || code >= 500) && attempt < 4) { Utilities.sleep(15000 * attempt); continue; }
     if (code === 429 && withSearch) throw quotaError_('search', false);
+    if (code === 503 || code === 502 || code === 504) {
+      var busy = new Error('Gemini is busy right now (on Google\'s side). Run it again in a few minutes.');
+      busy.busy = true;
+      throw busy;
+    }
     if (code >= 300) throw new Error('Gemini said ' + code + ': ' + raw.slice(0, 300));
     var data = JSON.parse(res.getContentText());
     var cand = (data.candidates || [])[0] || {};
