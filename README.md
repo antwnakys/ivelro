@@ -43,7 +43,7 @@ This repository holds the company website, [ivelro.com](https://ivelro.com), in 
 - **Mobile first.** Every page is tested from 360 px phones to 1440 px desktops.
 - **Accessible.** Keyboard navigation, visible focus, readable contrast, reduced-motion support.
 - **Private.** No cookies, no tracking, and fonts served from the site itself.
-- **Machine-readable.** Structured company information (schema.org) on every page, so AI tools and search engines read IVELRO's details reliably.
+- **Machine-readable.** Structured company information (schema.org) on every page, so AI tools and search engines read IVELRO's details reliably. AI tools also get `llms.txt`, a plain-text copy of every page and one plain page of key facts at `/ai/`, all with the same information people see.
 - **Automatic deploys.** Every push to `main` is published to GitHub Pages.
 
 ## Project structure
@@ -54,6 +54,7 @@ This repository holds the company website, [ivelro.com](https://ivelro.com), in 
 ├── el/                      Greek homepage, use cases and legal pages
 ├── use-cases/               Use cases and how we work (English)
 ├── legal/                   Policies (English)
+├── ai/                      One plain page of facts for AI tools (no design, no CSS, no JavaScript)
 ├── 404.html                 Not-found page
 ├── assets/
 │   ├── css/                 Site styles (colour tokens at the top of style.css)
@@ -64,7 +65,8 @@ This repository holds the company website, [ivelro.com](https://ivelro.com), in 
 ├── tools/
 │   ├── build_pages.py       Builds the use-cases pages, redirects and sitemap
 │   ├── build_legal.py       Builds the policies from tools/legal/
-│   ├── build_ai.py          Writes the plain-text copies (index.md) and llms-full.txt for AI tools
+│   ├── build_ai.py          Writes the plain-text copies (index.md), llms-full.txt and ai/ for AI tools
+│   ├── ai/facts.md          The text of the ai/ page (facts only, all from the site)
 │   └── dashboard/           Back end of the private team dashboard (Apps Script)
 ├── signatures/              Email signatures and signature maker (not published)
 ├── staging/                 Contact section, ready to switch on (not published)

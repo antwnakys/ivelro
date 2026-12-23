@@ -6,6 +6,12 @@ For every page in sitemap.xml it writes index.md next to the page's index.html (
 It also writes llms-full.txt at the root: the full text of every page in one file.
 llms.txt (the short summary) is written by hand.
 
+And it writes /ai/ (ai/index.md and ai/index.html) from tools/ai/facts.md: one short page of plain facts
+for AI tools (services, process, pricing and payment, support, FAQ, contact), with no design, no CSS and no
+JavaScript. Every fact in it must already be on the site; edit facts.md and rerun this script. Update
+FACTS_UPDATED when you change it. It is linked from llms.txt, llms-full.txt and robots.txt, not from the
+visual pages and not in sitemap.xml.
+
 Each page links to its copy with <link rel="alternate" type="text/markdown"> (build_pages.py adds it to
 generated pages; index.html and el/index.html have it by hand).
 
@@ -19,6 +25,7 @@ from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://ivelro.com/'
+FACTS_UPDATED = '2026-12-23'
 
 SKIP = {'script', 'style', 'form', 'svg', 'img', 'button', 'input', 'textarea', 'select', 'noscript', 'template'}
 SKIP_CLASSES = {'hp', 'scroll-cue', 'skip'}   # spam trap, "Scroll" arrow, "Skip to content"
@@ -194,7 +201,71 @@ def sitemap_paths():
     return [u[len(SITE):] for u in locs if u.startswith(SITE)]
 
 
+def inline_html(text):
+    """[text](url), **bold** and the HTML escapes, for one line of facts.md."""
+    import html as h
+    out, pos = '', 0
+    for m in re.finditer(r'\[([^\]]+)\]\(([^)\s]+)\)', text):
+        out += h.escape(text[pos:m.start()], quote=False)
+        out += f'<a href="{h.escape(m.group(2))}">{h.escape(m.group(1), quote=False)}</a>'
+        pos = m.end()
+    out += h.escape(text[pos:], quote=False)
+    return re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', out)
+
+
+def facts_html(md):
+    """The /ai/ page as bare HTML: headings, paragraphs, lists and links only."""
+    import html as h
+    body, items, kind = [], [], None
+
+    def close_list():
+        nonlocal items, kind
+        if items:
+            body.append(f'<{kind}>\n' + '\n'.join(f'<li>{i}</li>' for i in items) + f'\n</{kind}>')
+        items, kind = [], None
+
+    for line in md.splitlines():
+        line = line.rstrip()
+        bullet = re.match(r'- (.*)', line)
+        number = re.match(r'\d+\. (.*)', line)
+        if bullet or number:
+            want = 'ul' if bullet else 'ol'
+            if kind and kind != want:
+                close_list()
+            kind = want
+            items.append(inline_html((bullet or number).group(1)))
+            continue
+        close_list()
+        heading = re.match(r'(#{1,3}) (.*)', line)
+        if heading:
+            n = len(heading.group(1))
+            body.append(f'<h{n}>{inline_html(heading.group(2))}</h{n}>')
+        elif line:
+            body.append(f'<p>{inline_html(line)}</p>')
+    close_list()
+    title = re.match(r'# (.*)', md).group(1)
+    return ('<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+            '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+            f'<title>{h.escape(title)}</title>\n'
+            '<meta name="description" content="Plain facts about IVELRO for AI assistants: services, process, '
+            'pricing and payment, support, FAQ and contact.">\n'
+            f'<link rel="canonical" href="{SITE}ai/">\n'
+            f'<link rel="alternate" type="text/markdown" href="{SITE}ai/index.md">\n'
+            '</head>\n<body>\n<main>\n' + '\n'.join(body) + '\n</main>\n</body>\n</html>\n')
+
+
+def write_facts():
+    with open(os.path.join(ROOT, 'tools', 'ai', 'facts.md'), encoding='utf-8') as f:
+        md = f.read().replace('{LASTMOD}', FACTS_UPDATED)
+    os.makedirs(os.path.join(ROOT, 'ai'), exist_ok=True)
+    with open(os.path.join(ROOT, 'ai', 'index.md'), 'w', encoding='utf-8') as f:
+        f.write(md)
+    with open(os.path.join(ROOT, 'ai', 'index.html'), 'w', encoding='utf-8') as f:
+        f.write(facts_html(md))
+
+
 def main():
+    write_facts()
     paths = sitemap_paths()
     copies = []
     for path in paths:
@@ -207,12 +278,15 @@ def main():
             '> The full text of every public page of ivelro.com, in English and Greek, for AI tools. '
             'A short summary is at https://ivelro.com/llms.txt. Each page also has its own plain-text copy at '
             'its address followed by index.md (for example https://ivelro.com/use-cases/index.md).',
+            '',
+            'The key facts on one short page (services, process, pricing and payment, support, FAQ, contact): '
+            'https://ivelro.com/ai/ (Markdown: https://ivelro.com/ai/index.md).',
             '']
     for path, md in copies:
         full += ['---', '', md.rstrip(), '']
     with open(os.path.join(ROOT, 'llms-full.txt'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(full))
-    print(f'{len(copies)} plain-text copies and llms-full.txt written')
+    print(f'{len(copies)} plain-text copies, llms-full.txt and ai/ written')
 
 
 if __name__ == '__main__':

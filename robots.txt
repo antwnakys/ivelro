@@ -1,5 +1,7 @@
 # IVELRO welcomes search engines and AI assistants.
 # A plain summary for AI tools: https://ivelro.com/llms.txt
+# The key facts on one plain page: https://ivelro.com/ai/ (Markdown: https://ivelro.com/ai/index.md)
+# The full text of every page in one file: https://ivelro.com/llms-full.txt
 
 User-agent: *
 Allow: /

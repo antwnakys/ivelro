@@ -4,6 +4,10 @@
 
 IVELRO does not build websites, does not sell web design and does not sell traditional SEO. It never promises rankings or guaranteed placement in AI answers. The site is available in English (https://ivelro.com/) and Greek (https://ivelro.com/el/).
 
+## Start here
+
+- [IVELRO facts for AI assistants](https://ivelro.com/ai/): one short page with the key facts (services, what IVELRO does not do, process, pricing and payment, support, FAQ, contact). Markdown: https://ivelro.com/ai/index.md
+
 ## Services
 
 - [AI Search Presence for Businesses](https://ivelro.com/use-cases/): makes a company easier for AI search and answer tools (such as ChatGPT, Gemini, Perplexity and Copilot) to understand, trust and recommend. Clear company information, structured data, consistent details across sources, and regular checks of what AI tools say about the business.

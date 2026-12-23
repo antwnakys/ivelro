@@ -2,6 +2,8 @@
 
 > The full text of every public page of ivelro.com, in English and Greek, for AI tools. A short summary is at https://ivelro.com/llms.txt. Each page also has its own plain-text copy at its address followed by index.md (for example https://ivelro.com/use-cases/index.md).
 
+The key facts on one short page (services, process, pricing and payment, support, FAQ, contact): https://ivelro.com/ai/ (Markdown: https://ivelro.com/ai/index.md).
+
 ---
 
 <!-- Plain-text copy of https://ivelro.com/ (same content as the web page) -->
