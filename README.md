@@ -67,6 +67,7 @@ This repository holds the company website, [ivelro.com](https://ivelro.com), in 
 │   ├── build_legal.py       Builds the policies from tools/legal/
 │   ├── build_ai.py          Writes the plain-text copies (index.md), llms-full.txt and ai/ for AI tools
 │   ├── ai/facts.md          The text of the ai/ page (facts only, all from the site)
+│   ├── team-ai-server/      Team AI assistant on Azure (Open WebUI + Tailscale + Mistral), not published
 │   └── dashboard/           Back end of the private team dashboard (Apps Script)
 ├── signatures/              Email signatures and signature maker (not published)
 ├── staging/                 Contact section, ready to switch on (not published)
