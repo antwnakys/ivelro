@@ -1,0 +1,100 @@
+#cloud-config
+# IVELRO team AI server: Open WebUI on a small Azure VM, reachable only through Tailscale.
+# Paste this whole file into Azure → Create VM → Advanced → Custom data.
+# Before pasting, replace PASTE_TAILSCALE_AUTH_KEY_HERE (one line below) with a one-time Tailscale
+# auth key. The key is used once at first boot and then deleted from the server.
+# The AI runs at Mistral (by API); this server only runs the chat app. Never put client data in it.
+
+write_files:
+  - path: /opt/team-ai/tailscale-key
+    permissions: '0600'
+    content: |
+      PASTE_TAILSCALE_AUTH_KEY_HERE
+
+  - path: /opt/team-ai/compose.yaml
+    permissions: '0644'
+    content: |
+      services:
+        open-webui:
+          image: ghcr.io/open-webui/open-webui:v0.14.3
+          restart: unless-stopped
+          # Only this server can reach port 8080; the team reaches it through `tailscale serve`.
+          ports:
+            - "127.0.0.1:8080:8080"
+          env_file: .env
+          volumes:
+            - open-webui:/app/backend/data
+      volumes:
+        open-webui:
+
+  - path: /opt/team-ai/settings.env
+    permissions: '0644'
+    content: |
+      WEBUI_NAME=IVELRO AI
+      # No local models: the server is too small. Chat and document search go to Mistral's API.
+      ENABLE_OLLAMA_API=false
+      OPENAI_API_BASE_URL=https://api.mistral.ai/v1
+      EMBEDDING_ENGINE=openai
+      EMBEDDING_OPENAI_API_BASE_URL=https://api.mistral.ai/v1
+      EMBEDDING_MODEL=mistral-embed
+      # New sign-ups wait until the admin approves them (Admin Panel → Users).
+      DEFAULT_USER_ROLE=pending
+      ENABLE_COMMUNITY_SHARING=false
+
+  - path: /opt/team-ai/setup.sh
+    permissions: '0755'
+    content: |
+      #!/bin/bash
+      # First-boot setup. Safe to run again: sudo bash /opt/team-ai/setup.sh
+      set -euo pipefail
+      cd /opt/team-ai
+      exec > >(tee -a /var/log/team-ai-setup.log) 2>&1
+      echo "== team AI setup $(date -u)"
+
+      # 4 GB of swap: the free VM has 1 GB of memory, which is tight for Open WebUI.
+      if [ ! -f /swapfile ]; then
+        fallocate -l 4G /swapfile
+        chmod 600 /swapfile
+        mkswap /swapfile
+        swapon /swapfile
+        echo '/swapfile none swap sw 0 0' >> /etc/fstab
+      fi
+
+      # Settings plus a random secret made here, on the server (never in the repo or in chat).
+      if [ ! -f .env ]; then
+        umask 077
+        { cat settings.env; echo "WEBUI_SECRET_KEY=$(openssl rand -hex 32)"; } > .env
+      fi
+
+      # Tailscale: join the team's private network, then forget the one-time key.
+      if ! command -v tailscale >/dev/null; then
+        curl -fsSL https://tailscale.com/install.sh | sh
+      fi
+      key=""
+      if [ -f tailscale-key ]; then key="$(tr -d '[:space:]' < tailscale-key)"; fi
+      if [ -n "$key" ] && [ "$key" != "PASTE_TAILSCALE_AUTH_KEY_HERE" ]; then
+        tailscale up --auth-key="$key" --hostname=ivelro-ai --ssh
+      elif ! tailscale status >/dev/null 2>&1; then
+        echo "!! No Tailscale key. Run: sudo tailscale up --hostname=ivelro-ai --ssh (it prints a login link)"
+      fi
+      rm -f tailscale-key
+
+      # Start Open WebUI.
+      docker compose up -d
+
+      # Publish it inside the private network only, with HTTPS: https://ivelro-ai.<tailnet>.ts.net
+      if ! tailscale serve --bg 8080; then
+        echo "!! Turn on HTTPS in Tailscale (admin console → DNS → HTTPS Certificates), then run: sudo tailscale serve --bg 8080"
+      fi
+      echo "== done"
+
+package_update: true
+package_upgrade: true
+packages:
+  - docker.io
+  - docker-compose-v2
+  - unattended-upgrades
+
+runcmd:
+  - [systemctl, enable, --now, docker]
+  - [bash, /opt/team-ai/setup.sh]
